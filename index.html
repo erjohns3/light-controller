@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport"
+        content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Control Lights"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <title>Light Controller</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="static/icon48.png">
+    <link rel="apple-touch-icon" href="static/icon192.png">
+</head>
+
+<body tabindex="-1">
+    <template id="template-device-item">
+        <div class="device-name"></div>
+    </template>
+
+    <template id="template-device-option">
+        <div class="device-name"></div>
+        <div class="close"></div>
+        <input class="brightness-slider slider" type="range" min="1" max="100" step="5" defaultValue="50">
+        <div class="pattern-list"></div>
+    </template>
+
+    <template id="template-scene-item">
+        <div class="scene-name"></div>
+    </template>
+
+    <canvas id="background"></canvas>
+
+    <div id="header">
+        <div id="devices-tab" class="tab selected">Devices</div>
+        <div id="scenes-tab" class="tab">Scenes</div>
+        <div id="tab-bar"></div>
+    </div>
+    <div id="page-view">
+        <div id="devices-page">
+            <div id="device-list"></div>
+        </div>
+        <div id="scenes-page">
+            <div id="scene-list"></div>
+        </div>
+    </div>
+    <div id="connection"></div>
+
+</body>
+
+<script>
+
+var rooms = {};
+var devices = {}
+var scenes = {};
+var patterns = {};
+
+function socketInit() {
+    console.log("socket init");
+
+    socket = new WebSocket("ws://" + location.hostname + ":6101");
+
+    socket.onopen = function () {
+        console.log("socket open");
+
+        let query = {
+            uuid: uuid,
+            type: "query",
+            agent: navigator.userAgent
+        };
+        socket.send(JSON.stringify(query));
+
+        socketAttempts = 0;
+
+        if (!socketConnected) {
+            socketConnected = true;
+            connection.textContent = "Connected";
+            connection.style.color = "var(--color-pos)";
+        }
+    }
+
+    socket.onclose = function () {
+        console.log("socket close");
+        if (socketConnected) {
+            socketConnected = false;
+            connection.textContent = "Disconnected";
+            connection.style.color = "var(--color-neg)";
+        }
+        let delay = 3000;
+        if (socketAttempts == 0) {
+            delay = 0;
+        }
+        setTimeout(() => {
+            if (socket.readyState == WebSocket.CLOSED) {
+                socketInit();
+            }
+        }, delay);
+
+        socketAttempts++;
+    }
+
+    socket.onerror = function (event) {
+        console.log("socket error", event);
+        socket.close();
+    }
+
+    socket.onmessage = function (event) {
+        console.log("socket message");
+        let msg = JSON.parse(event.data);
+        console.log(msg);
+
+        if (msg.config) {
+            for(var name in msg.config.patterns){
+                if(!patterns[name]){
+                    patterns[name] = msg.config.patterns[name];
+                    deviceOptionElems[name] = new DeviceOption(name);
+                }else{
+                    for(var color in msg.config.patterns[name]){
+                        if(!patterns[name][color]){
+                            patterns[name][color] = msg.config.patterns[name][color];
+                            deviceOptionElems[name].addPattern(color);
+                        }
+                    }
+                }
+            }
+            for(var name in msg.config.devices){
+                if(!devices[name]){
+                    devices[name] = msg.config.devices[name];
+                    deviceElems[name] = new DeviceItem(name);
+                }
+            }
+            scenes = msg.config.scenes;
+        }
+    };
+}
+
+class DeviceItem extends HTMLElement {
+    constructor(name) {
+        super();
+
+        this.appendChild(templateDeviceItem.content.cloneNode(true));
+
+        this.name = name;
+        this.type = devices[name].type;
+
+        this.online = true;
+
+        this.nameElem = this.querySelector(".device-name");
+        this.nameElem.textContent = this.name;
+
+        this.onclick = () => {
+            event.stopPropagation();
+            deviceOptionElems[this.type].show(this.name);
+        };
+
+        deviceListElem.appendChild(this);
+    }
+}
+customElements.define('device-item', DeviceItem);
+
+
+class DeviceOption extends HTMLElement {
+    constructor(type) {
+        super();
+
+        this.appendChild(document.getElementById("template-device-option").content.cloneNode(true));
+
+        this.type = type;
+
+        this.name = "";
+        
+        this.nameElem = this.querySelector('.device-name');
+        this.brightnessSliderElem = this.querySelector('.brightness-slider');
+        this.patternListElem = this.querySelector('.pattern-list');
+
+        for(var name in patterns[type]){
+            this.addPattern(name);
+        }
+
+        this.closeElem = this.querySelector('.close');
+        this.closeElem.onclick = () => {
+            this.hide();
+        };
+
+        document.body.appendChild(this);
+    }
+
+    addPattern(name){
+        var elem = document.createElement("div");
+        elem.classList.add("pattern-item");
+        elem.textContent = name;
+        this.patternListElem.appendChild(elem);
+    }
+
+    show(name){
+        this.name = name;
+        this.nameElem.textContent = name;
+        this.style.translate = "0";
+    }
+
+    hide(){
+        this.style.translate = "";
+        console.log("hide");
+    }
+}
+customElements.define('device-option', DeviceOption);
+
+
+function statusClick() {
+    let msg = {
+        uuid: uuid,
+        type: "pour",
+    };
+    socket.send(JSON.stringify(msg));
+}
+
+function decimal(num, place) {
+    return Math.round(num * Math.pow(10, place)) / Math.pow(10, place)
+}
+
+/////////////////////////////////////////
+
+var pages = {};
+
+var devicesTab = document.getElementById("devices-tab");
+devicesTab.onclick = () => { setPage('devices') };
+
+var scenesTab = document.getElementById("scenes-tab");
+scenesTab.onclick = () => { setPage('scenes') };
+
+var pageView = document.getElementById("page-view");
+
+var tabBar = document.getElementById("tab-bar");
+
+function setPage(page) {
+    pages[page].scrollIntoView({ behavior: "smooth" });
+}
+
+pageView.onscroll = pageScrolled;
+
+function pageScrolled() {
+    let scroll = pageView.scrollLeft;
+    let x = pageView.scrollLeft / windowWidth * 100;
+    tabBar.style.transform = "translateX(" + x + "%)";
+    //background.style.transform = "translateX(" + -x*0.2 + "%)";
+
+    if (scroll < windowWidth * 0.5) {
+        if (currentPage != 0) {
+            currentPage = 0;
+            devicesTab.classList.add("selected");
+            scenesTab.classList.remove("selected");
+            userTab.classList.remove("selected");
+        }
+    } else if (scroll < windowWidth * 1.5) {
+        if (currentPage != 1) {
+            currentPage = 1;
+            devicesTab.classList.remove("selected");
+            scenesTab.classList.add("selected");
+            userTab.classList.remove("selected");
+        }
+    } else {
+        if (currentPage != 2) {
+            currentPage = 2;
+            devicesTab.classList.remove("selected");
+            scenesTab.classList.remove("selected");
+            userTab.classList.add("selected");
+        }
+    }
+};
+
+var currentPage = 0;
+
+/////////////////////////////////////////
+
+pages['devices'] = document.getElementById("devices-page");
+var deviceElems = {};
+var deviceListElem = document.getElementById("device-list");
+
+var templateDeviceItem = document.getElementById("template-device-item");
+
+var deviceOptionElems = {};
+
+/////////////////////////////////////////
+
+pages['scenes'] = document.getElementById("scenes-page");
+var sceneElems = {};
+var sceneListElem = document.getElementById("scene-list");
+
+var templateSceneItem = document.getElementById("template-scene-item");
+
+/////////////////////////////////////////
+
+const bokeh = [
+    [150, 100, 25],
+    [180, 100, 25],
+    [210, 100, 25],
+    [240, 100, 25],
+    [270, 100, 25],
+    [300, 100, 25],
+    [330, 100, 25],
+]
+
+const windowWidth = window.innerWidth;
+const windowHeight = window.innerHeight;
+
+////////////////////////////////////////////////////////////////
+
+var socket = null;
+var socketConnected = false;
+var socketAttempts = 0;
+
+var connection = document.getElementById('connection');
+
+var uuid = localStorage.getItem('uuid');
+if (uuid == null) {
+
+    let array = new Uint8Array(16);
+    self.crypto.getRandomValues(array);
+    var uuid = "";
+    for (let i = 0; i < 16; i++) {
+        if (i == 4 || i == 6 || i == 8 || i == 10) {
+            uuid += "-";
+        }
+        uuid += array[i].toString(16);
+    };
+
+    localStorage.setItem('uuid', uuid)
+    console.log("new user: " + uuid);
+}
+
+var background = document.getElementById('background');
+
+function paintBackground(){
+    let context = background.getContext("2d", { alpha: false });
+    let ratio = window.devicePixelRatio;
+    let width = window.innerWidth * ratio;
+    let height = window.innerHeight * ratio;
+    background.width = width;
+    background.height = height;
+
+    let size = height * 0.25;
+    let bokehCount = 200;
+
+    for(let i=0; i<bokehCount; i++){
+        let x = (Math.random() * (width + (size*2))) - size;
+        let y = (Math.random() * (height + (size*2))) - size;
+        let color = bokeh[Math.floor(Math.random()*bokeh.length)];
+        let gradient = context.createRadialGradient(x, y, 0, x, y, size);
+        gradient.addColorStop(0, `hsla(${color[0]}, ${color[1]}%, ${color[2]}%, 0.5)`);
+        gradient.addColorStop(1, `hsla(${color[0]}, ${color[1]}%, ${color[2]}%, 0)`);
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, width, height);
+    }
+}
+
+window.onload = (event) => {
+    paintBackground();
+    socketInit();
+};
+
+window.oncontextmenu = function(event) {
+    // event.preventDefault();
+    // event.stopPropagation();
+    // return false;
+};
+
+</script>
+
+<style>
+
+:root {
+    --color-background: hsl(170, 100%, 0%),
+    --color-panel: hsl(0, 0%, 100%, 10%),
+    --color-pos: hsl(170, 100%, 30%),
+    --color-neg: hsl(320, 100%, 30%),
+    --color-a: hsl(320, 100%, 40%),
+    --color-b: hsl(200, 100%, 30%),
+    --color-c: hsl(290, 100%, 30%),
+}
+
+body {
+    color-scheme: dark;
+    height: 100svh;
+    margin: 0;
+    padding: 0;
+    touch-action: manipulation;
+    user-select: none;
+    font-family: 'Arial', sans-serif;
+    font-size: 0;
+    color: white;
+    background-color: black;
+}
+
+#background{
+    position: fixed;
+    top: 0vw;
+    left: 0;
+    width: 100vw;
+    height: 100svh;
+    z-index: -1;
+}
+
+#header {
+    height: 8svh;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+    box-shadow: hsla(0, 0%, 0%, 0.5) 0 0 2vh 1vh;
+}
+
+.tab {
+    position: absolute;
+    background-color: var(--color-panel);
+    box-sizing: border-box;
+    font-size: 3vh;
+    height: 100%;
+    top: 0;
+    width: 50%;
+    line-height: 250%;
+    overflow: hidden;
+    text-align: center;
+}
+
+.tab:active {
+    opacity: 50%;
+}
+
+.tab.selected {
+    
+}
+
+#tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 0.5svh;
+    width: 50%;
+    background-color: var(--color-a);
+    will-change: transform;
+}
+
+#devices-tab {
+    left: 0%;
+}
+
+#scenes-tab {
+    left: 50%;
+}
+
+#page-view {
+    height: 92svh;
+    width: 100%;
+    position: absolute;
+    /* opacity: 0; */
+    top: 8svh;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+#page-view::-webkit-scrollbar {
+    display: none;
+}
+
+#devices-page {
+    height: 100%;
+    width: 100%;
+    top: 0%;
+    left: 0%;
+    position: absolute;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+#device-list {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    padding: 0;
+}
+
+device-option {
+    display: block;
+    position: absolute;
+    background-color: red;
+    top: 0%;
+    left: 0%;
+    height: 100svh;
+    width: 100%;
+    translate: 0 100svh;
+    box-sizing: border-box;
+    z-index: 100;
+    transition: translate 100ms;
+    will-change: translate;
+}
+
+.pattern-list{
+
+}
+
+.pattern-item{
+
+}
+
+#scenes-page {
+    height: 100%;
+    width: 100%;
+    top: 0%;
+    left: 100%;
+    position: absolute;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+#scene-list {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    padding: 0;
+}
+
+scene-item {
+    display: block;
+    position: relative;
+    height: 10svh;
+    margin: 1svh;
+}
+
+.scene-name {
+    position: absolute;
+    height: 5vh;
+    top: 1.5vh;
+    left: 5%;
+    line-height: 2;
+    font-size: 2.5vh;
+}
+
+device-item {
+    display: block;
+    position: relative;
+    background-color: var(--color-panel);
+    height: 10svh;
+    border-radius: 1vh;
+    margin: 1svh;
+}
+
+.device-name {
+    position: absolute;
+    width: 80%;
+    height: 4svh;
+    top: 2svh;
+    left: 2svh;
+    font-size: 4svh;
+}
+
+.close {
+    position: absolute;
+    width: 4vh;
+    height: 4vh;
+    top: 34%;
+    right: 5%;
+    text-align: center;
+}
+
+.close:after {
+    content: "\2573";
+    font-size: 2vh;
+}
+
+.arrow {
+    position: absolute;
+    width: 4vh;
+    height: 4vh;
+    top: 25%;
+    right: 5%;
+    text-align: center;
+    transform: rotateZ(-45deg);
+}
+
+.arrow:after {
+    content: "\221F";
+    font-size: 3vh;
+}
+
+.slider::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4vh;
+    height: 4vh;
+    background: var(--color-pos);
+    border-radius: 2vh;
+    cursor: pointer;
+    border: none;
+}
+
+.slider::-moz-range-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4vh;
+    height: 4vh;
+    background: var(--color-pos);
+    border-radius: 2vh;
+    cursor: pointer;
+    border: none;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.transparent {
+    opacity: 0%;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.notouch {
+    pointer-events: none;
+}
+
+#devices-page.noscroll {
+    overflow-y: hidden;
+}
+
+#page-view.noscroll {
+    overflow-x: hidden;
+}
+
+.gray {
+    opacity: 25%;
+}
+
+/* Animation Keyframes*/
+@keyframes flash {
+    from {
+        opacity: 100%;
+    }
+
+    to {
+        opacity: 50%;
+    }
+}
+
+@keyframes strobe {
+    from {
+        opacity: 100%;
+    }
+
+    to {
+        opacity: 50%;
+    }
+}
+
+</style>
+
+</html>
