@@ -7,17 +7,16 @@ from helpers import *
 
 
 LIGHT_MAC_ADDRS = {
-    'basement_front':  'DC:7F:1F:81:C1:B7',
-    'basement_back':  '5A:06:01:CD:CF:C8',
+    # 'basement_front':  'DC:7F:1F:81:C1:B7',
+    # 'basement_back':  '5A:06:01:CD:CF:C8',
 
-
-    'entryway': '0F:38:85:75:9F:D2',
-    'dining_right': '0D:9A:5F:FB:74:63',
-    'dining_left':  '67:8D:9B:5E:25:6B',
+    # 'entryway': '0F:38:85:75:9F:D2',
+    # 'dining_right': '0D:9A:5F:FB:74:63',
+    # 'dining_left':  '67:8D:9B:5E:25:6B',
 
     # 'anteroom':  'D7:E4:A9:41:8F:75',
 
-    # 'living_right': 'BE:2D:BE:87:93:52',
+    'living_right': 'BE:2D:BE:87:93:52',
     # 'living_left':  '03:28:49:6E:52:8E',
 
     # 'kitchen_stove': '3a:0e:2a:eb:c5:16',
