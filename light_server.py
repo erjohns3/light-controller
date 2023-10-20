@@ -1,15 +1,12 @@
-import time
 import threading
 import json
-import signal
 from os import path
-import importlib
 import pathlib
 import asyncio
-import websockets
 import http.server
 import colorsys
 
+import websockets
 import tinytuya
 
 
