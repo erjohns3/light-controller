@@ -10,21 +10,22 @@ LIGHT_MAC_ADDRS = {
     # 'basement_front':  'DC:7F:1F:81:C1:B7',
     # 'basement_back':  '5A:06:01:CD:CF:C8',
 
-    # 'entryway': '0F:38:85:75:9F:D2',
+    'entryway': '0F:38:85:75:9F:D2',
     # 'dining_right': '0D:9A:5F:FB:74:63',
     # 'dining_left':  '67:8D:9B:5E:25:6B',
 
-    # 'anteroom':  'D7:E4:A9:41:8F:75',
+    'anteroom':  'D7:E4:A9:41:8F:75',
 
     'living_right': 'BE:2D:BE:87:93:52',
-    # 'living_left':  '03:28:49:6E:52:8E',
+    'living_left':  '03:28:49:6E:52:8E',
 
-    # 'kitchen_stove': '3a:0e:2a:eb:c5:16',
-    # 'kitchen_sink': 'b9:11:bc:d2:78:e1',
-
-    # 'kitchen_left':  '37:66:0E:1D:C0:F3',
+    'kitchen_left':  '37:66:0E:1D:C0:F3',
     # 'kitchen_right': 'DA:83:30:56:0E:55',
+
+    'kitchen_stove': '3a:0e:2a:eb:c5:16',
+    'kitchen_sink': 'b9:11:bc:d2:78:e1',
 }
+MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 
 
 # public static byte[] getLightSwitch(boolean z) {

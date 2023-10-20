@@ -40,22 +40,22 @@ import ideal_protocol
 from bluepy.btle import Peripheral, BTLEException, Scanner
 
 
-scanner = Scanner()
-devices = scanner.scan(22.0, passive=False)
+# scanner = Scanner()
+# devices = scanner.scan(22.0, passive=False)
 
-to_connect = {}
-for device in devices:
-    print(f'  {device.addr} - {device.getValueText(9)}')
-    for device_name, mac_addr in ideal_protocol.LIGHT_MAC_ADDRS.items():
-        if device.addr.upper() == mac_addr.upper():
-            to_connect[device_name] = mac_addr.upper()
+# to_connect = {}
+# for device in devices:
+#     print(f'  {device.addr} - {device.getValueText(9)}')
+#     for device_name, mac_addr in ideal_protocol.LIGHT_MAC_ADDRS.items():
+#         if device.addr.upper() == mac_addr.upper():
+#             to_connect[device_name] = mac_addr.upper()
 
-if len(to_connect) == 0:
-    print_red('No devices found')
-    exit()
-if len(to_connect) != len(ideal_protocol.LIGHT_MAC_ADDRS):
-    missed_names = set(ideal_protocol.LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
-    print_yellow(f'Missed: {natsorted(missed_names)}')
+# if len(to_connect) == 0:
+#     print_red('No devices found')
+#     exit()
+# if len(to_connect) != len(ideal_protocol.LIGHT_MAC_ADDRS):
+#     missed_names = set(ideal_protocol.LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
+#     print_yellow(f'Missed: {natsorted(missed_names)}')
 
 to_connect = ideal_protocol.LIGHT_MAC_ADDRS
 connected_perphs = {}
@@ -67,8 +67,9 @@ def send_to_all(data):
     encrypted_data = ideal_encryption.encrypt(data)
     for mac_addr, (_perph, i_think_writer_handle) in connected_perphs.items():
         i_think_writer_handle.write(encrypted_data, withResponse=False)
-        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}')
+        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {i_think_writer_handle}, {i_think_writer_handle.handle}, {dir(i_think_writer_handle)}')
 
+# Sent data successfully! raw: 0f53474c530000645001000001000064, b'\x0fSGLS\x00\x00dP\x01\x00\x00\x01\x00\x00d', to BE:2D:BE:87:93:52, Characteristic <d44bc439-abfd-45a2-b575-925416129600>, ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'descs', 'getDescriptors', 'getHandle', 'handle', 'peripheral', 'propNames', 'properties', 'propertiesToString', 'props', 'read', 'supportsRead', 'uuid', 'valHandle', 'write']
 
 # connecting
 for device_name, mac_addr in to_connect.items():
@@ -102,6 +103,7 @@ try:
 
 
     # flash 10, .4, 0 0 0, 255 0 0
+    # flash 10, .4, 0 0 0, 1 0 0
     # flash 10, 1, 10 1 1, 1 10 1
     while True:
         # cmd_to_run = input(f'Enter your command from {list(known_cmd_hexes.keys())}\n')
@@ -158,6 +160,8 @@ finally:
 #   0000ae00-0000-1000-8000-00805f9b34fb (Handle: 128): Vendor specific
 #   0000fff0-0000-1000-8000-00805f9b34fb (Handle: 4): Vendor specific  # this is the one thats worked so far
 
+
+# and yet blupy says handle: 5??
 
 # CHARACTERISTICS??
 # Handle: 3, UUID: 00002a00-0000-1000-8000-00805f9b34fb
