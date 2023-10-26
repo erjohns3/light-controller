@@ -75,8 +75,11 @@ other_bt_lights = [
 antenna_bt_lights = {name:mac for name, mac in ideal_protocol.LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
 other_bt_lights =   {name:mac for name, mac in ideal_protocol.LIGHT_MAC_ADDRS.items() if name in other_bt_lights}
 
+
+# sudo hcitool dev  ->  hci0 MAC_ADDR
+# hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
 bt_index_to_macs = {
-    0: antenna_bt_lights,
+    2: antenna_bt_lights, # not sure about these orders
     1: other_bt_lights,
 }
 
@@ -98,7 +101,7 @@ def try_connect(bt_index, device_name, mac_addr, perph):
             i_think_writer_handle = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
             break
         except BTLEException:
-            print_yellow(f'Failed to connect to {device_name} - {mac_addr}')
+            print_yellow(f'Failed to connect to {device_name} - {mac_addr}, stacktrace is {get_stack_trace()}')
             continue
     else:
         # 5 exceptions, disconnecting previous and exiting
