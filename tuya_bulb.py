@@ -6,19 +6,6 @@ CLIENT_ID = '***REMOVED***'
 SECRET_KEY = '***REMOVED***'
 REGION_KEY = 'us'
 
-colors = {
-	"warm white": 0,
-	"cool white": 1000,
-	"red": (0, 1000),
-	"orange": (11, 1000),
-	"green": (120, 1000),
-	"cyan": (130, 1000),
-	"blue": (240, 1000),
-	"purple": (270, 1000),
-	"magenta": (300, 1000),
-	"pink": (345, 1000), 
-}
-
 bulb = tinytuya.BulbDevice(
 	dev_id='eb731103942fa31929paru',
     address='192.168.86.32',
@@ -27,13 +14,13 @@ bulb = tinytuya.BulbDevice(
 
 input('ready')
 
-# bulb.set_white(1000,1000, nowait=True)
+bulb.set_white(1000,1000, nowait=True)
 
 bulb.turn_on()
 
 # time.sleep(0.1)
 
-bulb.turn_off()
+# bulb.turn_off()
 
 # bulb.set_white(0,0, nowait=True)
 

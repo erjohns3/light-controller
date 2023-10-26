@@ -1,0 +1,104 @@
+{
+    "daybetter": {
+        "warm": {
+            "type": "static",
+            "temp": 2500
+        },
+        "cool": {
+            "type": "static",
+            "temp": 6500
+        },
+        "red": {
+            "type": "static",
+            "hue": 0,
+            "sat": 100
+        },
+        "orange": {
+            "type": "static",
+            "hue": 11,
+            "sat": 100
+        },
+        "green": {
+            "type": "static",
+            "hue": 120,
+            "sat": 100
+        },
+        "cyan": {
+            "type": "static",
+            "hue": 130,
+            "sat": 100
+        },
+        "blue": {
+            "type": "static",
+            "hue": 240,
+            "sat": 100
+        },
+        "purple": {
+            "type": "static",
+            "hue": 270,
+            "sat": 100
+        },
+        "magenta": {
+            "type": "static",
+            "hue": 300,
+            "sat": 100
+        },
+        "pink": {
+            "type": "static",
+            "hue": 345,
+            "sat": 100
+        }
+    },
+    "strip":{
+        "warm": {
+            "type": "static",
+            "hue": 30,
+            "sat": 50
+        },
+        "cool": {
+            "type": "static",
+            "hue": 30,
+            "sat": 50
+        },
+        "red": {
+            "type": "static",
+            "hue": 0,
+            "sat": 100
+        },
+        "orange": {
+            "type": "static",
+            "hue": 11,
+            "sat": 100
+        },
+        "green": {
+            "type": "static",
+            "hue": 120,
+            "sat": 100
+        },
+        "cyan": {
+            "type": "static",
+            "hue": 130,
+            "sat": 100
+        },
+        "blue": {
+            "type": "static",
+            "hue": 240,
+            "sat": 100
+        },
+        "purple": {
+            "type": "static",
+            "hue": 270,
+            "sat": 100
+        },
+        "magenta": {
+            "type": "static",
+            "hue": 300,
+            "sat": 100
+        },
+        "pink": {
+            "type": "static",
+            "hue": 345,
+            "sat": 100
+        }
+    }
+}

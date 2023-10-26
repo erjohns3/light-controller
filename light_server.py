@@ -13,90 +13,133 @@ import colorsys
 import tinytuya
 
 
-
 esp = {
-    "ground": "192.168.86.40",
-    "basement": "192.168.86.42"
+    'ground': '192.168.86.40',
+    'basement': '192.168.86.42'
 }
 
 devices = {
-    "Living Left Bulb": {
-        "room": "Living Room",
-        "type": "daybetter",
-        "name": "living left",
+    'Living Left Bulb': {
+        'room': 'Living Room',
+        'model': 'daybetter',
     },
-    "Living Right Bulb": {
-        "room": "Living Room",
-        "type": "daybetter",
-        "name": "Living Right"
+    'Living Right Bulb': {
+        'room': 'Living Room',
+        'model': 'daybetter',
     },
-    "Living Strip": {
-        "room": "Living Room",
-        "type": "strip",
-        "esp": "ground",
-        "segment": 2
+    # 'Living Strip': {
+    #     'room': 'Living Room',
+    #     'model': 'strip',
+    #     'esp': 'ground',
+    #     'segment': 2
+    # },
+    'Anteroom Bulb': {
+        'room': 'Anteroom',
+        'model': 'daybetter',
+    },
+    'Closet Bulb': {
+        'room': 'Closet',
+        'model': 'daybetter',
+    },
+    'Entryway Bulb': {
+        'room': 'Entryway',
+        'model': 'daybetter',
+    },
+    'Kitchen Bulb': {
+        'room': 'Kitchen',
+        'model': 'daybetter',
+    },
+    'Dining Bulb': {
+        'room': 'Dining',
+        'model': 'daybetter',
+    },
+    'Basement Steps Bulb': {
+        'room': 'Basement',
+        'model': 'daybetter',
+    },
+    'Basement Bulb': {
+        'room': 'Basement',
+        'model': 'daybetter',
     },   
-}
-
-patterns = {
-    "daybetter": {
-        "off": False,
-        "warm white": 0,
-        "cool white": 1000,
-        "red": [0, 1000],
-        "orange": [11, 1000],
-        "green": [120, 1000],
-        "cyan": [130, 1000],
-        "blue": [240, 1000],
-        "purple": [270, 1000],
-        "magenta": [300, 1000],
-        "pink": [345, 1000],
-    },
-    "strip":{
-        "off": False,
-        "warm white": 0,
-        "red": [0, 1000],
-        "orange": [11, 1000],
-        "green": [120, 1000],
-        "cyan": [130, 1000],
-        "blue": [240, 1000],
-        "purple": [270, 1000],
-        "magenta": [300, 1000],
-        "pink": [345, 1000],
-        "blue pink scroll": [],
-    }
-}
-
-scenes = {
-    "party": {
-        "living left bulb": ["green", 30],
-        "living right bulb": ["green", 30],
-        "living stip": "blue pink scroll"
-    },
-    "projector":{
-        "living left bulb": "off",
-        "living right bulb": "off",
-        "living strip": "off",
-        "anteroom bulb": "off",
-        "anteroom strip": "off"
-    }
 }
 
 tuya_devices = {}
 
-
 loc = pathlib.Path(__file__).parent.absolute()
 drink_io_folder = str(loc)
 
-with open(path.join(drink_io_folder, 'snapshot.json'), 'r') as f:
-    snapshot = json.loads(f.read())
+with open(path.join(drink_io_folder, 'devices.json'), 'r') as f:
+    tuya_devs = json.loads(f.read())
 
-# for device in snapshot['devices']:
-#     tuya_devices[device['name']] = tinytuya.BulbDevice(
-#         dev_id=device['id'],
-#         address=device['ip'],
-#         local_key=device['key'], 
-#         version=3.3)
+with open(path.join(drink_io_folder, 'tuya-raw.json'), 'r') as f:
+    tuya_raws = json.loads(f.read())
+
+with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
+    patterns = json.loads(f.read())
+
+with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
+    scenes = json.loads(f.read())
+
+print('connecting...')
+
+for raw in tuya_raws['result']:
+    name = raw['name']
+    if name in devices:
+        id = raw['id']
+        for dev in tuya_devs:
+            if dev['id'] == id:
+                tuya_devices[name] = tinytuya.BulbDevice(
+                    dev_id=dev['id'],
+                    address=dev['ip'],
+                    local_key=dev['key'], 
+                    version=dev['version'])
+                print(f'{name}: loaded')
+                break
+
+print('init')
+
+def update_status(name):
+    model = devices[name]['model']
+    pattern = 'red'
+    val = 10
+    power = False
+    online = False
+    if devices[name]['model'] == 'daybetter':
+        result = tuya_devices[name].state()
+        print(name)
+        print(result)
+        if 'is_on' in result:
+            power = result['is_on']
+            online = True
+            if result['mode'] == 'white':
+                val = result['brightness'] / 10
+                temp = result['colourtemp']*4 + 2500
+                for pattern_name in patterns[model]:
+                    if 'temp' in patterns[model][pattern_name]:
+                        if temp == patterns[model][pattern_name]['temp']:
+                            pattern = pattern_name
+            elif result['mode'] == 'colour':
+                hue = round(int(result['colour'][0:4], 16))
+                sat = round(int(result['colour'][4:8], 16) / 10)
+                val = round(int(result['colour'][8:12], 16) / 10)
+                for pattern_name in patterns[model]:
+                    if 'hue' in patterns[model][pattern_name]:
+                        if hue == patterns[model][pattern_name]['hue'] and sat == patterns[model][pattern_name]['sat']:
+                            pattern = pattern_name
+    status[name] = {
+        'pattern': pattern,
+        'val': val,
+        'power': power,
+        'online': online
+    }
+    print(status[name])
+
+
+status = {}
+for name in devices:
+    update_status(name)
+
+# ret = tuya_devices['Basement'].set_hsv(0,1,1)
 
 def hsv2rgb(h,s,v):
     return tuple(i * 255 for i in colorsys.hsv_to_rgb(h/360.0, s/255.0, v/255.0))
@@ -112,15 +155,14 @@ sockets = []
 
 
 async def init_client(websocket, path):
-    
-    print('---client found---')
 
     message = {
-        "config": {
-            "devices": devices,
-            "patterns": patterns,
-            "scenes": scenes,
-        }
+        'config': {
+            'devices': devices,
+            'patterns': patterns,
+            'scenes': scenes,
+        },
+        'status': status
     }
     dump = json.dumps(message)
     try:
@@ -138,24 +180,65 @@ async def init_client(websocket, path):
             print('socket recv FAILED - ' + websocket.remote_address[0] + ' : ' + str(websocket.remote_address[1]), flush=True)
             break
 
-        msg = json.loads(msg_string)
+        try:
+            msg = json.loads(msg_string)
+        except:
+            print('NOT JSON: SKIP')
+            print(f'msg string: {msg_string}', flush=True)
+            continue
 
         print('message recieved: ', msg)
-        if 'type' in msg:
-            if msg['type'] == 'query' and 'uuid' in msg:
-                pass
+        if 'query' in msg:
+            pass
 
-            
-            broadcast_status = True
-
-
-async def send_status():
-    global broadcast_status
-    message = {
+        if 'commands' in msg:
+            for name in msg['commands']:
+                set_state(name, msg['commands'][name])
         
+        await broadcast_status()
+
+
+def set_state(device, state):
+    device_name = device
+    model = devices[device_name]['model']
+    if 'pattern' in state:
+        pattern_name = state['pattern']
+        pattern = patterns[model][pattern_name]
+        val = state['val']
+        if model == 'daybetter':
+            if 'temp' in pattern:
+                result = tuya_devices[device_name].set_white(val*10, (pattern['temp']-2500)//4)
+                # print(result)
+                # if result:
+                #     status[device_name]['pattern'] = pattern_name
+                #     status[device_name]['val'] = val
+            else:
+                result = tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+                # print(result)
+                # if result:
+                #     status[device_name]['pattern'] = pattern_name
+                #     status[device_name]['val'] = val
+        elif model == 'strip':
+            pass
+    if 'power' in state:
+        power = state['power']
+        if model == 'daybetter':
+            if power:
+                tuya_devices[device_name].turn_on()
+            else:
+                tuya_devices[device_name].turn_off()
+            # status[device_name]['power'] = power
+        elif model == 'strip':
+            pass
+    
+    update_status(device_name)
+
+
+async def broadcast_status():
+    message = {
+        'status': status
     }
     await broadcast(sockets, json.dumps(message))
-    broadcast_status = False
 
 
 async def broadcast(sockets, msg):
@@ -165,13 +248,16 @@ async def broadcast(sockets, msg):
         except:
             print(f'socket send failed. socket: {socket}', flush=True)
 
+
+
+
 ######################################################
 
 async def init_esp(reader, writer):
     id = await reader.read(1)
-    print(f"Connected: {id}")
+    print(f'Connected: {id}')
 
-    writer.write(b"Hello, world!")
+    writer.write(b'Hello, world!')
     await writer.drain()
 
     writer.close()

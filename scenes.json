@@ -1,0 +1,14 @@
+{
+    "party": {
+        "living left bulb": ["green", 30],
+        "living right bulb": ["green", 30],
+        "living stip": "blue pink scroll"
+    },
+    "projector":{
+        "living left bulb": "off",
+        "living right bulb": "off",
+        "living strip": "off",
+        "anteroom bulb": "off",
+        "anteroom strip": "off"
+    }
+}

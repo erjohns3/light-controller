@@ -1,64 +1,6 @@
 {
-    "timestamp": 1697474052.3022296,
+    "timestamp": 1698273661.3437073,
     "devices": [
-        {
-            "id": "eb2ab86443842c7d9c33lk",
-            "ip": "192.168.86.54",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Basement Steps",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:4a:b1",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 195,
-                    "23": 0,
-                    "24": "00f003e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eb6e96e008657132d7uyyt",
-            "ip": "192.168.86.80",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Kitchen",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:d9:a7",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 96,
-                    "23": 0,
-                    "24": "00ed03e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
         {
             "id": "eb69953d86f6995cc1qwif",
             "ip": "192.168.86.40",
@@ -77,40 +19,11 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "white",
-                    "22": 201,
+                    "21": "colour",
+                    "22": 198,
                     "23": 0,
-                    "24": "00e803e803e8",
+                    "24": "000b03e801f4",
                     "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eba0290f3410cdd19csl4f",
-            "ip": "192.168.86.38",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Living Right",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:ae:99",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 199,
-                    "23": 0,
-                    "24": "00ec03e803e8",
-                    "25": "00646400000003e803e800000000",
                     "26": 0
                 }
             },
@@ -135,10 +48,10 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "white",
+                    "21": "colour",
                     "22": 100,
                     "23": 0,
-                    "24": "00ea03e803e8",
+                    "24": "010e03e801f4",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -164,10 +77,10 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "white",
+                    "21": "colour",
                     "22": 10,
                     "23": 0,
-                    "24": "00e903e803e8",
+                    "24": "007803e8012c",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -176,14 +89,14 @@
             "ver": "3.3"
         },
         {
-            "id": "ebec4c6a743d43ded5wsja",
-            "ip": "192.168.86.69",
+            "id": "eba0290f3410cdd19csl4f",
+            "ip": "192.168.86.38",
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
-            "name": "Entryway",
+            "name": "Living Right",
             "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:ab:19",
+            "mac": "a0:92:08:8d:ae:99",
             "ability": 0,
             "token": "",
             "wf_cfg": "",
@@ -193,11 +106,11 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "white",
-                    "22": 99,
+                    "21": "colour",
+                    "22": 202,
                     "23": 0,
-                    "24": "00e903e803e8",
-                    "25": "000e0d0000000000000000c80000",
+                    "24": "000b03e801f4",
+                    "25": "00646400000003e803e800000000",
                     "26": 0
                 }
             },
@@ -221,11 +134,127 @@
             "type": "default",
             "dps": {
                 "dps": {
-                    "20": true,
-                    "21": "scene",
+                    "20": false,
+                    "21": "white",
                     "22": 10,
                     "23": 0,
-                    "24": "000003e803e8",
+                    "24": "000003e8000a",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb0929d74ca40c3ca0wz5v",
+            "ip": "192.168.86.95",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Dining Bulb",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:96:80",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "colour",
+                    "22": 1000,
+                    "23": 0,
+                    "24": "016403e803e3",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "ebec4c6a743d43ded5wsja",
+            "ip": "192.168.86.78",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Entryway",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:ab:19",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "white",
+                    "22": 10,
+                    "23": 0,
+                    "24": "00e903e803e8",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb2ab86443842c7d9c33lk",
+            "ip": "192.168.86.54",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Basement Steps",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:4a:b1",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": false,
+                    "21": "colour",
+                    "22": 195,
+                    "23": 0,
+                    "24": "007803e800c8",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb6e96e008657132d7uyyt",
+            "ip": "192.168.86.80",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Kitchen",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:d9:a7",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "colour",
+                    "22": 96,
+                    "23": 0,
+                    "24": "010e03e801f4",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
