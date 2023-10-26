@@ -114,6 +114,25 @@ def create_perphs():
             perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
 create_perphs()
 
+def try_connect_all():
+    for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
+        characteristic = try_connect(iface_index, device_name, mac_addr, perph)
+        if characteristic:
+            print_green(f'Connected to {device_name}')        
+            perphs[device_name] = [iface_index, mac_addr, perph, characteristic]
+        else:
+            print_red(f'Unable to connect to: {device_name}')
+
+
+def disconnect_all():
+    print_red(f'Disconnecting from all strips')
+    for device_name, (iface_index, mac_addr, perph, characteristic) in perphs.items():
+        if characteristic is not None:
+            print_yellow(f'Disconnecting {mac_addr}')
+            perph.disconnect()
+
+
+
 def try_connect(iface_index, device_name, mac_addr, perph):
     for i in range(5):
         try:
@@ -137,14 +156,30 @@ def is_connected(name):
     return name in perphs
 
 
+last_sent_color_to_device = {}
 # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
 def send_data(data, target='all'):
     encrypted_data = ideal_encryption.encrypt(data)
     
     for device_name, (iface_index, mac_addr, perph, _) in perphs.items():
-        if target == 'all' or target == device_name:        
+        if target == 'all' or target == device_name:
+            last_sent_color_to_device[device_name] = data
             characteristic.write(encrypted_data, withResponse=False)
             print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}, {dir(characteristic)}')
+
+
+def turn_on(target='all'):
+    last_data = ideal_protocol.single_color(255, 80, 5)
+    if device_name in last_sent_color_to_device:
+        last_data = last_sent_color_to_device[device_name]
+    else:
+        print_yellow(f'Warning, using default data because havent sent anything to this {target} yet')
+    send_data(data=last_data, target=target)
+
+
+def turn_off(target='all'):    
+    send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), target=target)
+
 
 
 
@@ -155,10 +190,7 @@ if __name__ == '__main__':
             print_green(f'Connected to {device_name}')        
             perphs[device_name] = [iface_index, mac_addr, perph, characteristic]
         else:
-            print_red(f'Unable to connect to: {device_name}, disconnecting from all')
-            for device_name, (iface_index, mac_addr, perph, _) in perphs.items():
-                print_yellow(f'Disconnecting {mac_addr}')
-                perph.disconnect()
+            print_red(f'Unable to connect to {device_name}')
             exit()
 
     try:

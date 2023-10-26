@@ -6,6 +6,7 @@ import asyncio
 import http.server
 import colorsys
 import socket
+import signal
 
 import websockets
 import tinytuya
@@ -134,7 +135,22 @@ with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
 with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
     scenes = json.loads(f.read())
 
-print('connecting...')
+
+def signal_handler(sig, frame):
+    print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
+    bluepy_send.disconnect_all()
+    sys.exit()
+
+signal.signal(signal.SIGINT, signal_handler)
+signal.signal(signal.SIGTERM, signal_handler)
+
+
+print('connecting to ideal strips...')
+bluepy_send.try_connect_all()
+print('inited ideal strip devices')
+
+
+print('connecting to tuya...')
 
 for raw in tuya_raws['result']:
     name = raw['name']
@@ -149,7 +165,6 @@ for raw in tuya_raws['result']:
                     version=dev['version'])
                 print(f'{name}: loaded')
                 break
-
 print('inited tuya devices')
 
 def update_status(name):
@@ -185,7 +200,7 @@ def update_status(name):
             status[name] = {}
         pattern = status[name].get('pattern', 'red')
         val = status[name].get('val', 10)
-        power = status[name].get('power', False)
+        power = status[name].get('power', True)
         if bluepy_send.is_connected(name):
             online = True
     status[name] = {
@@ -287,7 +302,7 @@ def set_state(device, state):
                 r, g, b = hsv2rgb(h, s, v)
                 print(f'converted from {h, s, v}, would send: {r, g, b} to {device_name}')
                 # data = ideal_protocol.single_color(r=r, g=g, b=b)
-                # bluepy.send_data()
+                # bluepy.send_data(target=device_name)
             status[device_name]['pattern'] = state['pattern']
             status[device_name]['val'] = state['val']
 
@@ -302,9 +317,11 @@ def set_state(device, state):
         elif model == 'strip':
             if power:
                 print(f'would power on {name}')
+                bluepy_send.turn_on(target=device_name)
             else:
                 print(f'would power off {name}')
-            status[name]['power'] = not power
+                bluepy_send.turn_off(target=device_name)
+            status[device_name]['power'] = power
     update_status(device_name)
 
 
