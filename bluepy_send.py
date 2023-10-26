@@ -65,9 +65,9 @@ antenna_bt_lights = [
 ]
 
 other_bt_lights = [
-    'living_right',
-    'living_left',
-    'entryway',
+    # 'living_right',
+    # 'living_left',
+    # 'entryway',
     'dining_right',
     'dining_left',
 ]
@@ -87,17 +87,17 @@ perphs = {}
 
 for iface_index, name_mac in iface_index_to_macs.items():
     for device_name, mac_addr in name_mac.items():
-        perphs[(iface_index, device_name, mac_addr)] = Peripheral(iface=iface_index)
+        perphs[(iface_index, device_name, mac_addr)] = [Peripheral(iface=iface_index), None]
     
 
 def try_connect(iface_index, device_name, mac_addr, perph):
     for i in range(5):
         try:
-            print_blue(f'Trying to connect to {device_name} - {mac_addr}')
+            print_blue(f'Trying to connect to {device_name} - {mac_addr} on iface {iface_index}')
             perph.connect(mac_addr, 'public')
 
             characteristics = perph.getCharacteristics()
-            i_think_writer_handle = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
+            i_think_writer_characteristic = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
             break
         except BTLEException as e:
             # BTLEDisconnectError is main disconnect
@@ -105,17 +105,18 @@ def try_connect(iface_index, device_name, mac_addr, perph):
             continue
     else:
         # 5 exceptions, returning False
-        return False
-    return True
+        return None
+    return i_think_writer_characteristic
 
 
-for (iface_index, device_name, mac_addr), perph in perphs.items():
-    result = try_connect(iface_index, device_name, mac_addr, perph)
-    if result:
+for (iface_index, device_name, mac_addr), (perph, _) in perphs.items():
+    characteristic = try_connect(iface_index, device_name, mac_addr, perph)
+    if characteristic:
         print_green(f'Connected to {device_name}')        
+        perphs[(iface_index, device_name, mac_addr)] = [perph, characteristic]
     else:
         print_red(f'Unable to connect to: {device_name}, disconnecting from all')
-        for (iface_index, device_name, mac_addr), perph in perphs.items():
+        for (iface_index, device_name, mac_addr), (perph, _) in perphs.items():
             print_yellow(f'Disconnecting {mac_addr}')
             perph.disconnect()
         exit()
@@ -124,9 +125,9 @@ for (iface_index, device_name, mac_addr), perph in perphs.items():
 # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
 def send_to_all(data):
     encrypted_data = ideal_encryption.encrypt(data)
-    for mac_addr, (_perph, i_think_writer_handle) in perphs.items():
-        i_think_writer_handle.write(encrypted_data, withResponse=False)
-        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {i_think_writer_handle}, {i_think_writer_handle.handle}, {dir(i_think_writer_handle)}')
+    for (iface_index, device_name, mac_addr), (perph, characteristic) in perphs.items():
+        characteristic.write(encrypted_data, withResponse=False)
+        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}, {dir(characteristic)}')
 
 try:
     while True:
@@ -159,7 +160,7 @@ except Exception as e:
     print_stacktrace()
     print_red('NORMAL Exception, stacktrace above')
 finally:
-    for mac_addr, (perph, _) in perphs.items():
+    for (iface_index, device_name, mac_addr), (perph, _) in perphs.items():
         print_yellow(f'Disconnecting {mac_addr}')
         perph.disconnect()
 
