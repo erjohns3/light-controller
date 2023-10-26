@@ -1,2 +1,4 @@
 temp/
 .vscode/
+*.temp
+__pycache__/

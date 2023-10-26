@@ -37,102 +37,74 @@ from helpers import *
 import ideal_encryption
 import ideal_protocol
 
-
-# sudo hcitool lescan > scan.temp
-# sort scan.temp | uniq
-
-
-# BE:2D:BE:87:93:52 STRING-879352
-# 03:28:49:6E:52:8E STRING-6E528E
-# DC:7F:1F:81:C1:B7 STRING-81C1B7
-# 67:8D:9B:5E:25:6B STRING-5E256B
-# 5A:06:01:CD:CF:C8 STRING-CDCFC8
-# 37:66:0E:1D:C0:F3 STRING-1DC0F3
-# DA:83:30:56:0E:55 STRING-560E55
-# D7:E4:A9:41:8F:75 STRING-418F75
-
-
-LIGHT_MAC_ADDRS = {
-    # i think nothing
-    # 'unknown1': '5c:7d:41:27:bd:87',
-    # 'unknown7': '7b:3d:7e:5e:96:d3',
-    # 'unknown8': '4d:36:2b:d5:af:f5',
-    # 'unknown11': '5a:be:57:c3:07:96',
-    # 'unknown16': 'ea:d8:d1:85:8b:68',
-    # 'unknown18': '25:51:bc:8c:0a:e3',
-    # 'unknown99': '72:dc:58:2e:a4:3e',
-
-
-    # untestested
-    # 'unknown3': '07:45:83:22:0d:11',
-    # 'unknown4': 'e7:ab:ef:44:5d:14',
-    # 'unknown5': 'ca:ee:d6:94:0c:d2',
-    # 'unknown9': '58:55:96:4c:41:15',
-    # 'unknown10': '60:80:90:6f:64:a3',
-    # 'unknown12': '43:aa:73:be:95:7f',
-    # 'unknown13': '6c:e3:8e:86:a9:c8',
-    # 'unknown15': '74:3b:5c:45:7f:52',
-    # 'unknown17': 'fb:bb:35:11:b7:61',
-
-
-
-    # 'dining_left':  '67:8D:9B:5E:25:6B',
-    # 'basement_front':  'DC:7F:1F:81:C1:B7',
-    # 'basement_back':  '5A:06:01:CD:CF:C8',    
-
-
-
-    'anteroom':  'D7:E4:A9:41:8F:75',
-
-    # 'living_right': 'BE:2D:BE:87:93:52',
-    # 'living_left':  '03:28:49:6E:52:8E',
-
-    # 'kitchen_stove': '3a:0e:2a:eb:c5:16',
-    # 'kitchen_sink': 'b9:11:bc:d2:78:e1',
-
-    # 'kitchen_left':  '37:66:0E:1D:C0:F3',
-    # 'kitchen_right': 'DA:83:30:56:0E:55',
-}
-
-
 from bluepy.btle import Peripheral, BTLEException, Scanner
 
 
-scanner = Scanner()
-devices = scanner.scan(15.0, passive=True)
+# scanner = Scanner()
+# devices = scanner.scan(22.0, passive=False)
 
-to_connect = {}
-for device in devices:
-    print(f'  {device.addr} - {device.getValueText(9)}')
-    for device_name, mac_addr in LIGHT_MAC_ADDRS.items():
-        if device.addr.upper() == mac_addr.upper():
-            to_connect[device_name] = mac_addr.upper()
+# to_connect = {}
+# for device in devices:
+#     print(f'  {device.addr} - {device.getValueText(9)}')
+#     for device_name, mac_addr in ideal_protocol.LIGHT_MAC_ADDRS.items():
+#         if device.addr.upper() == mac_addr.upper():
+#             to_connect[device_name] = mac_addr.upper()
 
-if len(to_connect) == 0:
-    print_red('No devices found')
-    exit()
-if len(to_connect) != len(LIGHT_MAC_ADDRS):
-    missed_names = set(LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
-    print_yellow(f'Missed: {natsorted(missed_names)}')
+# if len(to_connect) == 0:
+#     print_red('No devices found')
+#     exit()
+# if len(to_connect) != len(ideal_protocol.LIGHT_MAC_ADDRS):
+#     missed_names = set(ideal_protocol.LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
+#     print_yellow(f'Missed: {natsorted(missed_names)}')
 
-# to_connect = LIGHT_MAC_ADDRS
+to_connect = ideal_protocol.LIGHT_MAC_ADDRS
 connected_perphs = {}
 
-print_cyan('Sleeping for 20 seconds...')
-time.sleep(20)
+# print_cyan('Sleeping for 20 seconds...')
+# time.sleep(20)
+
+def send_to_all(data):
+    encrypted_data = ideal_encryption.encrypt(data)
+    for mac_addr, (_perph, i_think_writer_handle) in connected_perphs.items():
+        i_think_writer_handle.write(encrypted_data, withResponse=False)
+        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {i_think_writer_handle}, {i_think_writer_handle.handle}, {dir(i_think_writer_handle)}')
+
+# Sent data successfully! raw: 0f53474c530000645001000001000064, b'\x0fSGLS\x00\x00dP\x01\x00\x00\x01\x00\x00d', to BE:2D:BE:87:93:52, Characteristic <d44bc439-abfd-45a2-b575-925416129600>, ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'descs', 'getDescriptors', 'getHandle', 'handle', 'peripheral', 'propNames', 'properties', 'propertiesToString', 'props', 'read', 'supportsRead', 'uuid', 'valHandle', 'write']
+
+# connecting
+for device_name, mac_addr in to_connect.items():
+    perph = Peripheral(timeout=15)
+    for i in range(5):
+        try:
+            print_blue(f'Connecting to {device_name} - {mac_addr}')
+            perph.connect(mac_addr, 'public')
+
+            characteristics = perph.getCharacteristics()
+
+            i_think_writer_handle = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
+            connected_perphs[mac_addr] = (perph, i_think_writer_handle)
+            break
+        except BTLEException:
+            print_yellow(f'Failed to connect to {device_name} - {mac_addr}')
+            continue
+    else:
+        # 5 exceptions, disconnecting previous and exiting
+        for mac_addr, (perph, _) in connected_perphs.items():
+            print_yellow(f'Disconnecting {mac_addr}')
+            perph.disconnect()
+        print('5 exceptions, exiting')
+        exit()
+
 try:
-    for device_name, mac_addr in to_connect.items():
-        print_blue(f'Connecting to {device_name} - {mac_addr}')
-        perph = Peripheral(timeout=5)
-        perph.connect(mac_addr, 'public')
+    # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
 
-        characteristics = perph.getCharacteristics()
+    # flash 50, 0, 100 50 0, 0 0 0, 0 50 100
+    # flash 50, 0, 0 0 0, 255 0 0
 
-        i_think_writer_handle = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
-        connected_perphs[mac_addr] = (perph, i_think_writer_handle)
 
-        # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
-
+    # flash 10, .4, 0 0 0, 255 0 0
+    # flash 10, .4, 0 0 0, 1 0 0
+    # flash 10, 1, 10 1 1, 1 10 1
     while True:
         # cmd_to_run = input(f'Enter your command from {list(known_cmd_hexes.keys())}\n')
         # data = bytes.fromhex(known_cmd_hexes[cmd_to_run])
@@ -146,15 +118,26 @@ try:
             data = ideal_protocol.flash_light(True)        
         elif cmd_to_run == 'flash_light false':
             data = ideal_protocol.flash_light(False)        
+        elif cmd_to_run.startswith('flash '):
+            cmd_to_run = cmd_to_run.replace('flash ', '')
+            time_and_colors = cmd_to_run.split(',')
+            
+            times = int(time_and_colors[0].strip())
+            speed = float(time_and_colors[1].strip())
+            
+            for i in range(times):
+                for index, color in enumerate(time_and_colors[2:]):
+                    nums = list(map(int, color.strip().split(' ')))
+                    print(f'color: {index}: got {nums}')
+                    data = ideal_protocol.single_color(*nums)
+                    send_to_all(data)
+                    time.sleep(speed)
+            continue
         else:
-            nums = list(map(int, cmd_to_run.split(' ')))
+            nums = list(map(int, cmd_to_run.strip().split(' ')))
             data = ideal_protocol.single_color(*nums)
 
-        encrypted_data = ideal_encryption.encrypt(data)
-        for mac_addr, (_perph, i_think_writer_handle) in connected_perphs.items():
-            i_think_writer_handle.write(encrypted_data, withResponse=False)
-            print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {device_name}, {mac_addr}')
-
+        send_to_all(data)
 
     # i_think_reader = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129601')[0]
     # response = i_think_reader.read()
@@ -172,9 +155,17 @@ finally:
         perph.disconnect()
 
 
+# SERVICES
+#   0000fd00-0000-1000-8000-00805f9b34fb (Handle: 15): Vendor specific
+#   0000ae00-0000-1000-8000-00805f9b34fb (Handle: 128): Vendor specific
+#   0000fff0-0000-1000-8000-00805f9b34fb (Handle: 4): Vendor specific  # this is the one thats worked so far
 
+
+# and yet blupy says handle: 5??
+
+# CHARACTERISTICS??
 # Handle: 3, UUID: 00002a00-0000-1000-8000-00805f9b34fb
-# Handle: 6, UUID: d44bc439-abfd-45a2-b575-925416129600
+# Handle: 6, UUID: d44bc439-abfd-45a2-b575-925416129600 # this is whats worked so far
 # Handle: 9, UUID: d44bc439-abfd-45a2-b575-92541612960a
 # Handle: 11, UUID: d44bc439-abfd-45a2-b575-92541612960b
 # Handle: 13, UUID: d44bc439-abfd-45a2-b575-925416129601
@@ -184,17 +175,11 @@ finally:
 # Handle: 132, UUID: 0000ae02-0000-1000-8000-00805f9b34fb
 
 
-        # for characteristic in characteristics:
-        #     print('Handle: {}, UUID: {}'.format(characteristic.getHandle(), characteristic.uuid))
-
-
-
+# for characteristic in characteristics:
+#     print('Handle: {}, UUID: {}'.format(characteristic.getHandle(), characteristic.uuid))
 
 
 # meschpi old$ sudo hcitool lescan
-
-
-
 
 # WORKS
     # sudo hcitool lescan
@@ -212,8 +197,6 @@ finally:
     # sudo hcitool -i hci0 lescan
     # sudo hcitool -i hci0 lecc BE:2D:BE:87:93:52
     # sudo hcitool -i hci0 ledc 75
-
-
 
 # hciconfig -a
 # hci1:   Type: Primary  Bus: UART
@@ -251,9 +234,6 @@ finally:
 #         Manufacturer: Cambridge Silicon Radio (10)
 
 
-
-
-
 # hci0:   Type: Primary  Bus: USB
 #         BD Address: 00:E0:4C:6E:8C:03  ACL MTU: 1021:6  SCO MTU: 255:12
 #         UP RUNNING 
@@ -270,4 +250,27 @@ finally:
 #         HCI Version: 5.1 (0xa)  Revision: 0x9a9
 #         LMP Version: 5.1 (0xa)  Subversion: 0x8a6b
 #         Manufacturer: Realtek Semiconductor Corporation (93)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
