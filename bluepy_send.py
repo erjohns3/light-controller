@@ -78,20 +78,19 @@ other_bt_lights =   {name:mac for name, mac in ideal_protocol.LIGHT_MAC_ADDRS.it
 
 # sudo hcitool dev  ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
-bt_index_to_macs = {
+iface_index_to_macs = {
     2: antenna_bt_lights, # not sure about these orders
     1: other_bt_lights,
 }
 
-
 perphs = {}
 
-for bt_index, name_mac in bt_index_to_macs.items():
+for iface_index, name_mac in iface_index_to_macs.items():
     for device_name, mac_addr in name_mac.items():
-        perphs[(bt_index, device_name, mac_addr)] = Peripheral(timeout=15)
+        perphs[(iface_index, device_name, mac_addr)] = Peripheral(iface=iface_index)
     
 
-def try_connect(bt_index, device_name, mac_addr, perph):
+def try_connect(iface_index, device_name, mac_addr, perph):
     for i in range(5):
         try:
             print_blue(f'Trying to connect to {device_name} - {mac_addr}')
@@ -100,24 +99,26 @@ def try_connect(bt_index, device_name, mac_addr, perph):
             characteristics = perph.getCharacteristics()
             i_think_writer_handle = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
             break
-        except BTLEException:
-            print_yellow(f'Failed to connect to {device_name} - {mac_addr}, stacktrace is {get_stack_trace()}')
+        except BTLEException as e:
+            # BTLEDisconnectError is main disconnect
+            print_yellow(f'Exception {e}. Failed to connect to {device_name} - {mac_addr}, stacktrace is {get_stack_trace()}')
             continue
     else:
-        # 5 exceptions, disconnecting previous and exiting
-        for mac_addr, (perph, _) in perphs.items():
-            print_yellow(f'Disconnecting {mac_addr}')
-            perph.disconnect()
+        # 5 exceptions, returning False
         return False
     return True
 
 
-for (bt_index, device_name, mac_addr), perph in perphs.items():
-    result = try_connect(bt_index, device_name, mac_addr, perph)
+for (iface_index, device_name, mac_addr), perph in perphs.items():
+    result = try_connect(iface_index, device_name, mac_addr, perph)
     if result:
         print_green(f'Connected to {device_name}')        
     else:
-        print_red(f'Unable to connect to: {device_name}')
+        print_red(f'Unable to connect to: {device_name}, disconnecting from all')
+        for (iface_index, device_name, mac_addr), perph in perphs.items():
+            print_yellow(f'Disconnecting {mac_addr}')
+            perph.disconnect()
+        exit()
 
 
 # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)

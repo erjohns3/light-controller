@@ -25,6 +25,7 @@ LIGHT_MAC_ADDRS = {
     'kitchen_stove': '3a:0e:2a:eb:c5:16',
     'kitchen_sink': 'b9:11:bc:d2:78:e1',
 }
+LIGHT_MAC_ADDRS = {name: mac_addr.upper() for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 
 
