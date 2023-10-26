@@ -39,6 +39,30 @@ import ideal_encryption
 import ideal_protocol
 
 
+LIGHT_MAC_ADDRS = {
+    # 'basement_front strip':  'DC:7F:1F:81:C1:B7',
+    # 'basement_back strip':  '5A:06:01:CD:CF:C8',
+
+    'entryway strip': '0F:38:85:75:9F:D2',
+    'dining_right strip': '0D:9A:5F:FB:74:63',
+    'dining_left strip':  '67:8D:9B:5E:25:6B',
+
+    'anteroom strip':  'D7:E4:A9:41:8F:75',
+
+    'living_right strip': 'BE:2D:BE:87:93:52',
+    'living_left strip':  '03:28:49:6E:52:8E',
+
+    'kitchen_left strip':  '37:66:0E:1D:C0:F3',
+    'kitchen_right strip': 'DA:83:30:56:0E:55',
+
+    'kitchen_stove strip': '3a:0e:2a:eb:c5:16',
+    'kitchen_sink strip': 'b9:11:bc:d2:78:e1',
+}
+LIGHT_MAC_ADDRS = {name: mac_addr.upper() for name, mac_addr in LIGHT_MAC_ADDRS.items()}
+MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
+
+
+
 # scanner = Scanner()
 # devices = scanner.scan(22.0, passive=False)
 
@@ -57,23 +81,23 @@ import ideal_protocol
 #     print_yellow(f'Missed: {natsorted(missed_names)}')
 
 antenna_bt_lights = [
-    'anteroom',
-    'kitchen_left',
-    'kitchen_right',
-    'kitchen_stove',
-    'kitchen_sink',
+    'anteroom strip',
+    'kitchen_left strip',
+    'kitchen_right strip',
+    'kitchen_stove strip',
+    'kitchen_sink strip',
 ]
 
 other_bt_lights = [
-    # 'living_right',
-    # 'living_left',
-    # 'entryway',
-    'dining_right',
-    'dining_left',
+    # 'living_right strip',
+    # 'living_left strip',
+    # 'entryway strip',
+    'dining_right strip',
+    'dining_left strip',
 ]
 
-antenna_bt_lights = {name:mac for name, mac in ideal_protocol.LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
-other_bt_lights =   {name:mac for name, mac in ideal_protocol.LIGHT_MAC_ADDRS.items() if name in other_bt_lights}
+antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
+other_bt_lights =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights}
 
 
 # sudo hcitool dev  ->  hci0 MAC_ADDR
@@ -84,18 +108,17 @@ iface_index_to_macs = {
 }
 
 perphs = {}
-
-for iface_index, name_mac in iface_index_to_macs.items():
-    for device_name, mac_addr in name_mac.items():
-        perphs[(iface_index, device_name, mac_addr)] = [Peripheral(iface=iface_index), None]
-    
+def create_perphs():
+    for iface_index, name_mac in iface_index_to_macs.items():
+        for device_name, mac_addr in name_mac.items():
+            perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
+create_perphs()
 
 def try_connect(iface_index, device_name, mac_addr, perph):
     for i in range(5):
         try:
             print_blue(f'Trying to connect to {device_name} - {mac_addr} on iface {iface_index}')
             perph.connect(mac_addr, 'public')
-
             characteristics = perph.getCharacteristics()
             i_think_writer_characteristic = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
             break
@@ -105,64 +128,73 @@ def try_connect(iface_index, device_name, mac_addr, perph):
             continue
     else:
         # 5 exceptions, returning False
+        print('returning false')
         return None
     return i_think_writer_characteristic
 
 
-for (iface_index, device_name, mac_addr), (perph, _) in perphs.items():
-    characteristic = try_connect(iface_index, device_name, mac_addr, perph)
-    if characteristic:
-        print_green(f'Connected to {device_name}')        
-        perphs[(iface_index, device_name, mac_addr)] = [perph, characteristic]
-    else:
-        print_red(f'Unable to connect to: {device_name}, disconnecting from all')
-        for (iface_index, device_name, mac_addr), (perph, _) in perphs.items():
-            print_yellow(f'Disconnecting {mac_addr}')
-            perph.disconnect()
-        exit()
+def is_connected(name):
+    return name in perphs
 
 
 # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
-def send_to_all(data):
+def send_data(data, target='all'):
     encrypted_data = ideal_encryption.encrypt(data)
-    for (iface_index, device_name, mac_addr), (perph, characteristic) in perphs.items():
-        characteristic.write(encrypted_data, withResponse=False)
-        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}, {dir(characteristic)}')
+    
+    for device_name, (iface_index, mac_addr, perph, _) in perphs.items():
+        if target == 'all' or target == device_name:        
+            characteristic.write(encrypted_data, withResponse=False)
+            print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}, {dir(characteristic)}')
 
-try:
-    while True:
-        cmd_to_run = input(blue(f'Enter "red green blue red2=red green2=green blue2=blue speed=80 saturation=100" values 0 - 255\n'))
-        if cmd_to_run.startswith('flash '):
-            cmd_to_run = cmd_to_run.replace('flash ', '')
-            time_and_colors = cmd_to_run.split(',')
-            
-            times = int(time_and_colors[0].strip())
-            speed = float(time_and_colors[1].strip())
-            
-            for i in range(times):
-                for index, color in enumerate(time_and_colors[2:]):
-                    nums = list(map(int, color.strip().split(' ')))
-                    print(f'color: {index}: got {nums}')
-                    data = ideal_protocol.single_color(*nums)
-                    send_to_all(data)
-                    time.sleep(speed)
-            continue
+
+
+if __name__ == '__main__':
+    for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
+        characteristic = try_connect(iface_index, device_name, mac_addr, perph)
+        if characteristic:
+            print_green(f'Connected to {device_name}')        
+            perphs[device_name] = [iface_index, mac_addr, perph, characteristic]
         else:
-            nums = list(map(int, cmd_to_run.strip().split(' ')))
-            data = ideal_protocol.single_color(*nums)
+            print_red(f'Unable to connect to: {device_name}, disconnecting from all')
+            for device_name, (iface_index, mac_addr, perph, _) in perphs.items():
+                print_yellow(f'Disconnecting {mac_addr}')
+                perph.disconnect()
+            exit()
 
-        send_to_all(data)
+    try:
+        while True:
+            cmd_to_run = input(blue(f'Enter "red green blue red2=red green2=green blue2=blue speed=80 saturation=100" values 0 - 255\n'))
+            if cmd_to_run.startswith('flash '):
+                cmd_to_run = cmd_to_run.replace('flash ', '')
+                time_and_colors = cmd_to_run.split(',')
+                
+                times = int(time_and_colors[0].strip())
+                speed = float(time_and_colors[1].strip())
+                
+                for i in range(times):
+                    for index, color in enumerate(time_and_colors[2:]):
+                        nums = list(map(int, color.strip().split(' ')))
+                        print(f'color: {index}: got {nums}')
+                        data = ideal_protocol.single_color(*nums)
+                        send_data(data, target='all')
+                        time.sleep(speed)
+                continue
+            else:
+                nums = list(map(int, cmd_to_run.strip().split(' ')))
+                data = ideal_protocol.single_color(*nums)
 
-except BTLEException as e:
-    print_stacktrace()
-    print_yellow('BTLEException, stacktrace above')
-except Exception as e:
-    print_stacktrace()
-    print_red('NORMAL Exception, stacktrace above')
-finally:
-    for (iface_index, device_name, mac_addr), (perph, _) in perphs.items():
-        print_yellow(f'Disconnecting {mac_addr}')
-        perph.disconnect()
+            send_data(data, target='all')
+
+    except BTLEException as e:
+        print_stacktrace()
+        print_yellow('BTLEException, stacktrace above')
+    except Exception as e:
+        print_stacktrace()
+        print_red('NORMAL Exception, stacktrace above')
+    finally:
+        for device_name, (iface_index, mac_addr, perph, _) in perphs.items():
+            print_yellow(f'Disconnecting {mac_addr}')
+            perph.disconnect()
 
 
 

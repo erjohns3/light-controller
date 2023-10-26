@@ -32,6 +32,8 @@ is_windows = lambda: platform.system() == "Windows"
 is_linux = lambda: platform.system() == "Linux"
 is_macos = lambda: platform.system() == "Darwin"
 
+is_andrewpi = lambda: get_hostname() == 'andrewpi'
+is_meschpi = lambda: get_hostname() == 'meschpi'
 is_marias_computer = lambda: get_hostname() == 'DESKTOP-IKO6828'
 is_ray = lambda: get_hostname() == 'ray'
 is_erics_laptop = lambda: get_hostname() == 'Eric-Laptop'
@@ -511,6 +513,13 @@ def dump_text_to_file(text, output_directory=get_temp_dir()):
     filepath = output_directory.joinpath(random_letters(15) + '.txt')
     filepath.write_text(text)
     return filepath
+
+def bytes_to_human_readable_string(size, decimal_places=2):
+    for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
+        if size < 1024.0 or unit == 'TB':  # stop at TB for simplicity
+            break
+        size /= 1024.0
+    return f"{size:.{decimal_places}f} {unit}"
 
 
 

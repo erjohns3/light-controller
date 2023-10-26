@@ -5,17 +5,74 @@ import pathlib
 import asyncio
 import http.server
 import colorsys
+import socket
 
 import websockets
 import tinytuya
 
+from helpers import *
+import bluepy_send
+import ideal_protocol
 
 esp = {
     'ground': '192.168.86.40',
     'basement': '192.168.86.42'
 }
 
+# to eric: dont change the key names, theres duplication in other files, will fix later
 devices = {
+    'entryway strip': {
+        'room': 'Entryway',
+        'model': 'strip',
+    },
+    'dining_right strip': {
+        'room': 'Dining',
+        'model': 'strip',
+    },
+    'dining_left strip': {
+        'room': 'Dining',
+        'model': 'strip',
+    },
+    'anteroom strip': {
+        'room': 'Anteroom',
+        'model': 'strip',
+    },
+    'living_right strip': {
+        'room': 'Living Room',
+        'model': 'strip',
+    },
+    'living_left strip': {
+        'room': 'Living Room',
+        'model': 'strip',
+    },
+
+    'kitchen_left strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+    'kitchen_right strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+
+    'kitchen_stove strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+    'kitchen_sink strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+
+    'basement_front strip': {
+        'room': 'Basement',
+        'model': 'strip',
+    },
+    'basement_back strip': {
+        'room': 'Basement',
+        'model': 'strip',
+    },
+
     'Living Left Bulb': {
         'room': 'Living Room',
         'model': 'daybetter',
@@ -93,7 +150,7 @@ for raw in tuya_raws['result']:
                 print(f'{name}: loaded')
                 break
 
-print('init')
+print('inited tuya devices')
 
 def update_status(name):
     model = devices[name]['model']
@@ -123,6 +180,14 @@ def update_status(name):
                     if 'hue' in patterns[model][pattern_name]:
                         if hue == patterns[model][pattern_name]['hue'] and sat == patterns[model][pattern_name]['sat']:
                             pattern = pattern_name
+    if devices[name]['model'] == 'strip':
+        if name not in status:
+            status[name] = {}
+        pattern = status[name].get('pattern', 'red')
+        val = status[name].get('val', 10)
+        power = status[name].get('power', False)
+        if bluepy_send.is_connected(name):
+            online = True
     status[name] = {
         'pattern': pattern,
         'val': val,
@@ -152,7 +217,6 @@ sockets = []
 
 
 async def init_client(websocket, path):
-
     message = {
         'config': {
             'devices': devices,
@@ -216,7 +280,17 @@ def set_state(device, state):
                 #     status[device_name]['pattern'] = pattern_name
                 #     status[device_name]['val'] = val
         elif model == 'strip':
-            pass
+            if 'temp' in pattern:
+                print_red('andrew: idk what to do here')
+            else:            
+                h, s, v = pattern['hue'], pattern['sat'] * 2.55, val * 2.55
+                r, g, b = hsv2rgb(h, s, v)
+                print(f'converted from {h, s, v}, would send: {r, g, b} to {device_name}')
+                # data = ideal_protocol.single_color(r=r, g=g, b=b)
+                # bluepy.send_data()
+            status[device_name]['pattern'] = state['pattern']
+            status[device_name]['val'] = state['val']
+
     if 'power' in state:
         power = state['power']
         if model == 'daybetter':
@@ -226,8 +300,11 @@ def set_state(device, state):
                 tuya_devices[device_name].turn_off()
             # status[device_name]['power'] = power
         elif model == 'strip':
-            pass
-    
+            if power:
+                print(f'would power on {name}')
+            else:
+                print(f'would power off {name}')
+            status[name]['power'] = not power
     update_status(device_name)
 
 
@@ -261,7 +338,21 @@ async def init_esp(reader, writer):
 
 ######################################################
 
+if is_andrewpi():
+    local_ip = '192.168.86.84'
+else:
+    local_ip = 'UNKNOWN_IP'
+try:
+    info = socket.gethostbyname_ex(socket.gethostname())
+    if '127.0.1' not in info[2][0]:
+        local_ip = info[2][0]
+    else:
+        print_yellow('warning, failed to gethostbyname_ex accurately, ip could be wrong')
+except:
+    pass
+
 def http_server():
+    print_green(f'Hosting website at: http://{local_ip}:{HTTP_PORT}', flush=True)
     httpd = http.server.ThreadingHTTPServer(('', HTTP_PORT), http.server.SimpleHTTPRequestHandler)
     httpd.serve_forever()
 
