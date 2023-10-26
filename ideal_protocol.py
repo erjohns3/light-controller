@@ -11,8 +11,8 @@ LIGHT_MAC_ADDRS = {
     # 'basement_back':  '5A:06:01:CD:CF:C8',
 
     'entryway': '0F:38:85:75:9F:D2',
-    # 'dining_right': '0D:9A:5F:FB:74:63',
-    # 'dining_left':  '67:8D:9B:5E:25:6B',
+    'dining_right': '0D:9A:5F:FB:74:63',
+    'dining_left':  '67:8D:9B:5E:25:6B',
 
     'anteroom':  'D7:E4:A9:41:8F:75',
 
@@ -20,7 +20,7 @@ LIGHT_MAC_ADDRS = {
     'living_left':  '03:28:49:6E:52:8E',
 
     'kitchen_left':  '37:66:0E:1D:C0:F3',
-    # 'kitchen_right': 'DA:83:30:56:0E:55',
+    'kitchen_right': 'DA:83:30:56:0E:55',
 
     'kitchen_stove': '3a:0e:2a:eb:c5:16',
     'kitchen_sink': 'b9:11:bc:d2:78:e1',

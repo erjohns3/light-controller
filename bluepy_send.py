@@ -30,14 +30,13 @@ import pathlib
 import sys
 
 from natsort import natsorted
+from bluepy.btle import Peripheral, BTLEException, Scanner
 
 parent_path = pathlib.Path(__file__).parent.absolute()
 sys.path.insert(0, str(parent_path.parent.resolve()))
 from helpers import *
 import ideal_encryption
 import ideal_protocol
-
-from bluepy.btle import Peripheral, BTLEException, Scanner
 
 
 # scanner = Scanner()
@@ -57,68 +56,78 @@ from bluepy.btle import Peripheral, BTLEException, Scanner
 #     missed_names = set(ideal_protocol.LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
 #     print_yellow(f'Missed: {natsorted(missed_names)}')
 
-to_connect = ideal_protocol.LIGHT_MAC_ADDRS
-connected_perphs = {}
+antenna_bt_lights = [
+    'anteroom',
+    'kitchen_left',
+    'kitchen_right',
+    'kitchen_stove',
+    'kitchen_sink',
+]
 
-# print_cyan('Sleeping for 20 seconds...')
-# time.sleep(20)
+other_bt_lights = [
+    'living_right',
+    'living_left',
+    'entryway',
+    'dining_right',
+    'dining_left',
+]
 
-def send_to_all(data):
-    encrypted_data = ideal_encryption.encrypt(data)
-    for mac_addr, (_perph, i_think_writer_handle) in connected_perphs.items():
-        i_think_writer_handle.write(encrypted_data, withResponse=False)
-        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {i_think_writer_handle}, {i_think_writer_handle.handle}, {dir(i_think_writer_handle)}')
+antenna_bt_lights = {name:mac for name, mac in ideal_protocol.LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
+other_bt_lights =   {name:mac for name, mac in ideal_protocol.LIGHT_MAC_ADDRS.items() if name in other_bt_lights}
 
-# Sent data successfully! raw: 0f53474c530000645001000001000064, b'\x0fSGLS\x00\x00dP\x01\x00\x00\x01\x00\x00d', to BE:2D:BE:87:93:52, Characteristic <d44bc439-abfd-45a2-b575-925416129600>, ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'descs', 'getDescriptors', 'getHandle', 'handle', 'peripheral', 'propNames', 'properties', 'propertiesToString', 'props', 'read', 'supportsRead', 'uuid', 'valHandle', 'write']
+bt_index_to_macs = {
+    0: antenna_bt_lights,
+    1: other_bt_lights,
+}
 
-# connecting
-for device_name, mac_addr in to_connect.items():
-    perph = Peripheral(timeout=15)
+
+perphs = {}
+
+for bt_index, name_mac in bt_index_to_macs.items():
+    for device_name, mac_addr in name_mac.items():
+        perphs[(bt_index, device_name, mac_addr)] = Peripheral(timeout=15)
+    
+
+def try_connect(bt_index, device_name, mac_addr, perph):
     for i in range(5):
         try:
-            print_blue(f'Connecting to {device_name} - {mac_addr}')
+            print_blue(f'Trying to connect to {device_name} - {mac_addr}')
             perph.connect(mac_addr, 'public')
 
             characteristics = perph.getCharacteristics()
-
             i_think_writer_handle = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
-            connected_perphs[mac_addr] = (perph, i_think_writer_handle)
             break
         except BTLEException:
             print_yellow(f'Failed to connect to {device_name} - {mac_addr}')
             continue
     else:
         # 5 exceptions, disconnecting previous and exiting
-        for mac_addr, (perph, _) in connected_perphs.items():
+        for mac_addr, (perph, _) in perphs.items():
             print_yellow(f'Disconnecting {mac_addr}')
             perph.disconnect()
-        print('5 exceptions, exiting')
-        exit()
+        return False
+    return True
+
+
+for (bt_index, device_name, mac_addr), perph in perphs.items():
+    result = try_connect(bt_index, device_name, mac_addr, perph)
+    if result:
+        print_green(f'Connected to {device_name}')        
+    else:
+        print_red(f'Unable to connect to: {device_name}')
+
+
+# alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
+def send_to_all(data):
+    encrypted_data = ideal_encryption.encrypt(data)
+    for mac_addr, (_perph, i_think_writer_handle) in perphs.items():
+        i_think_writer_handle.write(encrypted_data, withResponse=False)
+        print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {i_think_writer_handle}, {i_think_writer_handle.handle}, {dir(i_think_writer_handle)}')
 
 try:
-    # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
-
-    # flash 50, 0, 100 50 0, 0 0 0, 0 50 100
-    # flash 50, 0, 0 0 0, 255 0 0
-
-
-    # flash 10, .4, 0 0 0, 255 0 0
-    # flash 10, .4, 0 0 0, 1 0 0
-    # flash 10, 1, 10 1 1, 1 10 1
     while True:
-        # cmd_to_run = input(f'Enter your command from {list(known_cmd_hexes.keys())}\n')
-        # data = bytes.fromhex(known_cmd_hexes[cmd_to_run])
-
         cmd_to_run = input(blue(f'Enter "red green blue red2=red green2=green blue2=blue speed=80 saturation=100" values 0 - 255\n'))
-        if cmd_to_run == 'light_switch true':
-            data = ideal_protocol.light_switch(True)
-        elif cmd_to_run == 'light_switch false':
-            data = ideal_protocol.light_switch(False)
-        elif cmd_to_run == 'flash_light true':
-            data = ideal_protocol.flash_light(True)        
-        elif cmd_to_run == 'flash_light false':
-            data = ideal_protocol.flash_light(False)        
-        elif cmd_to_run.startswith('flash '):
+        if cmd_to_run.startswith('flash '):
             cmd_to_run = cmd_to_run.replace('flash ', '')
             time_and_colors = cmd_to_run.split(',')
             
@@ -139,10 +148,6 @@ try:
 
         send_to_all(data)
 
-    # i_think_reader = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129601')[0]
-    # response = i_think_reader.read()
-    # print('Response:', response.hex())
-
 except BTLEException as e:
     print_stacktrace()
     print_yellow('BTLEException, stacktrace above')
@@ -150,9 +155,41 @@ except Exception as e:
     print_stacktrace()
     print_red('NORMAL Exception, stacktrace above')
 finally:
-    for mac_addr, (perph, _) in connected_perphs.items():
+    for mac_addr, (perph, _) in perphs.items():
         print_yellow(f'Disconnecting {mac_addr}')
         perph.disconnect()
+
+
+
+# cmds
+    # flash 50, 0, 100 50 0, 0 0 0, 0 50 100
+    # flash 50, 0, 0 0 0, 255 0 0
+
+    # flash 10, .4, 0 0 0, 255 0 0
+    # flash 10, .4, 0 0 0, 1 0 0
+    # flash 10, 1, 10 1 1, 1 10 1
+
+
+
+# i_think_reader = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129601')[0]
+# response = i_think_reader.read()
+# print('Response:', response.hex())
+
+
+# if cmd_to_run == 'light_switch true':
+#     data = ideal_protocol.light_switch(True)
+# elif cmd_to_run == 'light_switch false':
+#     data = ideal_protocol.light_switch(False)
+# elif cmd_to_run == 'flash_light true':
+#     data = ideal_protocol.flash_light(True)        
+# elif cmd_to_run == 'flash_light false':
+#     data = ideal_protocol.flash_light(False)        
+
+
+
+
+
+# Sent data successfully! raw: 0f53474c530000645001000001000064, b'\x0fSGLS\x00\x00dP\x01\x00\x00\x01\x00\x00d', to BE:2D:BE:87:93:52, Characteristic <d44bc439-abfd-45a2-b575-925416129600>, ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'descs', 'getDescriptors', 'getHandle', 'handle', 'peripheral', 'propNames', 'properties', 'propertiesToString', 'props', 'read', 'supportsRead', 'uuid', 'valHandle', 'write']
 
 
 # SERVICES
