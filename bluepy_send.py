@@ -75,12 +75,13 @@ antenna_bt_lights = [
 
     'Dining Right Strip',
     'Dining Left Strip',
+
+    'Kitchen Sink Strip',
 ]
 
 other_bt_lights = [
-    # 'Kitchen Left Strip',
-    # 'Anteroom Strip',
-    # 'Kitchen Sink Strip',
+    'Anteroom Strip',
+    'Kitchen Left Strip',
 ]
 
 antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
