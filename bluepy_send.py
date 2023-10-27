@@ -74,8 +74,9 @@ antenna_bt_lights = [
     'Dining Right Strip',
     'Dining Left Strip',
 
-    'Living Right Strip',
-    'Living Left Strip',
+    'Kitchen Sink Strip',
+
+    'Kitchen Left Strip',
 
     # 'Basement Front Strip',
     # 'Basement Back Strip',
@@ -83,8 +84,11 @@ antenna_bt_lights = [
 
 other_bt_lights_1 = [
     'Anteroom Strip',
-    'Kitchen Left Strip',
-    'Kitchen Sink Strip',
+    
+    
+
+    'Living Right Strip',
+    'Living Left Strip',
 ]
 other_bt_lights_2 = [
     # 'Living Right Strip',
