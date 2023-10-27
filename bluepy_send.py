@@ -216,17 +216,29 @@ if __name__ == '__main__':
                         send_data(data, device_name='all')
                         time.sleep(speed)
                 continue
-            elif cmd_to_run.startswith('multi_color'):
-                cmd_to_run = cmd_to_run.replace('multi_color', '').strip()
-                data = ideal_protocol.multi_color_part_1()
-                send_data(data, device_name='all')
+            # elif cmd_to_run.startswith('multi_color'):
+            #     cmd_to_run = cmd_to_run.replace('multi_color', '').strip()
+                # data = ideal_protocol.multi_color_part_1(speed=1, color_arr_size=2, saturation=100)
+                # send_data(data, device_name='all')
 
-                already_encrypted_data = ideal_protocol.multi_color_part_2()
-                send_data(already_encrypted_data, encrypt=False, device_name='all')
+                # already_encrypted_data = ideal_protocol.multi_color_part_2()
+                # send_data(already_encrypted_data, encrypt=False, device_name='all')
             else:
                 nums = list(map(int, cmd_to_run.strip().split(' ')))
-                data = ideal_protocol.single_color(*nums)
-                send_data(data, device_name='all')
+
+                if len(nums) < 4:
+                    data = ideal_protocol.single_color(*nums)
+                    send_data(data, device_name='all')
+                else:
+                    # 255 0 0 255 0 255 80 100
+                    # 255 0 0 0 0 255 30 100
+                    r1, g1, b1, r2, g2, b2, speed, saturation = nums
+                    data = ideal_protocol.multi_color_part_1(speed=speed, color_arr_size=2, saturation=saturation)
+                    send_data(data, device_name='all')
+
+                    already_encrypted_data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
+                    send_data(already_encrypted_data, encrypt=False, device_name='all')
+
 
     except BTLEException as e:
         print_stacktrace()
