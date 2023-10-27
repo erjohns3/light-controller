@@ -48,14 +48,10 @@ devices = {
         'room': 'Anteroom',
         'model': 'strip',
     },
-
-    
     'Closet Bulb': {
         'room': 'Closet',
         'model': 'daybetter',
     },
-
-
     'Entryway Bulb': {
         'room': 'Entryway',
         'model': 'daybetter',
@@ -64,8 +60,6 @@ devices = {
         'room': 'Entryway',
         'model': 'strip',
     },
-
-
     'Kitchen Bulb': {
         'room': 'Kitchen',
         'model': 'daybetter',
@@ -86,8 +80,6 @@ devices = {
         'room': 'Kitchen',
         'model': 'strip',
     },
-
-
     'Dining Bulb': {
         'room': 'Dining',
         'model': 'daybetter',
@@ -100,8 +92,6 @@ devices = {
         'room': 'Dining',
         'model': 'strip',
     },
-
-
     'Basement Steps Bulb': {
         'room': 'Basement',
         'model': 'daybetter',
@@ -137,6 +127,23 @@ with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
 with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
     scenes = json.loads(f.read())
 
+with open(path.join(drink_io_folder, 'colors.json'), 'r') as f:
+    colors = json.loads(f.read())
+
+
+for strip_or_bulb, actual_colors in colors.items():
+    for name, val_dict in actual_colors.items():
+        hue, sat = val_dict['hue'], val_dict['sat']
+        patterns[strip_or_bulb][name] = {
+            'mode': 'static',
+            'hue': hue,
+            'sat': sat,
+        }
+
+        built_scene = {}    
+        for device_name in devices.keys():
+            built_scene[device_name] = {"pattern": name, "val": 100}
+        scenes[f'All {name}'] = built_scene
 
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
@@ -220,8 +227,12 @@ for name in devices:
 
 # ret = tuya_devices['Basement'].set_hsv(0,1,1)
 
+
 def hsv2rgb(h,s,v):
-    return tuple(i * 255 for i in colorsys.hsv_to_rgb(h/360.0, s/255.0, v/255.0))
+    return tuple(i * 255 for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
+
+# def hsv2rgb(h,s,v):
+#     return tuple(i * 255 for i in colorsys.hsv_to_rgb(h/360.0, s/255.0, v/255.0))
 
 rgb = hsv2rgb(1.75, 255, 255)
 
@@ -230,8 +241,6 @@ WEBSOCKET_PORT = 6101
 SOCKET_PORT = 6102
 
 sockets = []
-
-
 
 async def init_client(websocket, path):
     message = {
@@ -282,43 +291,58 @@ def set_state(device, state):
     if 'pattern' in state:
         pattern_name = state['pattern']
         pattern = patterns[model][pattern_name]
-        val = state['val']
+        pattern_val = state['val']
         if model == 'daybetter':
             if 'temp' in pattern:
-                result = tuya_devices[device_name].set_white(val*10, (pattern['temp']-2500)//4)
+                result = tuya_devices[device_name].set_white(pattern_val*10, (pattern['temp']-2500)//4)
                 # print(result)
                 # if result:
                 #     status[device_name]['pattern'] = pattern_name
                 #     status[device_name]['val'] = val
             else:
-                result = tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+                result = tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, pattern_val/100)
                 # print(result)
                 # if result:
                 #     status[device_name]['pattern'] = pattern_name
                 #     status[device_name]['val'] = val
         elif model == 'strip':
-            if 'temp' in pattern:
-                print_red('andrew: idk what to do here')
-            elif False: # this is when we set the 2 color chasing, also im just not updating state for client
-                ideal_scene = bluepy_send.ideal_scene['streaks_overwriting']
-                data = ideal_protocol.multi_color_part_1(model_index=ideal_scene, speed=speed, color_arr_size=2, saturation=saturation)
-                send_data(data, device_name=device_name)
+            if bluepy_send.is_connected(device_name):
+                if pattern['mode'] == 'static':
+                    h, s = pattern['hue'], pattern['sat']
+                    r, g, b = hsv2rgb(h, s, pattern_val)
+                    r, g, b = list(map(int, (r, g, b)))
+                    r, g, b = list(map(lambda x: max(0, min(255, x)), (r, g, b)))
+                    # print(f'converted from {h, s, pattern_val}, would send: {r, g, b} to {device_name}')
+                    data = ideal_protocol.single_color(r=r, g=g, b=b)
+                    bluepy_send.send_data(data=data, device_name=device_name)
+                else:
+                    # h1, s1, h2, s2 = pattern['hue_1'], pattern['sat_1'] * 2.55, pattern['hue_2'], pattern['sat_2'] * 2.55
+                    speed, mode = pattern['speed'], pattern['mode']
+                    
+                    (color_1, val_mult_1), (color_2, val_mult_2) = pattern['colors']
+                    h1, s1 = colors['strip'][color_1]['hue'], colors['strip'][color_1]['sat']
+                    h2, s2 = colors['strip'][color_2]['hue'], colors['strip'][color_2]['sat']
+                    
+                    r1, g1, b1 = hsv2rgb(h1, s1, pattern_val * val_mult_1)
+                    r1, g1, b1 = list(map(int, (r1, g1, b1)))
+                    r1, g1, b1 = list(map(lambda x: max(0, min(255, x)), (r1, g1, b1)))
 
-                r1, g1, b1 = (255, 0, 100)
-                r2, g2, b2 = (255, 0, 100)
-                data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
-                send_data(data, encrypt=False, device_name='all')
-            else:
-                h, s, v = pattern['hue'], pattern['sat'] * 2.55, val * 2.55
-                r, g, b = hsv2rgb(h, s, v)
-                r, g, b = list(map(int, (r, g, b)))
-                r, g, b = list(map(lambda x: max(0, min(255, x)), (r, g, b)))
-                print(f'converted from {h, s, v}, would send: {r, g, b} to {device_name}')
-                data = ideal_protocol.single_color(r=r, g=g, b=b)
-                bluepy_send.send_data(data=data, device_name=device_name)
-            status[device_name]['pattern'] = state['pattern']
-            status[device_name]['val'] = state['val']
-            status[device_name]['power'] = True
+
+                    r2, g2, b2 = hsv2rgb(h2, s2, pattern_val * val_mult_1)
+                    r2, g2, b2 = list(map(int, (r2, g2, b2)))
+                    r2, g2, b2 = list(map(lambda x: max(0, min(255, x)), (r2, g2, b2)))
+
+                    ideal_scene = bluepy_send.ideal_mode[mode]
+                    saturation = 100 # idk if this even does anything
+                    data = ideal_protocol.multi_color_part_1(model_index=ideal_scene, speed=speed, color_arr_size=2, saturation=saturation)
+                    bluepy_send.send_data(data, device_name=device_name)
+
+                    data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
+                    bluepy_send.send_data(data, encrypt=False, device_name=device_name)
+
+                status[device_name]['pattern'] = state['pattern']
+                status[device_name]['val'] = state['val']
+                status[device_name]['power'] = True
 
     if 'power' in state:
         power = state['power']

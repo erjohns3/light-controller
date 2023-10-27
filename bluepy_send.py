@@ -66,17 +66,17 @@ MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 
 
 antenna_bt_lights = [
-    'Anteroom Strip',
-    'Kitchen Left Strip',
-    'Kitchen Right Strip',
-    'Kitchen Stove Strip',
-    'Kitchen Sink Strip',
+    # 'Anteroom Strip',
+    # 'Kitchen Left Strip',
+    # 'Kitchen Right Strip',
+    # 'Kitchen Stove Strip',
+    # 'Kitchen Sink Strip',
 ]
 
 other_bt_lights = [
     'Living Right Strip',
     'Living Left Strip',
-    'Entryway Strip',
+    # 'Entryway Strip',
     # 'dining_right strip',
     # 'dining_left strip',
 ]
@@ -197,7 +197,7 @@ def turn_off(device_name='all'):
 # 2 255 0 255 255 0 255 80 100 # streaks overwriting double
 # 1 255 0 255 255 0 255 80 100 # terrible
 # 0 255 0 255 255 0 255 80 100 # streaks overwriting
-ideal_scene = {
+ideal_mode = {
     'blurred_scroll': 9,
     'idk1': 8,
     'idk2': 7,
@@ -207,7 +207,7 @@ ideal_scene = {
     'streaks_overwriting_backwards': 3,
     'streaks_overwriting_double': 2,
     'terrible': 1,
-    'streaks_overwriting': 0,
+    'scroll': 0,
 }
 
 
