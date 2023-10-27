@@ -91,9 +91,9 @@ antenna_bt_lights = [
 other_bt_lights = [
     # 'living_right strip',
     # 'living_left strip',
-    # 'entryway strip',
-    'dining_right strip',
-    'dining_left strip',
+    'entryway strip',
+    # 'dining_right strip',
+    # 'dining_left strip',
 ]
 
 antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
@@ -132,7 +132,6 @@ def disconnect_all():
             perph.disconnect()
 
 
-
 def try_connect(iface_index, device_name, mac_addr, perph):
     for i in range(5):
         try:
@@ -155,30 +154,43 @@ def try_connect(iface_index, device_name, mac_addr, perph):
 def is_connected(name):
     return name in perphs
 
+last_useful_data_send = {}
+def send_data_to_target(data, device_name, save=True):
+    print(f'send_data_to_target')
+    if device_name not in perphs:
+        return print_red(f'Error, {device_name} not in perphs')
 
-last_sent_color_to_device = {}
-# alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
-def send_data(data, target='all'):
+    iface_index, mac_addr, perph, characteristic = perphs[device_name]
+    if save:
+        last_useful_data_send[device_name] = data
+
     encrypted_data = ideal_encryption.encrypt(data)
-    
-    for device_name, (iface_index, mac_addr, perph, _) in perphs.items():
-        if target == 'all' or target == device_name:
-            last_sent_color_to_device[device_name] = data
-            characteristic.write(encrypted_data, withResponse=False)
-            print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}, {dir(characteristic)}')
+    characteristic.write(encrypted_data, withResponse=False)
+    print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}') 
+    return True
 
 
-def turn_on(target='all'):
-    last_data = ideal_protocol.single_color(255, 80, 5)
-    if device_name in last_sent_color_to_device:
-        last_data = last_sent_color_to_device[device_name]
+# alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
+def send_data(data, device_name='all', save=True):
+    if device_name == 'all':
+        for iter_device_name, (iface_index, mac_addr, perph, characteristic) in perphs.items():
+            send_data_to_target(data, iter_device_name, save=save)
     else:
-        print_yellow(f'Warning, using default data because havent sent anything to this {target} yet')
-    send_data(data=last_data, target=target)
+        send_data_to_target(data, device_name, save=save)
 
 
-def turn_off(target='all'):    
-    send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), target=target)
+def turn_on(device_name='all'):
+    last_data = ideal_protocol.single_color(255, 80, 5)
+    if device_name in last_useful_data_send:
+        last_data = last_useful_data_send[device_name]
+        print(f'turning on to last data: {last_data}')
+    else:
+        print_yellow(f'Warning, using default data because havent sent anything to this {device_name} yet')
+    send_data(data=last_data, device_name=device_name)
+
+
+def turn_off(device_name='all'):
+    send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name, save=False)
 
 
 
@@ -208,14 +220,14 @@ if __name__ == '__main__':
                         nums = list(map(int, color.strip().split(' ')))
                         print(f'color: {index}: got {nums}')
                         data = ideal_protocol.single_color(*nums)
-                        send_data(data, target='all')
+                        send_data(data, device_name='all')
                         time.sleep(speed)
                 continue
             else:
                 nums = list(map(int, cmd_to_run.strip().split(' ')))
                 data = ideal_protocol.single_color(*nums)
 
-            send_data(data, target='all')
+            send_data(data, device_name='all')
 
     except BTLEException as e:
         print_stacktrace()

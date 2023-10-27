@@ -300,11 +300,14 @@ def set_state(device, state):
             else:            
                 h, s, v = pattern['hue'], pattern['sat'] * 2.55, val * 2.55
                 r, g, b = hsv2rgb(h, s, v)
+                r, g, b = list(map(int, (r, g, b)))
+                r, g, b = list(map(lambda x: max(0, min(255, x)), (r, g, b)))
                 print(f'converted from {h, s, v}, would send: {r, g, b} to {device_name}')
-                # data = ideal_protocol.single_color(r=r, g=g, b=b)
-                # bluepy.send_data(target=device_name)
+                data = ideal_protocol.single_color(r=r, g=g, b=b)
+                bluepy_send.send_data(data=data, device_name=device_name)
             status[device_name]['pattern'] = state['pattern']
             status[device_name]['val'] = state['val']
+            status[device_name]['power'] = True
 
     if 'power' in state:
         power = state['power']
@@ -317,10 +320,10 @@ def set_state(device, state):
         elif model == 'strip':
             if power:
                 print(f'would power on {name}')
-                bluepy_send.turn_on(target=device_name)
+                bluepy_send.turn_on(device_name=device_name)
             else:
                 print(f'would power off {name}')
-                bluepy_send.turn_off(target=device_name)
+                bluepy_send.turn_off(device_name=device_name)
             status[device_name]['power'] = power
     update_status(device_name)
 
