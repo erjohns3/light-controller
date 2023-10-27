@@ -43,55 +43,39 @@ LIGHT_MAC_ADDRS = {
     # 'basement_front strip':  'DC:7F:1F:81:C1:B7',
     # 'basement_back strip':  '5A:06:01:CD:CF:C8',
 
-    'entryway strip': '0F:38:85:75:9F:D2',
-    'dining_right strip': '0D:9A:5F:FB:74:63',
-    'dining_left strip':  '67:8D:9B:5E:25:6B',
+    'Entryway Strip': '0F:38:85:75:9F:D2',
+    'Dining Right Strip': '0D:9A:5F:FB:74:63',
+    'Dining Left Strip':  '67:8D:9B:5E:25:6B',
 
-    'anteroom strip':  'D7:E4:A9:41:8F:75',
+    'Anteroom Strip':  'D7:E4:A9:41:8F:75',
 
-    'living_right strip': 'BE:2D:BE:87:93:52',
-    'living_left strip':  '03:28:49:6E:52:8E',
+    'Living Right Strip': 'BE:2D:BE:87:93:52',
+    'Living Left Strip':  '03:28:49:6E:52:8E',
 
-    'kitchen_left strip':  '37:66:0E:1D:C0:F3',
-    'kitchen_right strip': 'DA:83:30:56:0E:55',
+    'Kitchen Left Strip':  '37:66:0E:1D:C0:F3',
+    'Kitchen Right Strip': 'DA:83:30:56:0E:55',
 
-    'kitchen_stove strip': '3a:0e:2a:eb:c5:16',
-    'kitchen_sink strip': 'b9:11:bc:d2:78:e1',
+    'Kitchen Stove Strip': '3a:0e:2a:eb:c5:16',
+    'Kitchen Sink Strip': 'b9:11:bc:d2:78:e1',
 }
 LIGHT_MAC_ADDRS = {name: mac_addr.upper() for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 
 
 
-# scanner = Scanner()
-# devices = scanner.scan(22.0, passive=False)
-
-# to_connect = {}
-# for device in devices:
-#     print(f'  {device.addr} - {device.getValueText(9)}')
-#     for device_name, mac_addr in ideal_protocol.LIGHT_MAC_ADDRS.items():
-#         if device.addr.upper() == mac_addr.upper():
-#             to_connect[device_name] = mac_addr.upper()
-
-# if len(to_connect) == 0:
-#     print_red('No devices found')
-#     exit()
-# if len(to_connect) != len(ideal_protocol.LIGHT_MAC_ADDRS):
-#     missed_names = set(ideal_protocol.LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
-#     print_yellow(f'Missed: {natsorted(missed_names)}')
 
 antenna_bt_lights = [
-    'anteroom strip',
-    'kitchen_left strip',
-    'kitchen_right strip',
-    'kitchen_stove strip',
-    'kitchen_sink strip',
+    # 'Anteroom Strip',
+    # 'Kitchen Left Strip',
+    # 'Kitchen Right Strip',
+    # 'Kitchen Stove Strip',
+    # 'Kitchen Sink Strip',
 ]
 
 other_bt_lights = [
-    # 'living_right strip',
-    # 'living_left strip',
-    'entryway strip',
+    'Living Right Strip',
+    # 'Living Left Strip',
+    # 'Entryway Strip',
     # 'dining_right strip',
     # 'dining_left strip',
 ]
@@ -155,28 +139,32 @@ def is_connected(name):
     return name in perphs
 
 last_useful_data_send = {}
-def send_data_to_target(data, device_name, save=True):
+def send_data_to_target(data, device_name, encrypt=True, save=True):
     print(f'send_data_to_target')
     if device_name not in perphs:
         return print_red(f'Error, {device_name} not in perphs')
 
     iface_index, mac_addr, perph, characteristic = perphs[device_name]
-    if save:
+    if save and encrypt:
         last_useful_data_send[device_name] = data
 
-    encrypted_data = ideal_encryption.encrypt(data)
+    if encrypt:
+        encrypted_data = ideal_encryption.encrypt(data)
+    else:
+        encrypted_data = data    
+    
     characteristic.write(encrypted_data, withResponse=False)
     print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}') 
     return True
 
 
 # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
-def send_data(data, device_name='all', save=True):
+def send_data(data, device_name='all', encrypt=True, save=True):
     if device_name == 'all':
         for iter_device_name, (iface_index, mac_addr, perph, characteristic) in perphs.items():
-            send_data_to_target(data, iter_device_name, save=save)
+            send_data_to_target(data, iter_device_name, encrypt=encrypt, save=save)
     else:
-        send_data_to_target(data, device_name, save=save)
+        send_data_to_target(data, device_name, encrypt=encrypt, save=save)
 
 
 def turn_on(device_name='all'):
@@ -208,8 +196,8 @@ if __name__ == '__main__':
     try:
         while True:
             cmd_to_run = input(blue(f'Enter "red green blue red2=red green2=green blue2=blue speed=80 saturation=100" values 0 - 255\n'))
-            if cmd_to_run.startswith('flash '):
-                cmd_to_run = cmd_to_run.replace('flash ', '')
+            if cmd_to_run.startswith('flash'):
+                cmd_to_run = cmd_to_run.replace('flash', '').strip()
                 time_and_colors = cmd_to_run.split(',')
                 
                 times = int(time_and_colors[0].strip())
@@ -223,11 +211,17 @@ if __name__ == '__main__':
                         send_data(data, device_name='all')
                         time.sleep(speed)
                 continue
+            elif cmd_to_run.startswith('multi_color'):
+                cmd_to_run = cmd_to_run.replace('multi_color', '').strip()
+                data = ideal_protocol.multi_color_part_1()
+                send_data(data, device_name='all')
+
+                already_encrypted_data = ideal_protocol.multi_color_part_2()
+                send_data(already_encrypted_data, encrypt=False, device_name='all')
             else:
                 nums = list(map(int, cmd_to_run.strip().split(' ')))
                 data = ideal_protocol.single_color(*nums)
-
-            send_data(data, device_name='all')
+                send_data(data, device_name='all')
 
     except BTLEException as e:
         print_stacktrace()
@@ -240,6 +234,24 @@ if __name__ == '__main__':
             print_yellow(f'Disconnecting {mac_addr}')
             perph.disconnect()
 
+
+
+# scanner = Scanner()
+# devices = scanner.scan(22.0, passive=False)
+
+# to_connect = {}
+# for device in devices:
+#     print(f'  {device.addr} - {device.getValueText(9)}')
+#     for device_name, mac_addr in ideal_protocol.LIGHT_MAC_ADDRS.items():
+#         if device.addr.upper() == mac_addr.upper():
+#             to_connect[device_name] = mac_addr.upper()
+
+# if len(to_connect) == 0:
+#     print_red('No devices found')
+#     exit()
+# if len(to_connect) != len(ideal_protocol.LIGHT_MAC_ADDRS):
+#     missed_names = set(ideal_protocol.LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
+#     print_yellow(f'Missed: {natsorted(missed_names)}')
 
 
 # cmds

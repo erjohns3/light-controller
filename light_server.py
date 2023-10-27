@@ -22,58 +22,6 @@ esp = {
 
 # to eric: dont change the key names, theres duplication in other files, will fix later
 devices = {
-    'entryway strip': {
-        'room': 'Entryway',
-        'model': 'strip',
-    },
-    'dining_right strip': {
-        'room': 'Dining',
-        'model': 'strip',
-    },
-    'dining_left strip': {
-        'room': 'Dining',
-        'model': 'strip',
-    },
-    'anteroom strip': {
-        'room': 'Anteroom',
-        'model': 'strip',
-    },
-    'living_right strip': {
-        'room': 'Living Room',
-        'model': 'strip',
-    },
-    'living_left strip': {
-        'room': 'Living Room',
-        'model': 'strip',
-    },
-
-    'kitchen_left strip': {
-        'room': 'Kitchen',
-        'model': 'strip',
-    },
-    'kitchen_right strip': {
-        'room': 'Kitchen',
-        'model': 'strip',
-    },
-
-    'kitchen_stove strip': {
-        'room': 'Kitchen',
-        'model': 'strip',
-    },
-    'kitchen_sink strip': {
-        'room': 'Kitchen',
-        'model': 'strip',
-    },
-
-    'basement_front strip': {
-        'room': 'Basement',
-        'model': 'strip',
-    },
-    'basement_back strip': {
-        'room': 'Basement',
-        'model': 'strip',
-    },
-
     'Living Left Bulb': {
         'room': 'Living Room',
         'model': 'daybetter',
@@ -82,32 +30,78 @@ devices = {
         'room': 'Living Room',
         'model': 'daybetter',
     },
-    # 'Living Strip': {
-    #     'room': 'Living Room',
-    #     'model': 'strip',
-    #     'esp': 'ground',
-    #     'segment': 2
-    # },
+    'Living Right Strip': {
+        'room': 'Living Room',
+        'model': 'strip',
+    },
+    'Living Left Strip': {
+        'room': 'Living Room',
+        'model': 'strip',
+    },
+
+
     'Anteroom Bulb': {
         'room': 'Anteroom',
         'model': 'daybetter',
     },
+    'Anteroom Strip': {
+        'room': 'Anteroom',
+        'model': 'strip',
+    },
+
+    
     'Closet Bulb': {
         'room': 'Closet',
         'model': 'daybetter',
     },
+
+
     'Entryway Bulb': {
         'room': 'Entryway',
         'model': 'daybetter',
     },
+    'Entryway Strip': {
+        'room': 'Entryway',
+        'model': 'strip',
+    },
+
+
     'Kitchen Bulb': {
         'room': 'Kitchen',
         'model': 'daybetter',
     },
+    'Kitchen Left Strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+    'Kitchen Right Strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+    'Kitchen Stove Strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+    'Kitchen Sink Strip': {
+        'room': 'Kitchen',
+        'model': 'strip',
+    },
+
+
     'Dining Bulb': {
         'room': 'Dining',
         'model': 'daybetter',
     },
+    'Dining Right Strip': {
+        'room': 'Dining',
+        'model': 'strip',
+    },
+    'Dining Left Strip': {
+        'room': 'Dining',
+        'model': 'strip',
+    },
+
+
     'Basement Steps Bulb': {
         'room': 'Basement',
         'model': 'daybetter',
@@ -115,7 +109,15 @@ devices = {
     'Basement Bulb': {
         'room': 'Basement',
         'model': 'daybetter',
-    },   
+    },  
+    'Basement Front Strip': {
+        'room': 'Basement',
+        'model': 'strip',
+    },
+    'Basement Back Strip': {
+        'room': 'Basement',
+        'model': 'strip',
+    }, 
 }
 
 tuya_devices = {}

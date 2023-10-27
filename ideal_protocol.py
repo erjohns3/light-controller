@@ -82,6 +82,110 @@ def led_color_color_int_IDONTTHINKREAL(color_int):
     return bytearray([7, 67, 79, 76, 79, green, red, blue, 0, 0, 0, 0, 0, 0, 0, 0])
 
 
+# public void sendMutilColor(BleDevice bleDevice, LightsColor lightsColor, AgreementListener agreementListener) {
+#     int modelIndex = lightsColor.getModelIndex();
+#     LogUtil.d("===index:" + modelIndex);
+#     if (bleDevice.getProductType() == 3) {
+#         switch (modelIndex) {
+#             case 10:
+#                 modelIndex = 17;
+#                 break;
+#             case 11:
+#                 modelIndex = 18;
+#                 break;
+#             case 12:
+#                 modelIndex = 19;
+#                 break;
+#             case 13:
+#                 modelIndex = 10;
+#                 break;
+#             case 14:
+#                 modelIndex = 11;
+#                 break;
+#             case 15:
+#                 modelIndex = 12;
+#                 break;
+#             case 16:
+#                 modelIndex = 13;
+#                 break;
+#             case 17:
+#                 modelIndex = 14;
+#                 break;
+#             case 18:
+#                 modelIndex = 15;
+#                 break;
+#             case 19:
+#                 modelIndex = 16;
+#                 break;
+#         }
+#     }
+#     StringBuilder sb = new StringBuilder();
+#     sb.append("发送多色效果：");
+#     sb.append(modelIndex - 10);
+#     LogUtil.d(sb.toString());
+#     byte[] bArr = {10, 77, 85, 76, 84, (byte) (((byte) modelIndex) - 10), (byte) (!((lightsColor.getSceneType() == 12 && modelIndex == 10) ? !lightsColor.isReverseState() : lightsColor.isReverseState())), 100, (byte) lightsColor.getSpeed(), (byte) lightsColor.getColorsArr().size(), (byte) lightsColor.getSaturation(), 0, 0, 0, 0, 0};
+#     LogUtil.d("发送多色效果数据命令：" + ByteUtils.BinaryToHexString(bArr));
+#     byte[] encryptData = Agreement.getEncryptData(bArr);
+#     ArrayList<Integer> colorsArr = lightsColor.getColorsArr();
+#     byte[] bArr2 = new byte[colorsArr.size() * 3];
+#     for (int i = 0; i < colorsArr.size(); i++) {
+#         int intValue = colorsArr.get(i).intValue();
+#         int red = Color.red(intValue);
+#         int green = Color.green(intValue);
+#         int blue = Color.blue(intValue);
+#         int i2 = i * 3;
+#         bArr2[i2] = (byte) ColorConverter.calculationByColour(red, lightsColor.getSaturation());
+#         bArr2[i2 + 1] = (byte) ColorConverter.calculationByColour(green, lightsColor.getSaturation());
+#         bArr2[i2 + 2] = (byte) ColorConverter.calculationByColour(blue, lightsColor.getSaturation());
+#     }
+#     this.dataMap.put(bleDevice, bArr2);
+#     this.listenerMap.put(bleDevice, agreementListener);
+#     LogUtil.d("发送多色效果结果 :" + BleManager.getInstance().write(bleDevice, encryptData));
+# }
+
+
+# print(f'{bytes.fromhex(hex_string)}, {bytes.fromhex(hex_string).hex()}')
+def multi_color_part_1():
+    hex_string = '0a4d554c540700640102640000000000'
+    arr_1 = bytes([
+        10, 77, 85, 76, 84, 
+        7, # modelIndex - 10 
+        0, # (byte) (!((lightsColor.getSceneType() == 12 && modelIndex == 10) ? !lightsColor.isReverseState() : lightsColor.isReverseState())), 
+        100, # hardcoded i think
+        1, # (byte) lightsColor.getSpeed(), 
+        2, # (byte) lightsColor.getColorsArr().size(), 
+        100, # (byte) lightsColor.getSaturation(), 
+        0, 0, 0, 0, 0
+    ])
+    print(f'{bytes.fromhex(hex_string) == arr_1=}')
+    return bytes.fromhex(hex_string)
+
+
+def multi_color_part_2():
+    hex_string = '16000000ff0000ff0000ff0000ff0000ff0000ff00ff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+    return bytes.fromhex(hex_string)
+
+# def send_multi_color_real():    
+    # second half
+    # ArrayList<Integer> colorsArr = lightsColor.getColorsArr();
+    # byte[] bArr2 = new byte[colorsArr.size() * 3];
+    # for (int i = 0; i < colorsArr.size(); i++) {
+    #     int intValue = colorsArr.get(i).intValue();
+    #     int red = Color.red(intValue);
+    #     int green = Color.green(intValue);
+    #     int blue = Color.blue(intValue);
+    #     int i2 = i * 3;
+    #     bArr2[i2] = (byte) ColorConverter.calculationByColour(red, lightsColor.getSaturation());
+    #     bArr2[i2 + 1] = (byte) ColorConverter.calculationByColour(green, lightsColor.getSaturation());
+    #     bArr2[i2 + 2] = (byte) ColorConverter.calculationByColour(blue, lightsColor.getSaturation());
+    # }
+    # this.dataMap.put(bleDevice, bArr2);
+    # this.listenerMap.put(bleDevice, agreementListener);
+    # LogUtil.d("发送多色效果结果 :" + BleManager.getInstance().write(bleDevice, encryptData));
+
+
+
+
 # original
 # public static void sendSingleColor(LightsColor lightsColor) {
 #     int i;

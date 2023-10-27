@@ -52,13 +52,13 @@
     "strip":{
         "warm": {
             "type": "static",
-            "hue": 30,
-            "sat": 50
+            "hue": 15,
+            "sat": 60
         },
         "cool": {
             "type": "static",
-            "hue": 30,
-            "sat": 50
+            "hue": 240,
+            "sat": 10
         },
         "red": {
             "type": "static",
