@@ -253,22 +253,28 @@ if __name__ == '__main__':
                     data = ideal_protocol.single_color(*nums)
                     send_data(data, device_name='all')
                 else:
-                    # 0 255 0 0 0 0 0 80 100
-                    # 0 0 255 0 0 0 0 80 100
-                    # 0 0 0 255 0 0 0 80 100
-                    # 0 0 0 0 255 0 0 80 100
-                    # 0 0 0 0 0 255 0 80 100
-                    # 0 0 0 0 0 0 255 80 100
+                    # 0 2 255 0 0 0 0 0 80 100
+                    # 0 2 0 255 0 0 0 0 80 100
+                    # 0 2 0 0 255 0 0 0 80 100
+                    # 0 2 0 0 0 255 0 0 80 100
+                    # 0 2 0 0 0 0 255 0 80 100
+                    # 0 2 0 0 0 0 0 255 80 100
 
-                    # 0 255 0 0 0 0 0 80 100
-                    # 0 255 255 0 0 0 0 80 100
-                    # 0 255 0 255 0 0 0 80 100
-                    # 0 255 0 0 255 0 0 80 100
-                    # 0 255 0 0 0 255 0 80 100
-                    # 0 255 0 0 0 0 255 80 100
+                    # 0 2 255 0 0 0 0 0 80 100
+                    # 0 2 255 255 0 0 0 0 80 100
+                    # 0 2 255 0 255 0 0 0 80 100
+                    # 0 2 255 0 0 255 0 0 80 100
+                    # 0 2 255 0 0 0 255 0 80 100
 
-                    model, r1, g1, b1, r2, g2, b2, speed, saturation = nums
-                    data = ideal_protocol.multi_color_part_1(model_index=model, speed=speed, color_arr_size=2, saturation=saturation)
+                    # 0 2 50 100 0 30 0 50 100 100
+                    # 4 2 50 100 0 30 0 50 100 100
+                    # 4 7 10 30 80 30 20 50 0 100
+                   
+                    # 0 32 50 100 0 30 0 50 20 100
+
+
+                    model, color_arr_size, r1, g1, b1, r2, g2, b2, speed, saturation = nums
+                    data = ideal_protocol.multi_color_part_1(model_index=model, speed=speed, color_arr_size=color_arr_size, saturation=saturation)
                     send_data(data, device_name='all')
 
                     already_encrypted_data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
