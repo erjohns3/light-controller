@@ -41,8 +41,8 @@ import ideal_protocol
 
 
 LIGHT_MAC_ADDRS = {
-    # 'basement_front strip':  'DC:7F:1F:81:C1:B7',
-    # 'basement_back strip':  '5A:06:01:CD:CF:C8',
+    'Basement Front Strip':  'DC:7F:1F:81:C1:B7',
+    'Basement Back Strip':  '5A:06:01:CD:CF:C8',
 
     'Entryway Strip': '0F:38:85:75:9F:D2',
     'Dining Right Strip': '0D:9A:5F:FB:74:63',
@@ -66,8 +66,6 @@ MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 
 
 antenna_bt_lights = [
-    'Living Right Strip',
-    'Living Left Strip',
     'Entryway Strip',
 
     'Kitchen Stove Strip',
@@ -76,12 +74,17 @@ antenna_bt_lights = [
     'Dining Right Strip',
     'Dining Left Strip',
 
-    'Kitchen Sink Strip',
+    'Living Right Strip',
+    'Living Left Strip',
+
+    # 'Basement Front Strip',
+    # 'Basement Back Strip',
 ]
 
 other_bt_lights = [
     'Anteroom Strip',
     'Kitchen Left Strip',
+    'Kitchen Sink Strip',
 ]
 
 antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
@@ -91,8 +94,8 @@ other_bt_lights =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name i
 # sudo hcitool dev  ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
 iface_index_to_macs = {
-    1: antenna_bt_lights, # not sure about these orders
-    2: other_bt_lights,
+    0: antenna_bt_lights, # not sure about these orders
+    1: other_bt_lights,
 }
 
 perphs = {}
@@ -124,9 +127,9 @@ def try_connect(iface_index, device_name, mac_addr, perph):
     for i in range(5):
         try:
             print_blue(f'Trying to connect to {device_name} - {mac_addr} on iface {iface_index}')
-            perph.connect(mac_addr, 'public')
-            characteristics = perph.getCharacteristics()
-            i_think_writer_characteristic = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
+            perph.connect(mac_addr, 'public', iface=iface_index)
+            # characteristics = perph.getCharacteristics()
+            # i_think_writer_characteristic = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
             break
         except BTLEException as e:
             # BTLEDisconnectError is main disconnect
@@ -136,7 +139,8 @@ def try_connect(iface_index, device_name, mac_addr, perph):
         # 5 exceptions, returning False
         print('returning false')
         return None
-    return i_think_writer_characteristic
+    return True
+    # return i_think_writer_characteristic
 
 
 def is_connected(name):
@@ -164,7 +168,7 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
         handle_to_send = 9
     # print(f'{len(encrypted_data)=}, {encrypted_data}')
     perph.writeCharacteristic(handle_to_send, encrypted_data, withResponse=False)
-    print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}') 
+    print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}') 
     return True
 
 
