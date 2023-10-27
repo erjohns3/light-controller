@@ -77,6 +77,8 @@ antenna_bt_lights = [
     'Living Right Strip',
     'Living Left Strip',
 
+    'Kitchen Sink Strip',
+
     # 'Basement Front Strip',
     # 'Basement Back Strip',
 ]
@@ -84,7 +86,6 @@ antenna_bt_lights = [
 other_bt_lights_1 = [
     'Anteroom Strip',
     'Kitchen Left Strip',
-    'Kitchen Sink Strip',
 ]
 other_bt_lights_2 = [
     # 'Living Right Strip',
@@ -101,7 +102,7 @@ other_bt_lights_2 =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name
 iface_index_to_macs = {
     0: antenna_bt_lights, # not sure about these orders
     1: other_bt_lights_1,
-    2: other_bt_lights_2,
+    # 2: other_bt_lights_2,
 }
 
 perphs = {}
