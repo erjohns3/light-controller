@@ -77,8 +77,6 @@ antenna_bt_lights = [
     'Living Right Strip',
     'Living Left Strip',
 
-    'Kitchen Sink Strip',
-
     # 'Basement Front Strip',
     # 'Basement Back Strip',
 ]
@@ -86,6 +84,7 @@ antenna_bt_lights = [
 other_bt_lights_1 = [
     'Anteroom Strip',
     'Kitchen Left Strip',
+    'Kitchen Sink Strip',
 ]
 other_bt_lights_2 = [
     # 'Living Right Strip',
@@ -93,8 +92,8 @@ other_bt_lights_2 = [
 ]
 
 antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
-other_bt_lights_1 =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_1}
-other_bt_lights_2 =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_2}
+other_bt_lights_1 = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_1}
+other_bt_lights_2 = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_2}
 
 
 # sudo hcitool dev  ->  hci0 MAC_ADDR
@@ -174,8 +173,8 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
     if len(encrypted_data) > 32:
         handle_to_send = 9
     # print(f'{len(encrypted_data)=}, {encrypted_data}')
+    print_blue(f'Sending to {device_name} raw data: {data.hex()}, {data}, {handle_to_send}') 
     perph.writeCharacteristic(handle_to_send, encrypted_data, withResponse=False)
-    print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}') 
     return True
 
 
