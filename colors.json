@@ -1,0 +1,86 @@
+{
+    "daybetter": {
+        "warm": {
+            "hue": 15,
+            "sat": 60
+        },
+        "cool": {
+            "hue": 240,
+            "sat": 10
+        },
+        "red": {
+            "hue": 0,
+            "sat": 100
+        },
+        "orange": {
+            "hue": 11,
+            "sat": 100
+        },
+        "green": {
+            "hue": 120,
+            "sat": 100
+        },
+        "cyan": {
+            "hue": 130,
+            "sat": 100
+        },
+        "blue": {
+            "hue": 240,
+            "sat": 100
+        },
+        "purple": {
+            "hue": 270,
+            "sat": 100
+        },
+        "magenta": {
+            "hue": 300,
+            "sat": 100
+        },
+        "pink": {
+            "hue": 345,
+            "sat": 100
+        }
+    },
+    "strip":{
+        "warm": {
+            "hue": 15,
+            "sat": 60
+        },
+        "cool": {
+            "hue": 240,
+            "sat": 10
+        },
+        "red": {
+            "hue": 0,
+            "sat": 100
+        },
+        "orange": {
+            "hue": 11,
+            "sat": 100
+        },
+        "green": {
+            "hue": 120,
+            "sat": 100
+        },
+        "cyan": {
+            "hue": 130,
+            "sat": 100
+        },
+        "blue": {
+            "hue": 240,
+            "sat": 100
+        },
+        "purple": {
+            "hue": 270,
+            "sat": 100
+        },
+        "magenta": {
+            "hue": 300,
+            "sat": 100
+        },
+        "pink": {
+            "hue": 345,
+            "sat": 100
+        }
+    }
+}
