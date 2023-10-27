@@ -1,14 +1,17 @@
 {
-    "party": {
-        "living left bulb": ["green", 30],
-        "living right bulb": ["green", 30],
-        "living stip": "blue pink scroll"
+    "Basement Test": {
+        "Basement Bulb": {"power": true, "pattern": "green", "val": 30}
     },
-    "projector":{
-        "living left bulb": "off",
-        "living right bulb": "off",
-        "living strip": "off",
-        "anteroom bulb": "off",
-        "anteroom strip": "off"
+    "Party": {
+        "Living Left Bulb": {"pattern": "green", "val": 30},
+        "Living Right Bulb": {"pattern": "green", "val": 30},
+        "Living Strip": {"pattern": "blue", "val": 30}
+    },
+    "Projector":{
+        "Living Left Bulb": {"power": false},
+        "Living Right Bulb": {"power": false},
+        "Living Strip": {"power": false},
+        "Anteroom Bulb": {"power": false},
+        "Anteroom Strip": {"power": false}
     }
 }

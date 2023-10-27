@@ -17,7 +17,7 @@
 </head>
 
 <body tabindex='-1'>
-    <template id='template-device-item' class="button">
+    <template id='template-device-item'>
         <div class='device-name'></div>
     </template>
 
@@ -49,6 +49,9 @@
             <div id='device-list'></div>
         </div>
         <div id='scenes-page'>
+            <div class="queue-item">
+                <div class='queue-name'>Queue</div>
+            </div>
             <div id='scene-list'></div>
         </div>
     </div>
@@ -58,12 +61,6 @@
 
 <script>
 
-var rooms = {};
-var devices = {}
-var scenes = {};
-var patterns = {};
-var status = {};
-var msg = {};
 
 function socketInit() {
     console.log('socket init');
@@ -140,12 +137,12 @@ function socketInit() {
                 }
             }
 
-            // for(var name in msg.config.scenes){
-            //     if(!scenes[name]){
-            //         scenes[name] = msg.config.scenes[name];
-            //         scenesElems[name] = new SceneItem(name);
-            //     }
-            // }
+            for(var name in msg.config.scenes){
+                if(!scenes[name]){
+                    scenes[name] = msg.config.scenes[name];
+                    sceneElems[name] = new SceneItem(name);
+                }
+            }
         }
         if(msg.status){
             status = msg.status;
@@ -347,15 +344,14 @@ class DeviceOption extends HTMLElement {
 customElements.define('device-option', DeviceOption);
 
 
-
 class SceneItem extends HTMLElement {
     constructor(name) {
         super();
 
-        this.appendChild(templateDeviceItem.content.cloneNode(true));
+        this.appendChild(templateSceneItem.content.cloneNode(true));
 
         this.name = name;
-        this.list = scenes
+        this.commands = scenes[this.name];
 
         this.online = true;
 
@@ -364,28 +360,14 @@ class SceneItem extends HTMLElement {
 
         this.onclick = () => {
             event.stopPropagation();
-            sendScene();
+            sendScene(this.commands);
         };
 
         sceneListElem.appendChild(this);
     }
 
     update(){
-        if(this.pattern != msg.status[this.name].pattern){
-            this.pattern = msg.status[this.name].pattern;
-
-            this.setPattern();
-        }
-
-        if(this.online != msg.status[this.name].online){
-            this.online = msg.status[this.name].online;
-
-            if(this.online){
-                this.classList.remove('gray');
-            }else{
-                this.classList.add('gray');
-            }
-        }
+        
     }
 }
 customElements.define('scene-item', SceneItem);
@@ -455,11 +437,28 @@ function sendColor(device, pattern, val) {
     socket.send(JSON.stringify(msg));
 }
 
+function sendScene(commands) {
+    let msg = {
+        uuid: uuid,
+        commands: commands
+    };
+    socket.send(JSON.stringify(msg));
+}
+
 function decimal(num, place) {
     return Math.round(num * Math.pow(10, place)) / Math.pow(10, place)
 }
 
 /////////////////////////////////////////
+
+var rooms = {};
+var devices = {}
+var scenes = {};
+var patterns = {};
+var status = {};
+var msg = {};
+
+var queuing = false;
 
 var pages = {};
 
@@ -518,6 +517,8 @@ var sceneElems = {};
 var sceneListElem = document.getElementById('scene-list');
 
 var templateSceneItem = document.getElementById('template-scene-item');
+
+var queueElem = document.getElementById('queue-item');
 
 /////////////////////////////////////////
 
@@ -701,11 +702,11 @@ scene-item {
 
 .scene-name {
     position: absolute;
-    height: 5vh;
-    top: 1.5vh;
-    left: 5%;
-    line-height: 2;
-    font-size: 2.5vh;
+    width: 80%;
+    height: 4svh;
+    top: 3svh;
+    left: 6%;
+    font-size: 4svh;
 }
 
 device-item {
