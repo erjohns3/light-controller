@@ -81,21 +81,27 @@ antenna_bt_lights = [
     # 'Basement Back Strip',
 ]
 
-other_bt_lights = [
+other_bt_lights_1 = [
     'Anteroom Strip',
     'Kitchen Left Strip',
     'Kitchen Sink Strip',
 ]
+other_bt_lights_2 = [
+    # 'Living Right Strip',
+    # 'Living Left Strip',
+]
 
 antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
-other_bt_lights =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights}
+other_bt_lights_1 =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_1}
+other_bt_lights_2 =   {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_2}
 
 
 # sudo hcitool dev  ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
 iface_index_to_macs = {
     0: antenna_bt_lights, # not sure about these orders
-    1: other_bt_lights,
+    1: other_bt_lights_1,
+    2: other_bt_lights_2,
 }
 
 perphs = {}
