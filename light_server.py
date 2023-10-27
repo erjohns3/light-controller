@@ -299,7 +299,16 @@ def set_state(device, state):
         elif model == 'strip':
             if 'temp' in pattern:
                 print_red('andrew: idk what to do here')
-            else:            
+            elif False: # this is when we set the 2 color chasing, also im just not updating state for client
+                ideal_scene = bluepy_send.ideal_scene['streaks_overwriting']
+                data = ideal_protocol.multi_color_part_1(model_index=ideal_scene, speed=speed, color_arr_size=2, saturation=saturation)
+                send_data(data, device_name=device_name)
+
+                r1, g1, b1 = (255, 0, 100)
+                r2, g2, b2 = (255, 0, 100)
+                data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
+                send_data(data, encrypt=False, device_name='all')
+            else:
                 h, s, v = pattern['hue'], pattern['sat'] * 2.55, val * 2.55
                 r, g, b = hsv2rgb(h, s, v)
                 r, g, b = list(map(int, (r, g, b)))
