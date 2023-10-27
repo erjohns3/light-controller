@@ -38,8 +38,6 @@ devices = {
         'room': 'Living Room',
         'model': 'strip',
     },
-
-
     'Anteroom Bulb': {
         'room': 'Anteroom',
         'model': 'daybetter',
@@ -140,10 +138,19 @@ for strip_or_bulb, actual_colors in colors.items():
             'sat': sat,
         }
 
-        built_scene = {}    
+        built_scene = {}
         for device_name in devices.keys():
             built_scene[device_name] = {"pattern": name, "val": 100}
         scenes[f'All {name}'] = built_scene
+
+for strip_or_bulb, actual_colors in colors.items():
+    for name, val_dict in actual_colors.items():
+        built_scene = {}
+        for device_name in devices.keys():
+            if 'strip' in device_name.lower():
+                built_scene[device_name] = {"pattern": name, "val": 100}
+        scenes[f'All Strips {name}'] = built_scene
+
 
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)

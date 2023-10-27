@@ -43,6 +43,60 @@
         "Basement Front Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
         "Basement Back Strip": {"pattern": "scroll_blue_pink fast", "val": 100}
     },
+
+    "All Tuya On":{
+        "Living Left Bulb": {"power": true},
+        "Living Right Bulb": {"power": true},
+        "Anteroom Bulb": {"power": true},
+        "Closet Bulb": {"power": true},
+        "Entryway Bulb": {"power": true},
+        "Kitchen Bulb": {"power": true},
+        "Dining Bulb": {"power": true},
+        "Basement Steps Bulb": {"power": true},
+        "Basement Bulb": {"power": true}
+    },
+    "All Tuya Off":{
+        "Living Left Bulb": {"power": false},
+        "Living Right Bulb": {"power": false},
+        "Anteroom Bulb": {"power": false},
+        "Closet Bulb": {"power": false},
+        "Entryway Bulb": {"power": false},
+        "Kitchen Bulb": {"power": false},
+        "Dining Bulb": {"power": false},
+        "Basement Steps Bulb": {"power": false},
+        "Basement Bulb": {"power": false}
+    },
+
+    "All Strip On":{
+        "Living Right Strip": {"power": true},
+        "Living Left Strip": {"power": true},
+        "Anteroom Strip": {"power": true},
+        "Entryway Strip": {"power": true},
+        "Kitchen Left Strip": {"power": true},
+        "Kitchen Right Strip": {"power": true},
+        "Kitchen Stove Strip": {"power": true},
+        "Kitchen Sink Strip": {"power": true},
+        "Dining Right Strip": {"power": true},
+        "Dining Left Strip": {"power": true},
+        "Basement Front Strip": {"power": true},
+        "Basement Back Strip": {"power": true}
+    },
+    "All Strip Off":{
+        "Living Right Strip": {"power": false},
+        "Living Left Strip": {"power": false},
+        "Anteroom Strip": {"power": false},
+        "Entryway Strip": {"power": false},
+        "Kitchen Left Strip": {"power": false},
+        "Kitchen Right Strip": {"power": false},
+        "Kitchen Stove Strip": {"power": false},
+        "Kitchen Sink Strip": {"power": false},
+        "Dining Right Strip": {"power": false},
+        "Dining Left Strip": {"power": false},
+        "Basement Front Strip": {"power": false},
+        "Basement Back Strip": {"power": false}
+    },
+
+
     "All On":{
         "Living Left Bulb": {"power": true},
         "Living Right Bulb": {"power": true},

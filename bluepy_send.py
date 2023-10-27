@@ -66,19 +66,21 @@ MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 
 
 antenna_bt_lights = [
-    # 'Anteroom Strip',
-    # 'Kitchen Left Strip',
-    # 'Kitchen Right Strip',
-    # 'Kitchen Stove Strip',
-    # 'Kitchen Sink Strip',
+    'Living Right Strip',
+    'Living Left Strip',
+    'Entryway Strip',
+
+    'Kitchen Stove Strip',
+    'Kitchen Right Strip',
+
+    'Dining Right Strip',
+    'Dining Left Strip',
 ]
 
 other_bt_lights = [
-    'Living Right Strip',
-    'Living Left Strip',
-    # 'Entryway Strip',
-    # 'dining_right strip',
-    # 'dining_left strip',
+    # 'Kitchen Left Strip',
+    # 'Anteroom Strip',
+    # 'Kitchen Sink Strip',
 ]
 
 antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}

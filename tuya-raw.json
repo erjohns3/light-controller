@@ -1,18 +1,18 @@
 {
     "result": [
         {
-            "active_time": 1698273249,
+            "active_time": 1698381754,
             "biz_type": 0,
             "category": "dj",
-            "create_time": 1684282688,
+            "create_time": 1681584351,
             "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "eb0929d74ca40c3ca0wz5v",
+            "id": "eb69953d86f6995cc1qwif",
             "ip": "***REMOVED***",
-            "lat": "42.3855",
+            "lat": "42.3856",
             "local_key": "***REMOVED***",
             "lon": "-71.1267",
             "model": "",
-            "name": "Dining Bulb",
+            "name": "Living Left Bulb",
             "online": true,
             "owner_id": "***REMOVED***",
             "product_id": "uuyc3x6l7gusczhb",
@@ -24,7 +24,7 @@
                 },
                 {
                     "code": "work_mode",
-                    "value": "colour"
+                    "value": "white"
                 },
                 {
                     "code": "bright_value_v2",
@@ -36,7 +36,7 @@
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":356,\"s\":1000,\"v\":995}"
+                    "value": "{\"h\":0,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -58,8 +58,8 @@
             "sub": false,
             "time_zone": "-04:00",
             "uid": "***REMOVED***",
-            "update_time": 1698273251,
-            "uuid": "ce83a21ded3d733b",
+            "update_time": 1698381757,
+            "uuid": "a9ac33325e76866b",
             "mapping": {
                 "20": {
                     "code": "switch_led",
@@ -303,6 +303,128 @@
             }
         },
         {
+            "active_time": 1696491979,
+            "biz_type": 0,
+            "category": "dj",
+            "create_time": 1681584341,
+            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
+            "id": "eba0290f3410cdd19csl4f",
+            "ip": "***REMOVED***",
+            "lat": "42.3855",
+            "local_key": "***REMOVED***",
+            "lon": "-71.1267",
+            "model": "",
+            "name": "Living Right Bulb",
+            "online": true,
+            "owner_id": "***REMOVED***",
+            "product_id": "uuyc3x6l7gusczhb",
+            "product_name": "120V A60 9W SMART BULB",
+            "status": [
+                {
+                    "code": "switch_led",
+                    "value": true
+                },
+                {
+                    "code": "work_mode",
+                    "value": "colour"
+                },
+                {
+                    "code": "bright_value_v2",
+                    "value": 202
+                },
+                {
+                    "code": "temp_value_v2",
+                    "value": 0
+                },
+                {
+                    "code": "colour_data_v2",
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
+                },
+                {
+                    "code": "scene_data_v2",
+                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":0,\"h\":0,\"s\":1000,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":100,\"unit_switch_duration\":100,\"v\":1000}]}"
+                },
+                {
+                    "code": "countdown_1",
+                    "value": 0
+                },
+                {
+                    "code": "music_data",
+                    "value": ""
+                },
+                {
+                    "code": "control_data",
+                    "value": ""
+                }
+            ],
+            "sub": false,
+            "time_zone": "-04:00",
+            "uid": "***REMOVED***",
+            "update_time": 1698381717,
+            "uuid": "d58d3775674e1574"
+        },
+        {
+            "active_time": 1698273249,
+            "biz_type": 0,
+            "category": "dj",
+            "create_time": 1684282688,
+            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
+            "id": "eb0929d74ca40c3ca0wz5v",
+            "ip": "***REMOVED***",
+            "lat": "42.3855",
+            "local_key": "***REMOVED***",
+            "lon": "-71.1267",
+            "model": "",
+            "name": "Dining Bulb",
+            "online": true,
+            "owner_id": "***REMOVED***",
+            "product_id": "uuyc3x6l7gusczhb",
+            "product_name": "120V A60 9W SMART BULB",
+            "status": [
+                {
+                    "code": "switch_led",
+                    "value": true
+                },
+                {
+                    "code": "work_mode",
+                    "value": "colour"
+                },
+                {
+                    "code": "bright_value_v2",
+                    "value": 1000
+                },
+                {
+                    "code": "temp_value_v2",
+                    "value": 0
+                },
+                {
+                    "code": "colour_data_v2",
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
+                },
+                {
+                    "code": "scene_data_v2",
+                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
+                },
+                {
+                    "code": "countdown_1",
+                    "value": 0
+                },
+                {
+                    "code": "music_data",
+                    "value": ""
+                },
+                {
+                    "code": "control_data",
+                    "value": ""
+                }
+            ],
+            "sub": false,
+            "time_zone": "-04:00",
+            "uid": "***REMOVED***",
+            "update_time": 1698273251,
+            "uuid": "ce83a21ded3d733b"
+        },
+        {
             "active_time": 1683767190,
             "biz_type": 0,
             "category": "dj",
@@ -326,7 +448,7 @@
                 },
                 {
                     "code": "work_mode",
-                    "value": "white"
+                    "value": "colour"
                 },
                 {
                     "code": "bright_value_v2",
@@ -338,7 +460,7 @@
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":233,\"s\":1000,\"v\":1000}"
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -362,67 +484,6 @@
             "uid": "***REMOVED***",
             "update_time": 1698270230,
             "uuid": "840605a3a3375604"
-        },
-        {
-            "active_time": 1697517110,
-            "biz_type": 0,
-            "category": "dj",
-            "create_time": 1681584351,
-            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "eb69953d86f6995cc1qwif",
-            "ip": "***REMOVED***",
-            "lat": "42.3856",
-            "local_key": "***REMOVED***",
-            "lon": "-71.1267",
-            "model": "",
-            "name": "Living Left Bulb",
-            "online": true,
-            "owner_id": "***REMOVED***",
-            "product_id": "uuyc3x6l7gusczhb",
-            "product_name": "120V A60 9W SMART BULB",
-            "status": [
-                {
-                    "code": "switch_led",
-                    "value": true
-                },
-                {
-                    "code": "work_mode",
-                    "value": "colour"
-                },
-                {
-                    "code": "bright_value_v2",
-                    "value": 198
-                },
-                {
-                    "code": "temp_value_v2",
-                    "value": 0
-                },
-                {
-                    "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":500}"
-                },
-                {
-                    "code": "scene_data_v2",
-                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
-                },
-                {
-                    "code": "countdown_1",
-                    "value": 0
-                },
-                {
-                    "code": "music_data",
-                    "value": ""
-                },
-                {
-                    "code": "control_data",
-                    "value": ""
-                }
-            ],
-            "sub": false,
-            "time_zone": "-04:00",
-            "uid": "***REMOVED***",
-            "update_time": 1698211349,
-            "uuid": "a9ac33325e76866b"
         },
         {
             "active_time": 1683602127,
@@ -460,7 +521,7 @@
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":120,\"s\":1000,\"v\":300}"
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -505,11 +566,11 @@
             "status": [
                 {
                     "code": "switch_led",
-                    "value": false
+                    "value": true
                 },
                 {
                     "code": "work_mode",
-                    "value": "white"
+                    "value": "colour"
                 },
                 {
                     "code": "bright_value_v2",
@@ -521,7 +582,7 @@
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":0,\"s\":1000,\"v\":10}"
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -545,67 +606,6 @@
             "uid": "***REMOVED***",
             "update_time": 1698211347,
             "uuid": "f569eeef04956e69"
-        },
-        {
-            "active_time": 1696491979,
-            "biz_type": 0,
-            "category": "dj",
-            "create_time": 1681584341,
-            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "eba0290f3410cdd19csl4f",
-            "ip": "***REMOVED***",
-            "lat": "42.3855",
-            "local_key": "***REMOVED***",
-            "lon": "-71.1267",
-            "model": "",
-            "name": "Living Right Bulb",
-            "online": true,
-            "owner_id": "***REMOVED***",
-            "product_id": "uuyc3x6l7gusczhb",
-            "product_name": "120V A60 9W SMART BULB",
-            "status": [
-                {
-                    "code": "switch_led",
-                    "value": true
-                },
-                {
-                    "code": "work_mode",
-                    "value": "colour"
-                },
-                {
-                    "code": "bright_value_v2",
-                    "value": 202
-                },
-                {
-                    "code": "temp_value_v2",
-                    "value": 0
-                },
-                {
-                    "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":500}"
-                },
-                {
-                    "code": "scene_data_v2",
-                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":0,\"h\":0,\"s\":1000,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":100,\"unit_switch_duration\":100,\"v\":1000}]}"
-                },
-                {
-                    "code": "countdown_1",
-                    "value": 0
-                },
-                {
-                    "code": "music_data",
-                    "value": ""
-                },
-                {
-                    "code": "control_data",
-                    "value": ""
-                }
-            ],
-            "sub": false,
-            "time_zone": "-04:00",
-            "uid": "***REMOVED***",
-            "update_time": 1698211345,
-            "uuid": "d58d3775674e1574"
         },
         {
             "active_time": 1683750405,
@@ -643,7 +643,7 @@
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":270,\"s\":1000,\"v\":500}"
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -688,7 +688,7 @@
             "status": [
                 {
                     "code": "switch_led",
-                    "value": false
+                    "value": true
                 },
                 {
                     "code": "work_mode",
@@ -704,7 +704,7 @@
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":120,\"s\":1000,\"v\":200}"
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -757,7 +757,7 @@
                 },
                 {
                     "code": "bright_value_v2",
-                    "value": 96
+                    "value": 500
                 },
                 {
                     "code": "temp_value_v2",
@@ -765,7 +765,7 @@
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":270,\"s\":1000,\"v\":500}"
+                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -792,13 +792,13 @@
         }
     ],
     "success": true,
-    "t": 1698273650090,
-    "tid": "8bda2d87738711ee847b16e7c18db4ee",
+    "t": 1698385226189,
+    "tid": "5468c55a748b11ee946f2e28f447d5d3",
     "file": {
         "name": "tuya-raw.json",
         "description": "Full raw list of Tuya devices.",
         "account": "***REMOVED***",
-        "date": "2023-10-25T18:40:50.582196",
+        "date": "2023-10-27T01:40:27.632740",
         "tinytuya": "1.12.11"
     }
 }
