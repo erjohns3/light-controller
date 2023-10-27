@@ -139,6 +139,7 @@ def is_connected(name):
     return name in perphs
 
 last_useful_data_send = {}
+# alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
 def send_data_to_target(data, device_name, encrypt=True, save=True):
     print(f'send_data_to_target')
     if device_name not in perphs:
@@ -153,12 +154,16 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
     else:
         encrypted_data = data    
     
-    characteristic.write(encrypted_data, withResponse=False)
+    # characteristic.write(encrypted_data, withResponse=False)
+    handle_to_send = 6
+    if len(encrypted_data) > 32:
+        handle_to_send = 9
+    # print(f'{len(encrypted_data)=}, {encrypted_data}')
+    perph.writeCharacteristic(handle_to_send, encrypted_data, withResponse=False)
     print_green(f'Sent data successfully! raw: {data.hex()}, {data}, to {mac_addr}, {characteristic}, {characteristic.handle}') 
     return True
 
 
-# alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
 def send_data(data, device_name='all', encrypt=True, save=True):
     if device_name == 'all':
         for iter_device_name, (iface_index, mac_addr, perph, characteristic) in perphs.items():
