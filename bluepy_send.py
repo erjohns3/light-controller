@@ -68,15 +68,14 @@ MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 antenna_bt_lights = [
     'Entryway Strip',
 
-    'Kitchen Stove Strip',
-    'Kitchen Right Strip',
-
-    'Dining Right Strip',
+    # 'Dining Right Strip',
     'Dining Left Strip',
 
-    'Kitchen Sink Strip',
-
     'Kitchen Left Strip',
+    'Kitchen Right Strip',
+
+    'Kitchen Sink Strip',
+    'Kitchen Stove Strip',
 
     # 'Basement Front Strip',
     # 'Basement Back Strip',
@@ -84,9 +83,6 @@ antenna_bt_lights = [
 
 other_bt_lights_1 = [
     'Anteroom Strip',
-    
-    
-
     'Living Right Strip',
     'Living Left Strip',
 ]
@@ -156,6 +152,8 @@ def try_connect(iface_index, device_name, mac_addr, perph):
 def is_connected(name):
     return name in perphs
 
+
+retried_connections = {}
 last_useful_data_send = {}
 # alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
 def send_data_to_target(data, device_name, encrypt=True, save=True):
@@ -178,7 +176,19 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
         handle_to_send = 9
     # print(f'{len(encrypted_data)=}, {encrypted_data}')
     print_blue(f'Sending to {device_name} raw data: {data.hex()}, {data}, {handle_to_send}') 
-    perph.writeCharacteristic(handle_to_send, encrypted_data, withResponse=False)
+
+    while True:
+        try:
+            perph.writeCharacteristic(handle_to_send, encrypted_data, withResponse=False)
+            break
+        except Exception as e:
+            try_connect(iface_index, device_name, mac_addr, perph)
+            retried_connections[device_name] = retried_connections.get(device_name, 0) + 1
+            print_red(f'Error sending to {device_name}, stacktrace is {get_stack_trace()}')
+            print(f'Retries at {retried_connections}')
+            if retried_connections[device_name] > 5:
+                print_red(f'Failed to connect to {device_name} after 5 retries, disconnecting')
+                raise e
     return True
 
 
