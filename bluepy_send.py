@@ -66,10 +66,9 @@ MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 
 
 antenna_bt_lights = [
-    'Entryway Strip',
-
-    # 'Dining Right Strip',
-    'Dining Left Strip',
+    'Anteroom Strip',
+    'Living Right Strip',
+    'Living Left Strip',
 
     'Kitchen Left Strip',
     'Kitchen Right Strip',
@@ -81,10 +80,10 @@ antenna_bt_lights = [
     # 'Basement Back Strip',
 ]
 
-other_bt_lights_1 = [
-    'Anteroom Strip',
-    'Living Right Strip',
-    'Living Left Strip',
+tp_link_bt = [
+    'Entryway Strip',
+    'Dining Right Strip',
+    'Dining Left Strip',
 ]
 other_bt_lights_2 = [
     # 'Living Right Strip',
@@ -92,15 +91,15 @@ other_bt_lights_2 = [
 ]
 
 antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
-other_bt_lights_1 = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_1}
+tp_link_bt = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in tp_link_bt}
 other_bt_lights_2 = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_2}
 
 
-# sudo hcitool dev  ->  hci0 MAC_ADDR
+#     ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
 iface_index_to_macs = {
-    0: antenna_bt_lights, # not sure about these orders
-    1: other_bt_lights_1,
+    1: antenna_bt_lights, # not sure about these orders
+    2: tp_link_bt,
     # 2: other_bt_lights_2,
 }
 

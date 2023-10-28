@@ -412,16 +412,23 @@ def set_state(device, state):
     update_status(device_name)
 
 
-# !ERIC TODO: REBROADCAST CONFIG WHEN global rebroadcast_config is True
-# message = {
-#     'config': {
-#         'devices': devices,
-#         'patterns': patterns,
-#         'scenes': scenes,
-#     },
-#     'status': status
-# }
-# await broadcast(sockets, json.dumps(message))
+async def inifinite_loop():
+    global rebroadcast_config
+    while True:
+        if rebroadcast_config:
+            message = {
+                'config': {
+                    'devices': devices,
+                    'patterns': patterns,
+                    'scenes': scenes,
+                },
+                'status': status
+            }
+            rebroadcast_config = False
+            await broadcast(sockets, json.dumps(message))
+        await asyncio.sleep(1)
+
+
 async def broadcast_status():
     message = {
         'status': status
@@ -480,6 +487,8 @@ async def start_async():
     websocket_server = await websockets.serve(init_client, '0.0.0.0', WEBSOCKET_PORT)
     socket_server = await asyncio.start_server(init_esp, '0.0.0.0', SOCKET_PORT)
     print('ready...')
+
+    asyncio.create_task(inifinite_loop())
     await websocket_server.wait_closed() and socket_server.serve_forever()
 
 asyncio.run(start_async())
