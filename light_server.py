@@ -184,7 +184,7 @@ def init_all():
     patterns = new_patterns
     scenes = new_scenes
     colors = new_colors
-
+init_all()
 
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
