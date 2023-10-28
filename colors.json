@@ -43,7 +43,7 @@
     },
     "strip":{
         "warm": {
-            "hue": 0,
+            "hue": 20,
             "sat": 100
         },
         "cool": {

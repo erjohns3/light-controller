@@ -15,6 +15,30 @@
         "Anteroom Strip": {"power": false}
     },
 
+    "Happy House":{
+        "Living Right Strip": {"pattern": "warm", "val": 40},
+        "Living Left Strip": {"pattern": "warm", "val": 40},
+        "Anteroom Strip": {"pattern": "warm", "val": 40},
+        "Entryway Strip": {"pattern": "warm", "val": 40},
+        "Kitchen Left Strip": {"pattern": "warm", "val": 40},
+        "Kitchen Right Strip": {"pattern": "warm", "val": 40},
+        "Kitchen Stove Strip": {"pattern": "warm", "val": 40},
+        "Kitchen Sink Strip": {"pattern": "warm", "val": 40},
+        "Dining Right Strip": {"pattern": "warm", "val": 40},
+        "Dining Left Strip": {"pattern": "warm", "val": 40},
+        
+        "Living Left Bulb": {"power": false},
+        "Living Right Bulb": {"power": false},
+        "Anteroom Bulb": {"power": false},
+        "Closet Bulb": {"power": false},
+        "Entryway Bulb": {"power": false},
+        "Kitchen Bulb": {"power": false},
+        "Dining Bulb": {"power": false},
+        "Basement Steps Bulb": {"power": false},
+        "Basement Bulb": {"power": false}
+    },
+
+
     "Slow Blue Pink Strips": {
         "Living Right Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
         "Living Left Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
@@ -66,7 +90,6 @@
         "Basement Steps Bulb": {"power": false},
         "Basement Bulb": {"power": false}
     },
-
     "All Strip On":{
         "Living Right Strip": {"power": true},
         "Living Left Strip": {"power": true},

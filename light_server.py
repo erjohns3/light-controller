@@ -111,6 +111,8 @@ devices = {
     }, 
 }
 
+sockets = []
+
 tuya_devices = {}
 
 loc = pathlib.Path(__file__).parent.absolute()
@@ -184,6 +186,16 @@ def init_all():
         patterns = new_patterns
         scenes = new_scenes
         colors = new_colors
+        
+        message = {
+            'config': {
+                'devices': devices,
+                'patterns': patterns,
+                'scenes': scenes,
+            },
+            'status': status
+        }
+        await broadcast(sockets, json.dumps(message))
     except:
         print_red('failed to load patterns.json, scenes.json, or colors.json')
 init_all()
@@ -286,8 +298,6 @@ rgb = hsv2rgb(1.75, 255, 255)
 HTTP_PORT = 6100
 WEBSOCKET_PORT = 6101
 SOCKET_PORT = 6102
-
-sockets = []
 
 async def init_client(websocket, path):
     message = {
