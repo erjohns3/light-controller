@@ -152,38 +152,40 @@ with open(path.join(drink_io_folder, 'tuya-raw.json'), 'r') as f:
     tuya_raws = json.loads(f.read())
 
 def init_all():
-    with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
-        new_patterns = json.loads(f.read())
-    with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
-        new_scenes = json.loads(f.read())
-    with open(path.join(drink_io_folder, 'colors.json'), 'r') as f:
-        new_colors = json.loads(f.read())
+    try:
+        with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
+            new_patterns = json.loads(f.read())
+        with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
+            new_scenes = json.loads(f.read())
+        with open(path.join(drink_io_folder, 'colors.json'), 'r') as f:
+            new_colors = json.loads(f.read())
 
-    for strip_or_bulb, actual_colors in new_colors.items():
-        for name, val_dict in actual_colors.items():
-            hue, sat = val_dict['hue'], val_dict['sat']
-            new_patterns[strip_or_bulb][name] = {
-                'mode': 'static',
-                'hue': hue,
-                'sat': sat,
-            }
-            built_scene = {}
-            for device_name in devices.keys():
-                built_scene[device_name] = {"pattern": name, "val": 100}
-            new_scenes[f'All {name}'] = built_scene
-
-    for strip_or_bulb, actual_colors in new_colors.items():
-        for name, val_dict in actual_colors.items():
-            built_scene = {}
-            for device_name in devices.keys():
-                if 'strip' in device_name.lower():
+        for strip_or_bulb, actual_colors in new_colors.items():
+            for name, val_dict in actual_colors.items():
+                hue, sat = val_dict['hue'], val_dict['sat']
+                new_patterns[strip_or_bulb][name] = {
+                    'mode': 'static',
+                    'hue': hue,
+                    'sat': sat,
+                }
+                built_scene = {}
+                for device_name in devices.keys():
                     built_scene[device_name] = {"pattern": name, "val": 100}
-            new_scenes[f'All Strips {name}'] = built_scene
+                new_scenes[f'All {name}'] = built_scene
 
-    global patterns, scenes, colors
-    patterns = new_patterns
-    scenes = new_scenes
-    colors = new_colors
+        for strip_or_bulb, actual_colors in new_colors.items():
+            for name, val_dict in actual_colors.items():
+                built_scene = {}
+                for device_name in devices.keys():
+                    if 'strip' in device_name.lower():
+                        built_scene[device_name] = {"pattern": name, "val": 100}
+                new_scenes[f'All Strips {name}'] = built_scene
+        global patterns, scenes, colors
+        patterns = new_patterns
+        scenes = new_scenes
+        colors = new_colors
+        except:
+            print_red('failed to load patterns.json, scenes.json, or colors.json')
 init_all()
 
 def signal_handler(sig, frame):
