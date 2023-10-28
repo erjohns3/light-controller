@@ -184,8 +184,8 @@ def init_all():
         patterns = new_patterns
         scenes = new_scenes
         colors = new_colors
-        except:
-            print_red('failed to load patterns.json, scenes.json, or colors.json')
+    except:
+        print_red('failed to load patterns.json, scenes.json, or colors.json')
 init_all()
 
 def signal_handler(sig, frame):
