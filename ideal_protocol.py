@@ -164,7 +164,7 @@ def multi_color_part_1(model_index=7, reverse=0, speed=1, color_arr_size=2, satu
 
 
 
-def multi_color_part_2(colors):
+def multi_color_part_2_new(colors):
     if not colors:
         return print_red('colors is empty')
     if len(colors) > 7:
