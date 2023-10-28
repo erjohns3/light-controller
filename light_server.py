@@ -412,7 +412,7 @@ def set_state(device, state):
             status[device_name]['power'] = power
     update_status(device_name)
 
-
+rebroadcast_config = False
 async def inifinite_loop():
     global rebroadcast_config
     while True:
