@@ -387,7 +387,12 @@ def set_state(device, state):
                     data = ideal_protocol.multi_color_part_1(model_index=ideal_scene, speed=speed, color_arr_size=2, saturation=saturation)
                     bluepy_send.send_data(data, device_name=device_name)
 
-                    data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
+                    colors_to_mode = []
+                    colors_to_mode.append((r1, b1, g1))
+                    colors_to_mode.append((r2, b2, g2))
+                    data = ideal_protocol.multi_color_part_2_new(colors_to_mode)
+
+                    # data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
                     bluepy_send.send_data(data, encrypt=False, device_name=device_name)
 
                 status[device_name]['pattern'] = state['pattern']
