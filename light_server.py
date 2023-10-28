@@ -116,10 +116,10 @@ tuya_devices = {}
 loc = pathlib.Path(__file__).parent.absolute()
 drink_io_folder = str(loc)
 
-
 changing_currently = False
 import time
 from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
 class CustomHandler(FileSystemEventHandler):
     def on_modified(self, event):
         global changing_currently
@@ -129,18 +129,27 @@ class CustomHandler(FileSystemEventHandler):
             init_all()
             changing_currently = False
 
+
+
 this_file_directory = path.dirname(path.realpath(__file__))
 event_handler = CustomHandler()
 observer = Observer()
 observer.schedule(event_handler, path=this_file_directory, recursive=False)
+
 observer.start()
 # try:
 #     while True:
 #         time.sleep(1)
 # except KeyboardInterrupt:
 #     observer.stop()
-observer.join()
+# observer.join()
 
+
+with open(path.join(drink_io_folder, 'devices.json'), 'r') as f:
+    tuya_devs = json.loads(f.read())
+
+with open(path.join(drink_io_folder, 'tuya-raw.json'), 'r') as f:
+    tuya_raws = json.loads(f.read())
 
 def init_all():
     with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
@@ -172,6 +181,9 @@ def init_all():
             new_scenes[f'All Strips {name}'] = built_scene
 
     global patterns, scenes, colors
+    patterns = new_patterns
+    scenes = new_scenes
+    colors = new_colors
 
 
 def signal_handler(sig, frame):
