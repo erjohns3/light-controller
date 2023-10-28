@@ -182,20 +182,12 @@ def init_all():
                     if 'strip' in device_name.lower():
                         built_scene[device_name] = {"pattern": name, "val": 100}
                 new_scenes[f'All Strips {name}'] = built_scene
-        global patterns, scenes, colors
+        global patterns, scenes, colors, rebroadcast_config
         patterns = new_patterns
         scenes = new_scenes
         colors = new_colors
         
-        message = {
-            'config': {
-                'devices': devices,
-                'patterns': patterns,
-                'scenes': scenes,
-            },
-            'status': status
-        }
-        await broadcast(sockets, json.dumps(message))
+        rebroadcast_config = True
     except:
         print_red('failed to load patterns.json, scenes.json, or colors.json')
 init_all()
@@ -420,6 +412,16 @@ def set_state(device, state):
     update_status(device_name)
 
 
+# !ERIC TODO: REBROADCAST CONFIG WHEN global rebroadcast_config is True
+# message = {
+#     'config': {
+#         'devices': devices,
+#         'patterns': patterns,
+#         'scenes': scenes,
+#     },
+#     'status': status
+# }
+# await broadcast(sockets, json.dumps(message))
 async def broadcast_status():
     message = {
         'status': status

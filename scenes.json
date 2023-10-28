@@ -1,21 +1,5 @@
 {
-    "Basement Test": {
-        "Basement Bulb": {"power": true, "pattern": "green", "val": 30}
-    },
-    "Party": {
-        "Living Left Bulb": {"pattern": "green", "val": 30},
-        "Living Right Bulb": {"pattern": "green", "val": 30}
-    },
-    "Projector":{
-        "Living Left Bulb": {"power": false},
-        "Living Right Bulb": {"power": false},
-        "Living Left Strip": {"power": false},
-        "Living Right Strip": {"power": false},
-        "Anteroom Bulb": {"power": false},
-        "Anteroom Strip": {"power": false}
-    },
-
-    "Happy House":{
+    "Night Chill":{
         "Living Right Strip": {"pattern": "warm", "val": 40},
         "Living Left Strip": {"pattern": "warm", "val": 40},
         "Anteroom Strip": {"pattern": "warm", "val": 40},
@@ -38,6 +22,14 @@
         "Basement Bulb": {"power": false}
     },
 
+    "Projector":{
+        "Living Left Bulb": {"power": false},
+        "Living Right Bulb": {"power": false},
+        "Living Left Strip": {"power": false},
+        "Living Right Strip": {"power": false},
+        "Anteroom Bulb": {"power": false},
+        "Anteroom Strip": {"power": false}
+    },
 
     "Slow Blue Pink Strips": {
         "Living Right Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
