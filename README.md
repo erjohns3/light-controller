@@ -18,6 +18,9 @@ https://habr.com/ru/articles/722412/
 
 
 
+doesnt work:
+    hcitool rssi "mac address"
+    hcitool -i hci0 rssi "0D:9A:5F:FB:74:63"
 
 
 #### tools to reverse engineer
