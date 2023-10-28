@@ -45,6 +45,23 @@
         "Basement Front Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
         "Basement Back Strip": {"pattern": "scroll_blue_pink slow", "val": 100}
     },
+
+    "let them go": {
+        "Living Right Strip": {"pattern": "let them go", "val": 100},
+        "Living Left Strip": {"pattern": "let them go", "val": 100},
+        "Anteroom Strip": {"pattern": "let them go", "val": 100},
+        "Entryway Strip": {"pattern": "let them go", "val": 100},
+        "Kitchen Left Strip": {"pattern": "let them go", "val": 100},
+        "Kitchen Right Strip": {"pattern": "let them go", "val": 100},
+        "Kitchen Stove Strip": {"pattern": "let them go", "val": 100},
+        "Kitchen Sink Strip": {"pattern": "let them go", "val": 100},
+        "Dining Right Strip": {"pattern": "let them go", "val": 100},
+        "Dining Left Strip": {"pattern": "let them go", "val": 100},
+        "Basement Front Strip": {"pattern": "let them go", "val": 100},
+        "Basement Back Strip": {"pattern": "let them go", "val": 100}
+    },
+
+
     "Fast Blue Pink Strips": {
         "Living Right Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
         "Living Left Strip": {"pattern": "scroll_blue_pink fast", "val": 100},

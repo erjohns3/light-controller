@@ -369,27 +369,20 @@ def set_state(device, state):
                     # h1, s1, h2, s2 = pattern['hue_1'], pattern['sat_1'] * 2.55, pattern['hue_2'], pattern['sat_2'] * 2.55
                     speed, mode = pattern['speed'], pattern['mode']
                     
-                    (color_1, val_mult_1), (color_2, val_mult_2) = pattern['colors']
-                    h1, s1 = colors['strip'][color_1]['hue'], colors['strip'][color_1]['sat']
-                    h2, s2 = colors['strip'][color_2]['hue'], colors['strip'][color_2]['sat']
-                    
-                    r1, g1, b1 = hsv2rgb(h1, s1, pattern_val * val_mult_1)
-                    r1, g1, b1 = list(map(int, (r1, g1, b1)))
-                    r1, g1, b1 = list(map(lambda x: max(0, min(255, x)), (r1, g1, b1)))
-
-
-                    r2, g2, b2 = hsv2rgb(h2, s2, pattern_val * val_mult_1)
-                    r2, g2, b2 = list(map(int, (r2, g2, b2)))
-                    r2, g2, b2 = list(map(lambda x: max(0, min(255, x)), (r2, g2, b2)))
+                    colors_to_mode = []
+                    for name_of_color, val_mult in pattern['colors']:
+                        color_dict = colors[model][name_of_color]
+                        h, s = color_dict['hue'], color_dict['sat']
+                        r, g, b = hsv2rgb(h, s, pattern_val * val_mult)
+                        r, g, b = list(map(int, (r, g, b)))
+                        r, g, b = list(map(lambda x: max(0, min(255, x)), (r, g, b)))
+                        colors_to_mode.append((r, b, g))
 
                     ideal_scene = bluepy_send.ideal_mode[mode]
                     saturation = 100 # idk if this even does anything
-                    data = ideal_protocol.multi_color_part_1(model_index=ideal_scene, speed=speed, color_arr_size=2, saturation=saturation)
+                    data = ideal_protocol.multi_color_part_1(model_index=ideal_scene, speed=speed, color_arr_size=len(colors_to_mode), saturation=saturation)
                     bluepy_send.send_data(data, device_name=device_name)
 
-                    colors_to_mode = []
-                    colors_to_mode.append((r1, b1, g1))
-                    colors_to_mode.append((r2, b2, g2))
                     data = ideal_protocol.multi_color_part_2_new(colors_to_mode)
 
                     # data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)

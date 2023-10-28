@@ -185,9 +185,8 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
             retried_connections[device_name] = retried_connections.get(device_name, 0) + 1
             print_red(f'Error sending to {device_name}, stacktrace is {get_stack_trace()}')
             print(f'Retries at {retried_connections}')
-            if retried_connections[device_name] > 100:
-                print_red(f'Failed to connect to {device_name} after 5 retries, disconnecting')
-                raise e
+            if retried_connections[device_name] > 10:
+                time.sleep(1)
     return True
 
 
@@ -229,7 +228,7 @@ ideal_mode = {
     'idk2': 7,
     'single_guy': 6,
     '2_streak_one_after_another': 5,
-    '2_dots_one_after_another': 4,
+    'walkers': 4,
     'streaks_overwriting_backwards': 3,
     'streaks_overwriting_double': 2,
     'terrible': 1,

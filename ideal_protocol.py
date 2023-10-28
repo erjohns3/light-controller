@@ -165,17 +165,21 @@ def multi_color_part_1(model_index=7, reverse=0, speed=1, color_arr_size=2, satu
 
 
 def multi_color_part_2_new(colors):
-    if not colors:
-        return print_red('colors is empty')
-    if len(colors) > 7:
-        return print_red('too many colors')
-    while len(colors) < 7:
-        colors.append((0, 0, 0))
-    start_index = 4
+    # if not colors:
+    #     return print_red('colors is empty')
+    # if len(colors) > 7:
+    #     return print_red('too many colors')
+    # while len(colors) < 7:
+    #     colors.append((0, 0, 0))
+
+
     hex_string = f'1300'
     for r, b, g in colors:
         hex_string += f'{r:02x}{g:02x}{b:02x}'
-    hex_string += f'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+
+    # while len(hex_string) < 196:
+    #     hex_string += '00'
+    hex_string += '0' * (196 - len(hex_string))
     return bytes.fromhex(hex_string)
 
 def multi_color_part_2(r1=0, g1=0, b1=0, r2=0, g2=0, b2=0, ):
