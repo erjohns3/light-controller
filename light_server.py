@@ -7,6 +7,9 @@ import http.server
 import colorsys
 import socket
 import signal
+import sys
+import time
+import logging
 
 import websockets
 import tinytuya
@@ -113,48 +116,71 @@ tuya_devices = {}
 loc = pathlib.Path(__file__).parent.absolute()
 drink_io_folder = str(loc)
 
-with open(path.join(drink_io_folder, 'devices.json'), 'r') as f:
-    tuya_devs = json.loads(f.read())
 
-with open(path.join(drink_io_folder, 'tuya-raw.json'), 'r') as f:
-    tuya_raws = json.loads(f.read())
+changing_currently = False
+import time
+from watchdog.events import FileSystemEventHandler
+class CustomHandler(FileSystemEventHandler):
+    def on_modified(self, event):
+        global changing_currently
+        if not changing_currently:
+            changing_currently = True
+            print('file changed')
+            init_all()
+            changing_currently = False
 
-with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
-    patterns = json.loads(f.read())
+this_file_directory = path.dirname(path.realpath(__file__))
+event_handler = CustomHandler()
+observer = Observer()
+observer.schedule(event_handler, path=this_file_directory, recursive=False)
+observer.start()
+# try:
+#     while True:
+#         time.sleep(1)
+# except KeyboardInterrupt:
+#     observer.stop()
+observer.join()
 
-with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
-    scenes = json.loads(f.read())
 
-with open(path.join(drink_io_folder, 'colors.json'), 'r') as f:
-    colors = json.loads(f.read())
+def init_all():
+    with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
+        new_patterns = json.loads(f.read())
+    with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
+        new_scenes = json.loads(f.read())
+    with open(path.join(drink_io_folder, 'colors.json'), 'r') as f:
+        new_colors = json.loads(f.read())
 
-
-for strip_or_bulb, actual_colors in colors.items():
-    for name, val_dict in actual_colors.items():
-        hue, sat = val_dict['hue'], val_dict['sat']
-        patterns[strip_or_bulb][name] = {
-            'mode': 'static',
-            'hue': hue,
-            'sat': sat,
-        }
-
-        built_scene = {}
-        for device_name in devices.keys():
-            built_scene[device_name] = {"pattern": name, "val": 100}
-        scenes[f'All {name}'] = built_scene
-
-for strip_or_bulb, actual_colors in colors.items():
-    for name, val_dict in actual_colors.items():
-        built_scene = {}
-        for device_name in devices.keys():
-            if 'strip' in device_name.lower():
+    for strip_or_bulb, actual_colors in new_colors.items():
+        for name, val_dict in actual_colors.items():
+            hue, sat = val_dict['hue'], val_dict['sat']
+            new_patterns[strip_or_bulb][name] = {
+                'mode': 'static',
+                'hue': hue,
+                'sat': sat,
+            }
+            built_scene = {}
+            for device_name in devices.keys():
                 built_scene[device_name] = {"pattern": name, "val": 100}
-        scenes[f'All Strips {name}'] = built_scene
+            new_scenes[f'All {name}'] = built_scene
+
+    for strip_or_bulb, actual_colors in new_colors.items():
+        for name, val_dict in actual_colors.items():
+            built_scene = {}
+            for device_name in devices.keys():
+                if 'strip' in device_name.lower():
+                    built_scene[device_name] = {"pattern": name, "val": 100}
+            new_scenes[f'All Strips {name}'] = built_scene
+
+    global patterns, scenes, colors
 
 
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
     bluepy_send.disconnect_all()
+    try:
+        observer.stop()
+    except:
+        pass
     sys.exit()
 
 signal.signal(signal.SIGINT, signal_handler)

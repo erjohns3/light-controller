@@ -68,7 +68,7 @@ MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
 antenna_bt_lights = [
     'Entryway Strip',
 
-    # 'Dining Right Strip',
+    'Dining Right Strip',
     'Dining Left Strip',
 
     'Kitchen Left Strip',
@@ -186,7 +186,7 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
             retried_connections[device_name] = retried_connections.get(device_name, 0) + 1
             print_red(f'Error sending to {device_name}, stacktrace is {get_stack_trace()}')
             print(f'Retries at {retried_connections}')
-            if retried_connections[device_name] > 5:
+            if retried_connections[device_name] > 100:
                 print_red(f'Failed to connect to {device_name} after 5 retries, disconnecting')
                 raise e
     return True

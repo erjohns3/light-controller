@@ -1,8 +1,8 @@
 {
     "daybetter": {
         "warm": {
-            "hue": 15,
-            "sat": 60
+            "hue": 28,
+            "sat": 100
         },
         "cool": {
             "hue": 240,
@@ -43,8 +43,8 @@
     },
     "strip":{
         "warm": {
-            "hue": 15,
-            "sat": 60
+            "hue": 30,
+            "sat": 100
         },
         "cool": {
             "hue": 240,
