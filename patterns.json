@@ -5,7 +5,7 @@
         "let them go": {
             "mode": "walkers",
             "speed": 1,
-            "colors": [["blue", 1], ["pink", 1], ["blue", 1], ["pink", 1], ["blue", 1], ["pink", 1], ["pink", 1], ["blue", 1], ["pink", 1], ["blue", 1], ["pink", 1]]
+            "colors": [["blue", 1], ["pink", 0.1], ["pink", 0.1], ["pink", 0.1], ["pink", 0.1]]
         },
         "scroll_blue_pink slow": {
             "mode": "scroll",
