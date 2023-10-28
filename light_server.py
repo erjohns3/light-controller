@@ -153,7 +153,7 @@ with open(path.join(drink_io_folder, 'devices.json'), 'r') as f:
 with open(path.join(drink_io_folder, 'tuya-raw.json'), 'r') as f:
     tuya_raws = json.loads(f.read())
 
-def init_all():
+def init_all(first_run=False):
     try:
         with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
             new_patterns = json.loads(f.read())
@@ -187,10 +187,11 @@ def init_all():
         scenes = new_scenes
         colors = new_colors
         
-        rebroadcast_config = True
+        if not first_run:
+            rebroadcast_config = True
     except:
         print_red('failed to load patterns.json, scenes.json, or colors.json')
-init_all()
+init_all(first_run=True)
 
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
