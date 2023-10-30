@@ -1,6 +1,5 @@
 import threading
 import json
-from os import path
 import pathlib
 import asyncio
 import http.server
@@ -8,6 +7,7 @@ import colorsys
 import socket
 import signal
 import sys
+import concurrent.futures
 
 import websockets
 import tinytuya
@@ -322,41 +322,37 @@ if __name__ == '__main__':
     signal.signal(signal.SIGINT, signal_handler)
     signal.signal(signal.SIGTERM, signal_handler)
 
-
     if not refresh_configs(first_run=True):
         print('Initial config parse failed, look at exception above')
         observer.stop()
         sys.exit()
 
+
+    print('connecting to tuya...')
+    status = {}
+    def create_tuya_bulb(device_name, dev_id, ip, key, version):
+        tuya_devices[device_name] = tinytuya.BulbDevice(
+            dev_id=dev_id,
+            address=ip,
+            local_key=key, 
+            version=version)
+        print(f'connected to tuya device {device_name}')
+        update_status(device_name)
+    
+    futures = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        for raw in tuya_raws['result']:
+            device_name = raw['name']
+            if device_name in devices.devices:
+                id = raw['id']
+                for dev in tuya_devs:
+                    if dev['id'] == id:
+                        futures.append(executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))l
+                        break
+
     print('connecting to ideal strips...')
     bluetooth_helpers.try_connect_all()
     print('inited ideal strip devices')
-
-
-    print('connecting to tuya...')
-
-    for raw in tuya_raws['result']:
-        name = raw['name']
-        if name in devices.devices:
-            id = raw['id']
-            for dev in tuya_devs:
-                if dev['id'] == id:
-                    tuya_devices[name] = tinytuya.BulbDevice(
-                        dev_id=dev['id'],
-                        address=dev['ip'],
-                        local_key=dev['key'], 
-                        version=dev['version'])
-                    print(f'{name}: loaded')
-                    break
-    print('inited tuya devices')
-
-    status = {}
-    for name in devices.devices:
-        update_status(name)
-
-    HTTP_PORT = 6100
-    WEBSOCKET_PORT = 6101
-    SOCKET_PORT = 6102
 
     ######################################################
 
@@ -373,23 +369,21 @@ if __name__ == '__main__':
     except:
         pass
 
+    HTTP_PORT = 6100
+    WEBSOCKET_PORT = 6101
     def http_server():
         print_green(f'Hosting website at: http://{local_ip}:{HTTP_PORT}', flush=True)
-        httpd = http.server.ThreadingHTTPServer(('', HTTP_PORT), http.server.SimpleHTTPRequestHandler)
-        httpd.serve_forever()
+        http.server.ThreadingHTTPServer(('', HTTP_PORT), http.server.SimpleHTTPRequestHandler).serve_forever()
+    http_thread = threading.Thread(target=http_server, args=[], daemon=True).start()
 
-    http_thread = threading.Thread(target=http_server, args=[], daemon=True)
-    http_thread.start()
-
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-
+    asyncio.set_event_loop(asyncio.new_event_loop())
     async def start_async():
         websocket_server = await websockets.serve(init_client, '0.0.0.0', WEBSOCKET_PORT)
         print_green('Starting websocket server')
         asyncio.create_task(reload_configs_watcher())
         await websocket_server.wait_closed()
 
+    all(concurrent.futures.as_completed(futures)) # wait for all tuya devices to connect
     asyncio.run(start_async())
 
 
