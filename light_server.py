@@ -15,7 +15,7 @@ from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
 from helpers import *
-import bluepy_send
+import bluetooth_helpers
 import ideal_protocol
 import devices
 
@@ -40,8 +40,6 @@ event_handler = CustomHandler()
 observer = Observer()
 observer.schedule(event_handler, path=str(this_file_directory), recursive=False)
 observer.start()
-
-
 
 
 def refresh_configs(first_run=False):
@@ -129,7 +127,7 @@ def update_status(name):
                             pattern = pattern_name
     if devices.devices[name]['model'] == 'strip':
         power = True
-        if bluepy_send.is_connected(name):
+        if bluetooth_helpers.is_connected(name):
             online = True
     status[name] = {
         'pattern': pattern,
@@ -195,7 +193,7 @@ def set_state(device, state):
             if not status[device_name]['power']:
                 tuya_devices[device_name].turn_on()
         elif model == 'strip':
-            if bluepy_send.is_connected(device_name):
+            if bluetooth_helpers.is_connected(device_name):
                 if pattern['mode'] == 'static':
                     h, s = pattern['hue'], pattern['sat']
                     r, g, b = hsv2rgb(h, s, pattern_val)
@@ -203,7 +201,7 @@ def set_state(device, state):
                     r, g, b = list(map(lambda x: max(0, min(255, x)), (r, g, b)))
                     # print(f'converted from {h, s, pattern_val}, would send: {r, g, b} to {device_name}')
                     data = ideal_protocol.single_color(r=r, g=g, b=b)
-                    bluepy_send.send_data(data=data, device_name=device_name)
+                    bluetooth_helpers.send_data(data=data, device_name=device_name)
                 else:
                     # h1, s1, h2, s2 = pattern['hue_1'], pattern['sat_1'] * 2.55, pattern['hue_2'], pattern['sat_2'] * 2.55
                     speed, mode = pattern['speed'], pattern['mode']
@@ -223,15 +221,15 @@ def set_state(device, state):
                         r, g, b = list(map(lambda x: max(0, min(255, x)), (r, g, b)))
                         colors_to_mode.append((r, b, g))
 
-                    ideal_scene = bluepy_send.ideal_mode[mode]
+                    ideal_scene = bluetooth_helpers.ideal_mode[mode]
                     saturation = 100 # idk if this even does anything
                     data = ideal_protocol.multi_color_part_1(model_index=ideal_scene, speed=speed, color_arr_size=len(colors_to_mode), saturation=saturation)
-                    bluepy_send.send_data(data, device_name=device_name)
+                    bluetooth_helpers.send_data(data, device_name=device_name)
 
-                    data = ideal_protocol.multi_color_part_2_new(colors_to_mode)
+                    data = ideal_protocol.multi_color_part_2(colors_to_mode)
 
                     # data = ideal_protocol.multi_color_part_2(r1=r1, g1=g1, b1=b1, r2=r2, g2=g2, b2=b2)
-                    bluepy_send.send_data(data, encrypt=False, device_name=device_name)
+                    bluetooth_helpers.send_data(data, encrypt=False, device_name=device_name)
 
                 status[device_name]['pattern'] = state['pattern']
                 status[device_name]['val'] = pattern_val
@@ -250,10 +248,10 @@ def set_state(device, state):
         elif model == 'strip':
             if power:
                 print(f'would power on {name}')
-                bluepy_send.turn_on(device_name=device_name)
+                bluetooth_helpers.turn_on(device_name=device_name)
             else:
                 print(f'would power off {name}')
-                bluepy_send.turn_off(device_name=device_name)
+                bluetooth_helpers.turn_off(device_name=device_name)
             status[device_name]['power'] = power
     # update_status(device_name)
 
@@ -335,7 +333,7 @@ async def broadcast(sockets, msg):
 
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
-    bluepy_send.disconnect_all()
+    bluetooth_helpers.disconnect_all()
     try:
         observer.stop()
     except:
@@ -354,7 +352,7 @@ if __name__ == '__main__':
         sys.exit()
 
     print('connecting to ideal strips...')
-    bluepy_send.try_connect_all()
+    bluetooth_helpers.try_connect_all()
     print('inited ideal strip devices')
 
 

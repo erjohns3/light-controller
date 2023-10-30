@@ -172,29 +172,6 @@ def turn_off(device_name='all'):
     send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name, save=False)
 
 
-# 9 255 0 255 255 0 255 80 100 # blurred scroll
-# 8 255 0 255 255 0 255 80 100 # idk1
-# 7 255 0 255 255 0 255 80 100 # idk2
-# 6 255 0 255 255 0 255 80 100 # single guy
-# 5 255 0 255 255 0 255 80 100 # 2 streak one after another
-# 4 255 0 255 255 0 255 80 100 # 2 dots one after another
-# 3 255 0 255 255 0 255 80 100 # streaks overwriting backwards
-# 2 255 0 255 255 0 255 80 100 # streaks overwriting double
-# 1 255 0 255 255 0 255 80 100 # terrible
-# 0 255 0 255 255 0 255 80 100 # streaks overwriting
-ideal_mode = {
-    'blurred_scroll': 9,
-    'idk1': 8,
-    'idk2': 7,
-    'single_guy': 6,
-    '2_streak_one_after_another': 5,
-    'walkers': 4,
-    'streaks_overwriting_backwards': 3,
-    'streaks_overwriting_double': 2,
-    'terrible': 1,
-    'scroll': 0,
-}
-
 
 if __name__ == '__main__':
     for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
