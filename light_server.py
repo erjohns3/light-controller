@@ -339,6 +339,8 @@ if __name__ == '__main__':
     print('connecting to tuya...')
     status = {}
     def create_tuya_bulb(device_name, dev_id, ip, key, version):
+        if device_name == 'Basement Bulb':
+            return
         tuya_devices[device_name] = tinytuya.BulbDevice(
             dev_id=dev_id,
             address=ip,
