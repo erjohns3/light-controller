@@ -104,8 +104,8 @@ def update_status(device_name):
     online = False
     if devices.devices[device_name]['model'] == 'daybetter':
         result = tuya_devices[device_name].state()
-        print(device_name)
-        print(result)
+        # print(f'update_status: {device_name}')
+        # print(f'update_status: {result}')
         if 'is_on' in result:
             power = result['is_on']
             online = True
@@ -153,12 +153,12 @@ def ensure_power(device_name, wanted_power):
 
 
 threadpool_executor = concurrent.futures.ThreadPoolExecutor(max_workers=16)
+scene_futures = {}
 async def apply_scene(scene_name):
     if scene_name not in scenes:
         return print_red(f'apply_scene: invalid scene name: {scene_name}')
     
     affected_devices = set()
-    futures = []
     print_blue(f'Setting scene {scene_name} with {len(scenes[scene_name])} commands)')
     for pattern_target, command in scenes[scene_name].items():
         to_run_devices = []
@@ -179,13 +179,15 @@ async def apply_scene(scene_name):
             continue
         
         for device_name in to_run_devices:
+            if device_name in scene_futures:
+                if not scene_futures[device_name].done():
+                    scene_futures[device_name].cancel()
             if 'power' in command: # !TODO can you ever have both?
-                futures.append(threadpool_executor.submit(ensure_power, device_name, command['power']))
-            if 'pattern' in command:
-                futures.append(threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100)))
+                scene_futures[device_name] = threadpool_executor.submit(ensure_power, device_name, command['power'])
+            elif 'pattern' in command:
+                scene_futures[device_name] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
             affected_devices.add(device_name)
-    for device_name in affected_devices:
-        update_status(device_name)
+    list(concurrent.futures.as_completed(set(scene_futures.value()), timeout=4))
 
 
 def hsv_to_rgb(h, s, v):
@@ -233,6 +235,7 @@ def apply_pattern(device_name, pattern_name, val):
             status[device_name]['pattern'] = pattern
             status[device_name]['val'] = val
             status[device_name]['power'] = True    
+    update_status(device_name)
 
 
 async def init_client(websocket, path):
@@ -381,7 +384,7 @@ if __name__ == '__main__':
         asyncio.create_task(reload_configs_watcher())
         await websocket_server.wait_closed()
 
-    all(concurrent.futures.as_completed(futures)) # wait for all tuya devices to connect
+    list(concurrent.futures.as_completed(futures)) # wait for all tuya devices to connect
     asyncio.run(start_async())
 
 
