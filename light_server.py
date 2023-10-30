@@ -340,7 +340,7 @@ if __name__ == '__main__':
         update_status(device_name)
     
     futures = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as executor:
         for raw in tuya_raws['result']:
             device_name = raw['name']
             if device_name in devices.devices:
@@ -349,10 +349,8 @@ if __name__ == '__main__':
                     if dev['id'] == id:
                         futures.append(executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))
                         break
+        bluetooth_helpers.try_connect_all()
 
-    print('connecting to ideal strips...')
-    bluetooth_helpers.try_connect_all()
-    print('inited ideal strip devices')
 
     ######################################################
 
