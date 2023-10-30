@@ -61,8 +61,8 @@ tp_link_bt = [
     'Dining Left Strip',
 ]
 
-antenna_bt_lights = {name:mac for name, mac in devices.LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
-tp_link_bt = {name:mac for name, mac in devices.LIGHT_MAC_ADDRS.items() if name in tp_link_bt}
+antenna_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in antenna_bt_lights}
+tp_link_bt = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in tp_link_bt}
 
 #   sudo hcitool -h  ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
@@ -275,15 +275,15 @@ if __name__ == '__main__':
 # to_connect = {}
 # for device in devices:
 #     print(f'  {device.addr} - {device.getValueText(9)}')
-#     for device_name, mac_addr in ideal_protocol.LIGHT_MAC_ADDRS.items():
+#     for device_name, mac_addr in ideal_protocol.STRIP_MAC_ADDRS.items():
 #         if device.addr.upper() == mac_addr.upper():
 #             to_connect[device_name] = mac_addr.upper()
 
 # if len(to_connect) == 0:
 #     print_red('No devices found')
 #     exit()
-# if len(to_connect) != len(ideal_protocol.LIGHT_MAC_ADDRS):
-#     missed_names = set(ideal_protocol.LIGHT_MAC_ADDRS.keys()) - set(to_connect.keys())
+# if len(to_connect) != len(ideal_protocol.STRIP_MAC_ADDRS):
+#     missed_names = set(ideal_protocol.STRIP_MAC_ADDRS.keys()) - set(to_connect.keys())
 #     print_yellow(f'Missed: {natsorted(missed_names)}')
 
 
