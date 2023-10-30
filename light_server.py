@@ -347,7 +347,7 @@ if __name__ == '__main__':
                 id = raw['id']
                 for dev in tuya_devs:
                     if dev['id'] == id:
-                        futures.append(executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))l
+                        futures.append(executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))
                         break
 
     print('connecting to ideal strips...')
