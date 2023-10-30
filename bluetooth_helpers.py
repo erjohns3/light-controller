@@ -122,7 +122,6 @@ def try_connect(iface_index, device_name, mac_addr, perph):
     for _ in range(5):
         try:
             print_blue(f'Trying to connect to {device_name} - {mac_addr} on iface {iface_index}')
-            print(f'{perph.getState()=}')
             perph.connect(mac_addr, 'public', iface=iface_index)
             print(f'{perph.getState()=}')
             # characteristics = perph.getCharacteristics()
@@ -139,7 +138,7 @@ def try_connect(iface_index, device_name, mac_addr, perph):
 
 # !TODO
 def is_connected(name):
-    return name in perphs
+    return name in perphs and perphs._helper is not None
 
 
 retried_connections = {}
