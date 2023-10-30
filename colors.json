@@ -1,19 +1,17 @@
 {
     "daybetter": {
         "warm": {
-            "hue": 28,
-            "sat": 100
+            "temp": 2500
         },
         "cool": {
-            "hue": 240,
-            "sat": 10
+            "temp": 6500
         },
         "red": {
             "hue": 0,
             "sat": 100
         },
         "orange": {
-            "hue": 11,
+            "hue": 10,
             "sat": 100
         },
         "green": {
@@ -55,7 +53,11 @@
             "sat": 100
         },
         "orange": {
-            "hue": 11,
+            "hue": 10,
+            "sat": 100
+        },
+        "yellow": {
+            "hue": 60,
             "sat": 100
         },
         "green": {

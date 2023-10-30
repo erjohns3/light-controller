@@ -324,7 +324,7 @@ class DeviceOption extends HTMLElement {
         if(this.power){
             this.powerElem.style.opacity = 1;
         }else{
-            this.powerElem.style.opacity = 0.4;
+            this.powerElem.style.opacity = 0.3;
         }
     }
 
@@ -766,10 +766,11 @@ device-option {
 
 .pattern-item{
     display: inline-block;
-    /* font-size: 5vmin; */
+    font-size: 5vmin;
     height: 25vmin;
     /* line-height: 23vmin; */
-    /* text-align: center; */
+    vertical-align: text-top;
+    text-align: center;
     width: 25vmin;
     /* font-weight: bold; */
     /* text-shadow: 0 0 1vh; */
@@ -777,6 +778,7 @@ device-option {
     /* color: red; */
     /* border: solid 1vmin; */
     box-sizing: border-box;
+    background-color: gray;
     /* box-shadow: 0 0 2vh 0vh, inset 0 0 5vh 0vh; */
     border-radius: 3vmin;
     will-change: scale;
