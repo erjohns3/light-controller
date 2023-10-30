@@ -160,7 +160,7 @@ async def apply_scene(scene_name):
         return print_red(f'apply_scene: invalid scene name: {scene_name}')
     
     affected_devices = set()
-    print_blue(f'Setting scene {scene_name} with {len(scenes[scene_name])} commands)')
+    print_blue(f'Applying scene {scene_name} with {len(scenes[scene_name])} commands)')
     for pattern_target, command in scenes[scene_name].items():
         to_run_devices = []
         if pattern_target in devices.devices:
@@ -180,6 +180,7 @@ async def apply_scene(scene_name):
             continue
         
         for device_name in to_run_devices:
+            print(f'apply_scene: looking at {device_name}')
             if device_name in scene_futures:
                 if not scene_futures[device_name].done():
                     scene_futures[device_name].cancel()
