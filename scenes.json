@@ -1,25 +1,66 @@
 {
-    "Night Chill":{
-        "Living Right Strip": {"pattern": "warm", "val": 40},
-        "Living Left Strip": {"pattern": "warm", "val": 40},
-        "Anteroom Strip": {"pattern": "warm", "val": 40},
-        "Entryway Strip": {"pattern": "warm", "val": 40},
-        "Kitchen Left Strip": {"pattern": "warm", "val": 40},
-        "Kitchen Right Strip": {"pattern": "warm", "val": 40},
-        "Kitchen Stove Strip": {"pattern": "warm", "val": 40},
-        "Kitchen Sink Strip": {"pattern": "warm", "val": 40},
-        "Dining Right Strip": {"pattern": "warm", "val": 40},
-        "Dining Left Strip": {"pattern": "warm", "val": 40},
-        
-        "Living Left Bulb": {"power": false},
-        "Living Right Bulb": {"power": false},
-        "Anteroom Bulb": {"power": false},
-        "Closet Bulb": {"power": false},
+    "Halloween": {
+        "Living Right Strip": {"pattern": "orange green scroll"},
+        "Living Left Strip": {"pattern": "orange green scroll"},
+        "Living Left Bulb": {"pattern": "orange"},
+        "Living Right Bulb": {"pattern": "orange"},
+
+        "Anteroom Strip": {"pattern": "red purple scroll"},
+        "Anteroom Bulb": {"pattern": "green", "val": 50},
+        "Closet Bulb": {"pattern": "green", "val": 50},
+        "Basement Steps Bulb": {"pattern": "red"},
+        "Basement Bulb": {"power": false},
+
+        "Entryway Strip": {"pattern": "warm", "val": 2},
         "Entryway Bulb": {"power": false},
-        "Kitchen Bulb": {"power": false},
-        "Dining Bulb": {"power": false},
-        "Basement Steps Bulb": {"power": false},
-        "Basement Bulb": {"power": false}
+
+        "Kitchen Left Strip": {"pattern": "red purple scroll"},
+        "Kitchen Right Strip": {"pattern": "red purple scroll"},
+        "Kitchen Stove Strip": {"pattern": "red purple scroll"},
+        "Kitchen Sink Strip": {"pattern": "red purple scroll"},
+        "Kitchen Bulb": {"pattern": "purple", "val": 50},
+
+        "Dining Right Strip": {"pattern": "blue green scroll"},
+        "Dining Left Strip": {"pattern": "blue green scroll"},
+        "Dining Bulb": {"pattern": "green", "val": 50}
+    },
+
+    "Halloween 2": {
+        "Living Right Strip": {"pattern": "orange green scroll"},
+        "Living Left Strip": {"pattern": "orange green scroll"},
+        "Living Left Bulb": {"pattern": "orange"},
+        "Living Right Bulb": {"pattern": "orange"},
+
+        "Anteroom Strip": {"pattern": "red purple scroll"},
+        "Anteroom Bulb": {"pattern": "green", "val": 50},
+        "Closet Bulb": {"pattern": "green", "val": 50},
+        "Basement Steps Bulb": {"pattern": "red", "val": 100},
+
+        "Entryway Strip": {"pattern": "red"},
+        "Entryway Bulb": {"pattern": "red"},
+
+        "Kitchen Left Strip": {"pattern": "green purple scroll"},
+        "Kitchen Right Strip": {"pattern": "green purple scroll"},
+        "Kitchen Stove Strip": {"pattern": "green purple scroll"},
+        "Kitchen Sink Strip": {"pattern": "green purple scroll"},
+        "Kitchen Bulb": {"pattern": "purple", "val": 50},
+
+        "Dining Right Strip": {"pattern": "blue green scroll"},
+        "Dining Left Strip": {"pattern": "blue green scroll"},
+        "Dining Bulb": {"pattern": "green", "val": 50}
+    },
+
+    "Night Chill":{
+        "Living Right Strip": {"pattern": "warm"},
+        "Living Left Strip": {"pattern": "warm"},
+        "Anteroom Strip": {"pattern": "warm"},
+        "Entryway Strip": {"pattern": "warm"},
+        "Kitchen Left Strip": {"pattern": "warm"},
+        "Kitchen Right Strip": {"pattern": "warm"},
+        "Kitchen Stove Strip": {"pattern": "warm"},
+        "Kitchen Sink Strip": {"pattern": "warm"},
+        "Dining Right Strip": {"pattern": "warm"},
+        "Dining Left Strip": {"pattern": "warm"}
     },
 
     "Projector":{
@@ -31,50 +72,30 @@
         "Anteroom Strip": {"power": false}
     },
 
-    "Slow Blue Pink Strips": {
-        "Living Right Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Living Left Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Anteroom Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Entryway Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Kitchen Left Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Kitchen Right Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Kitchen Stove Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Kitchen Sink Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Dining Right Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Dining Left Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Basement Front Strip": {"pattern": "scroll_blue_pink slow", "val": 100},
-        "Basement Back Strip": {"pattern": "scroll_blue_pink slow", "val": 100}
+    "Party": {
+        "Living Right Strip": {"pattern": "blue pink scroll"},
+        "Living Left Strip": {"pattern": "blue pink scroll"},
+        "Anteroom Strip": {"pattern": "blue pink scroll"},
+        "Entryway Strip": {"pattern": "blue pink scroll"},
+        "Kitchen Left Strip": {"pattern": "blue pink scroll"},
+        "Kitchen Right Strip": {"pattern": "blue pink scroll"},
+        "Kitchen Stove Strip": {"pattern": "blue pink scroll"},
+        "Kitchen Sink Strip": {"pattern": "blue pink scroll"},
+        "Dining Right Strip": {"pattern": "blue pink scroll"},
+        "Dining Left Strip": {"pattern": "blue pink scroll"}
     },
 
     "let them go": {
-        "Living Right Strip": {"pattern": "let them go", "val": 100},
-        "Living Left Strip": {"pattern": "let them go", "val": 100},
-        "Anteroom Strip": {"pattern": "let them go", "val": 100},
-        "Entryway Strip": {"pattern": "let them go", "val": 100},
-        "Kitchen Left Strip": {"pattern": "let them go", "val": 100},
-        "Kitchen Right Strip": {"pattern": "let them go", "val": 100},
-        "Kitchen Stove Strip": {"pattern": "let them go", "val": 100},
-        "Kitchen Sink Strip": {"pattern": "let them go", "val": 100},
-        "Dining Right Strip": {"pattern": "let them go", "val": 100},
-        "Dining Left Strip": {"pattern": "let them go", "val": 100},
-        "Basement Front Strip": {"pattern": "let them go", "val": 100},
-        "Basement Back Strip": {"pattern": "let them go", "val": 100}
-    },
-
-
-    "Fast Blue Pink Strips": {
-        "Living Right Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Living Left Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Anteroom Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Entryway Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Kitchen Left Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Kitchen Right Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Kitchen Stove Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Kitchen Sink Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Dining Right Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Dining Left Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Basement Front Strip": {"pattern": "scroll_blue_pink fast", "val": 100},
-        "Basement Back Strip": {"pattern": "scroll_blue_pink fast", "val": 100}
+        "Living Right Strip": {"pattern": "let them go"},
+        "Living Left Strip": {"pattern": "let them go"},
+        "Anteroom Strip": {"pattern": "let them go"},
+        "Entryway Strip": {"pattern": "let them go"},
+        "Kitchen Left Strip": {"pattern": "let them go"},
+        "Kitchen Right Strip": {"pattern": "let them go"},
+        "Kitchen Stove Strip": {"pattern": "let them go"},
+        "Kitchen Sink Strip": {"pattern": "let them go"},
+        "Dining Right Strip": {"pattern": "let them go"},
+        "Dining Left Strip": {"pattern": "let them go"}
     },
 
     "All Tuya On":{
@@ -99,6 +120,20 @@
         "Basement Steps Bulb": {"power": false},
         "Basement Bulb": {"power": false}
     },
+
+    "Rainbow Strip":{
+        "Living Right Strip": {"pattern": "rainbow"},
+        "Living Left Strip": {"pattern": "rainbow"},
+        "Anteroom Strip": {"pattern": "rainbow"},
+        "Entryway Strip": {"pattern": "rainbow"},
+        "Kitchen Left Strip": {"pattern": "rainbow"},
+        "Kitchen Right Strip": {"pattern": "rainbow"},
+        "Kitchen Stove Strip": {"pattern": "rainbow"},
+        "Kitchen Sink Strip": {"pattern": "rainbow"},
+        "Dining Right Strip": {"pattern": "rainbow"},
+        "Dining Left Strip": {"pattern": "rainbow"}
+    },
+
     "All Strip On":{
         "Living Right Strip": {"power": true},
         "Living Left Strip": {"power": true},
@@ -109,9 +144,7 @@
         "Kitchen Stove Strip": {"power": true},
         "Kitchen Sink Strip": {"power": true},
         "Dining Right Strip": {"power": true},
-        "Dining Left Strip": {"power": true},
-        "Basement Front Strip": {"power": true},
-        "Basement Back Strip": {"power": true}
+        "Dining Left Strip": {"power": true}
     },
     "All Strip Off":{
         "Living Right Strip": {"power": false},
@@ -123,9 +156,7 @@
         "Kitchen Stove Strip": {"power": false},
         "Kitchen Sink Strip": {"power": false},
         "Dining Right Strip": {"power": false},
-        "Dining Left Strip": {"power": false},
-        "Basement Front Strip": {"power": false},
-        "Basement Back Strip": {"power": false}
+        "Dining Left Strip": {"power": false}
     },
 
 
@@ -148,9 +179,7 @@
         "Dining Right Strip": {"power": true},
         "Dining Left Strip": {"power": true},
         "Basement Steps Bulb": {"power": true},
-        "Basement Bulb": {"power": true},
-        "Basement Front Strip": {"power": true},
-        "Basement Back Strip": {"power": true}
+        "Basement Bulb": {"power": true}
     },
     "All Off": {
         "Living Left Bulb": {"power": false},
@@ -171,8 +200,6 @@
         "Dining Right Strip": {"power": false},
         "Dining Left Strip": {"power": false},
         "Basement Steps Bulb": {"power": false},
-        "Basement Bulb": {"power": false},
-        "Basement Front Strip": {"power": false},
-        "Basement Back Strip": {"power": false}
+        "Basement Bulb": {"power": false}
     }
 }

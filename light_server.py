@@ -164,15 +164,22 @@ def init_all(first_run=False):
 
         for strip_or_bulb, actual_colors in new_colors.items():
             for name, val_dict in actual_colors.items():
-                hue, sat = val_dict['hue'], val_dict['sat']
-                new_patterns[strip_or_bulb][name] = {
-                    'mode': 'static',
-                    'hue': hue,
-                    'sat': sat,
-                }
+                if 'temp' in val_dict:
+                    temp = val_dict['temp']
+                    new_patterns[strip_or_bulb][name] = {
+                        'mode': 'static',
+                        'temp': temp
+                    }
+                else:
+                    hue, sat = val_dict['hue'], val_dict['sat']
+                    new_patterns[strip_or_bulb][name] = {
+                        'mode': 'static',
+                        'hue': hue,
+                        'sat': sat,
+                    }
                 built_scene = {}
                 for device_name in devices.keys():
-                    built_scene[device_name] = {"pattern": name, "val": 100}
+                    built_scene[device_name] = {"pattern": name}
                 new_scenes[f'All {name}'] = built_scene
 
         for strip_or_bulb, actual_colors in new_colors.items():
@@ -180,7 +187,7 @@ def init_all(first_run=False):
                 built_scene = {}
                 for device_name in devices.keys():
                     if 'strip' in device_name.lower():
-                        built_scene[device_name] = {"pattern": name, "val": 100}
+                        built_scene[device_name] = {"pattern": name}
                 new_scenes[f'All Strips {name}'] = built_scene
         global patterns, scenes, colors, rebroadcast_config
         patterns = new_patterns
@@ -257,11 +264,7 @@ def update_status(name):
                         if hue == patterns[model][pattern_name]['hue'] and sat == patterns[model][pattern_name]['sat']:
                             pattern = pattern_name
     if devices[name]['model'] == 'strip':
-        if name not in status:
-            status[name] = {}
-        pattern = status[name].get('pattern', 'red')
-        val = status[name].get('val', 10)
-        power = status[name].get('power', True)
+        power = True
         if bluepy_send.is_connected(name):
             online = True
     status[name] = {
@@ -341,20 +344,23 @@ def set_state(device, state):
     if 'pattern' in state:
         pattern_name = state['pattern']
         pattern = patterns[model][pattern_name]
-        pattern_val = state['val']
+        if 'val' in state:
+            pattern_val = state['val']
+        else:
+            pattern_val = 100
         if model == 'daybetter':
             if 'temp' in pattern:
                 result = tuya_devices[device_name].set_white(pattern_val*10, (pattern['temp']-2500)//4)
-                # print(result)
-                # if result:
-                #     status[device_name]['pattern'] = pattern_name
-                #     status[device_name]['val'] = val
+                if 'dps' in result:
+                    status[device_name]['pattern'] = pattern_name
+                    status[device_name]['val'] = pattern_val
             else:
                 result = tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, pattern_val/100)
-                # print(result)
-                # if result:
-                #     status[device_name]['pattern'] = pattern_name
-                #     status[device_name]['val'] = val
+                if 'dps' in result:
+                    status[device_name]['pattern'] = pattern_name
+                    status[device_name]['val'] = pattern_val
+            if not status[device_name]['power']:
+                tuya_devices[device_name].turn_on()
         elif model == 'strip':
             if bluepy_send.is_connected(device_name):
                 if pattern['mode'] == 'static':
@@ -370,7 +376,13 @@ def set_state(device, state):
                     speed, mode = pattern['speed'], pattern['mode']
                     
                     colors_to_mode = []
-                    for name_of_color, val_mult in pattern['colors']:
+                    for item in pattern['colors']:
+                        if isinstance(item, list):
+                            name_of_color = item[0]
+                            val_mult = item[1]
+                        else:
+                            name_of_color = item
+                            val_mult = 1
                         color_dict = colors[model][name_of_color]
                         h, s = color_dict['hue'], color_dict['sat']
                         r, g, b = hsv2rgb(h, s, pattern_val * val_mult)
@@ -389,9 +401,11 @@ def set_state(device, state):
                     bluepy_send.send_data(data, encrypt=False, device_name=device_name)
 
                 status[device_name]['pattern'] = state['pattern']
-                status[device_name]['val'] = state['val']
+                status[device_name]['val'] = pattern_val
                 status[device_name]['power'] = True
-
+                status[device_name]['online'] = True
+            else:
+                status[device_name]['online'] = False
     if 'power' in state:
         power = state['power']
         if model == 'daybetter':
@@ -399,7 +413,7 @@ def set_state(device, state):
                 tuya_devices[device_name].turn_on()
             else:
                 tuya_devices[device_name].turn_off()
-            # status[device_name]['power'] = power
+            status[device_name]['power'] = power
         elif model == 'strip':
             if power:
                 print(f'would power on {name}')
@@ -408,7 +422,7 @@ def set_state(device, state):
                 print(f'would power off {name}')
                 bluepy_send.turn_off(device_name=device_name)
             status[device_name]['power'] = power
-    update_status(device_name)
+    # update_status(device_name)
 
 rebroadcast_config = False
 async def inifinite_loop():

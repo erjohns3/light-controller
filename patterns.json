@@ -5,17 +5,43 @@
         "let them go": {
             "mode": "walkers",
             "speed": 1,
-            "colors": [["blue", 1], ["pink", 0.1], ["pink", 0.1], ["pink", 0.1], ["pink", 0.1]]
+            "colors": ["blue", ["pink", 0.1], ["pink", 0.1], ["pink", 0.1], ["pink", 0.1]]
         },
-        "scroll_blue_pink slow": {
+
+        "blue pink scroll": {
             "mode": "scroll",
             "speed": 1,
-            "colors": [["blue", 0.4], ["pink", 1]]
+            "colors": ["blue", "pink"]
         },
-        "scroll_blue_pink fast": {
+
+        "orange green scroll": {
+            "mode": "scroll",
+            "speed": 1,
+            "colors": ["orange", "orange", "orange", "orange", "orange", "green"]
+        },
+
+        "red purple scroll": {
+            "mode": "scroll",
+            "speed": 1,
+            "colors": ["red", "red", "red", "red", "red", "purple"]
+        },
+
+        "blue green scroll": {
+            "mode": "scroll",
+            "speed": 1,
+            "colors": ["blue", "blue", "blue", "blue", "blue", "green"]
+        },
+
+        "green purple scroll": {
+            "mode": "scroll",
+            "speed": 1,
+            "colors": ["green", "green", "green", "green", "green", "purple"]
+        },
+
+        "rainbow": {
             "mode": "scroll",
             "speed": 100,
-            "colors": [["blue", 0.4], ["pink", 1]]
+            "colors": ["red", "yellow", "green", "cyan", "blue", "magenta"]
         }
     }
 }
