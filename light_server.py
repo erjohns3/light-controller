@@ -8,11 +8,11 @@ import colorsys
 import socket
 import signal
 import sys
-import time
-import logging
 
 import websockets
 import tinytuya
+from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
 
 from helpers import *
 import bluepy_send
@@ -24,44 +24,41 @@ sockets = []
 
 tuya_devices = {}
 
-loc = pathlib.Path(__file__).parent.absolute()
-drink_io_folder = str(loc)
+this_file_directory = pathlib.Path(__file__).parent.absolute()
 
 changing_currently = False
-import time
-from watchdog.events import FileSystemEventHandler
-from watchdog.observers import Observer
 class CustomHandler(FileSystemEventHandler):
-    def on_modified(self, event):
+    def on_modified(self, _event):
         global changing_currently
         if not changing_currently:
             changing_currently = True
-            print('file changed')
             refresh_configs()
             changing_currently = False
 
 
-
-this_file_directory = pathlib.Path(__file__).parent.absolute()
 event_handler = CustomHandler()
 observer = Observer()
 observer.schedule(event_handler, path=str(this_file_directory), recursive=False)
 observer.start()
 
 
-with open(path.join(drink_io_folder, 'devices.json'), 'r') as f:
-    tuya_devs = json.loads(f.read())
 
-with open(path.join(drink_io_folder, 'tuya-raw.json'), 'r') as f:
-    tuya_raws = json.loads(f.read())
 
 def refresh_configs(first_run=False):
+    global patterns, scenes, colors, rebroadcast_config, tuya_devs, tuya_raws
     try:
-        with open(path.join(drink_io_folder, 'patterns.json'), 'r') as f:
+        if first_run:
+            with open(this_file_directory.joinpath('devices.json'), 'r') as f:
+                tuya_devs = json.loads(f.read())
+
+            with open(this_file_directory.joinpath('tuya-raw.json'), 'r') as f:
+                tuya_raws = json.loads(f.read())
+
+        with open(this_file_directory.joinpath('patterns.json'), 'r') as f:
             new_patterns = json.loads(f.read())
-        with open(path.join(drink_io_folder, 'scenes.json'), 'r') as f:
+        with open(this_file_directory.joinpath('scenes.json'), 'r') as f:
             new_scenes = json.loads(f.read())
-        with open(path.join(drink_io_folder, 'colors.json'), 'r') as f:
+        with open(this_file_directory.joinpath('colors.json'), 'r') as f:
             new_colors = json.loads(f.read())
 
         for strip_or_bulb, actual_colors in new_colors.items():
@@ -91,7 +88,6 @@ def refresh_configs(first_run=False):
                     if 'strip' in device_name.lower():
                         built_scene[device_name] = {"pattern": name}
                 new_scenes[f'All Strips {name}'] = built_scene
-        global patterns, scenes, colors, rebroadcast_config
         patterns = new_patterns
         scenes = new_scenes
         colors = new_colors
@@ -101,22 +97,6 @@ def refresh_configs(first_run=False):
         return True
     except:
         print_red('failed to load patterns.json, scenes.json, or colors.json')
-
-
-if not refresh_configs(first_run=True):
-    print('Initial config parse failed, look at exception above')
-    observer.stop()
-    sys.exit()
-
-
-def signal_handler(sig, frame):
-    print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
-    bluepy_send.disconnect_all()
-    try:
-        observer.stop()
-    except:
-        pass
-    sys.exit()
 
 
 def update_status(name):
@@ -158,6 +138,37 @@ def update_status(name):
         'online': online
     }
     print(status[name])
+
+
+
+
+def set_scene(scene_name):
+    if scene_name not in scenes:
+        return print_red(f'invalid scene name: {scene_name}')
+    
+    print_blue(f'Setting scene {scene_name} with {len(scenes[scene_name])} commands)')
+    for device_name, command in scenes[scene_name].items():
+        to_run_devices = []
+        if device_name in devices.devices:
+            to_run_devices.append(device_name)
+        elif device_name == 'All':
+            to_run_devices = devices.devices.keys()
+        elif device_name == 'All Strips':
+            for name in devices.devices.keys():
+                if 'strip' in name.lower():
+                    to_run_devices.append(name)
+        elif device_name == 'All Bulbs':
+            for name in devices.devices.keys():
+                if 'bulb' in name.lower():
+                    to_run_devices.append(name)
+        else:
+            print_red(f'invalid device name: {device_name}')
+            continue
+        
+        set_state(device_name, command)
+        if 'power' in command:
+            ensure_power(device_name, command['power'])
+
 
 
 def set_state(device, state):
@@ -283,15 +294,14 @@ async def init_client(websocket, path):
         if 'query' in msg:
             pass
 
-        if 'commands' in msg:
-            for name in msg['commands']:
-                set_state(name, msg['commands'][name])
+        if 'scene_name' in msg:
+            set_scene(msg['scene_name'])
         
         await broadcast_status()
 
 
 rebroadcast_config = False
-async def inifinite_loop():
+async def reload_configs_watcher():
     global rebroadcast_config
     while True:
         if rebroadcast_config:
@@ -323,11 +333,25 @@ async def broadcast(sockets, msg):
             print(f'socket send failed. socket: {socket}', flush=True)
 
 
+def signal_handler(sig, frame):
+    print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
+    bluepy_send.disconnect_all()
+    try:
+        observer.stop()
+    except:
+        pass
+    sys.exit()
+
 
 if __name__ == '__main__':
     signal.signal(signal.SIGINT, signal_handler)
     signal.signal(signal.SIGTERM, signal_handler)
 
+
+    if not refresh_configs(first_run=True):
+        print('Initial config parse failed, look at exception above')
+        observer.stop()
+        sys.exit()
 
     print('connecting to ideal strips...')
     bluepy_send.try_connect_all()
@@ -390,9 +414,8 @@ if __name__ == '__main__':
 
     async def start_async():
         websocket_server = await websockets.serve(init_client, '0.0.0.0', WEBSOCKET_PORT)
-        print('ready...')
-
-        asyncio.create_task(inifinite_loop())
-        await websocket_server.wait_closed() and socket_server.serve_forever()
+        print_green('Starting websocket server')
+        asyncio.create_task(reload_configs_watcher())
+        await websocket_server.wait_closed()
 
     asyncio.run(start_async())

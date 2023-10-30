@@ -28,9 +28,7 @@
 
 import pathlib
 import sys
-import random
 
-from natsort import natsorted
 from bluepy.btle import Peripheral, BTLEException, Scanner
 
 parent_path = pathlib.Path(__file__).parent.absolute()
@@ -38,30 +36,7 @@ sys.path.insert(0, str(parent_path.parent.resolve()))
 from helpers import *
 import ideal_encryption
 import ideal_protocol
-
-
-LIGHT_MAC_ADDRS = {
-    'Basement Front Strip':  'DC:7F:1F:81:C1:B7',
-    'Basement Back Strip':  '5A:06:01:CD:CF:C8',
-
-    'Entryway Strip': '0F:38:85:75:9F:D2',
-    'Dining Right Strip': '0D:9A:5F:FB:74:63',
-    'Dining Left Strip':  '67:8D:9B:5E:25:6B',
-
-    'Anteroom Strip':  'D7:E4:A9:41:8F:75',
-
-    'Living Right Strip': 'BE:2D:BE:87:93:52',
-    'Living Left Strip':  '03:28:49:6E:52:8E',
-
-    'Kitchen Left Strip':  '37:66:0E:1D:C0:F3',
-    'Kitchen Right Strip': 'DA:83:30:56:0E:55',
-
-    'Kitchen Stove Strip': '3a:0e:2a:eb:c5:16',
-    'Kitchen Sink Strip': 'b9:11:bc:d2:78:e1',
-}
-LIGHT_MAC_ADDRS = {name: mac_addr.upper() for name, mac_addr in LIGHT_MAC_ADDRS.items()}
-MAC_TO_NAME = {mac_addr: name for name, mac_addr in LIGHT_MAC_ADDRS.items()}
-
+import devices
 
 
 
@@ -85,30 +60,21 @@ tp_link_bt = [
     'Dining Right Strip',
     'Dining Left Strip',
 ]
-other_bt_lights_2 = [
-    # 'Living Right Strip',
-    # 'Living Left Strip',
-]
 
-antenna_bt_lights = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
-tp_link_bt = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in tp_link_bt}
-other_bt_lights_2 = {name:mac for name, mac in LIGHT_MAC_ADDRS.items() if name in other_bt_lights_2}
+antenna_bt_lights = {name:mac for name, mac in devices.LIGHT_MAC_ADDRS.items() if name in antenna_bt_lights}
+tp_link_bt = {name:mac for name, mac in devices.LIGHT_MAC_ADDRS.items() if name in tp_link_bt}
 
-
-#     ->  hci0 MAC_ADDR
+#   sudo hcitool -h  ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
 iface_index_to_macs = {
     1: antenna_bt_lights, # not sure about these orders
     2: tp_link_bt,
-    # 2: other_bt_lights_2,
 }
 
 perphs = {}
-def create_perphs():
-    for iface_index, name_mac in iface_index_to_macs.items():
-        for device_name, mac_addr in name_mac.items():
-            perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
-create_perphs()
+for iface_index, name_mac in iface_index_to_macs.items():
+    for device_name, mac_addr in name_mac.items():
+        perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
 
 def try_connect_all():
     for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
@@ -122,14 +88,14 @@ def try_connect_all():
 
 def disconnect_all():
     print_red(f'Disconnecting from all strips')
-    for device_name, (iface_index, mac_addr, perph, characteristic) in perphs.items():
+    for _device_name, (_iface_index, mac_addr, perph, characteristic) in perphs.items():
         if characteristic is not None:
             print_yellow(f'Disconnecting {mac_addr}')
             perph.disconnect()
 
 
 def try_connect(iface_index, device_name, mac_addr, perph):
-    for i in range(5):
+    for _ in range(5):
         try:
             print_blue(f'Trying to connect to {device_name} - {mac_addr} on iface {iface_index}')
             perph.connect(mac_addr, 'public', iface=iface_index)
@@ -141,11 +107,8 @@ def try_connect(iface_index, device_name, mac_addr, perph):
             print_yellow(f'Exception {e}. Failed to connect to {device_name} - {mac_addr}, stacktrace is {get_stack_trace()}')
             continue
     else:
-        # 5 exceptions, returning False
-        print('returning false')
-        return None
+        return print('returning false')
     return True
-    # return i_think_writer_characteristic
 
 
 def is_connected(name):
@@ -154,13 +117,11 @@ def is_connected(name):
 
 retried_connections = {}
 last_useful_data_send = {}
-# alternatively write directly to handle, which is something like perph.writeCharacteristic(64, TO_SEND, withResponse=False)
-def send_data_to_target(data, device_name, encrypt=True, save=True):
-    print(f'send_data_to_target')
+def send_data_to_device(data, device_name, encrypt=True, save=True):
     if device_name not in perphs:
         return print_red(f'Error, {device_name} not in perphs')
 
-    iface_index, mac_addr, perph, characteristic = perphs[device_name]
+    iface_index, mac_addr, perph, _characteristic = perphs[device_name]
     if save and encrypt:
         last_useful_data_send[device_name] = data
 
@@ -173,7 +134,6 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
     handle_to_send = 6
     if len(encrypted_data) > 32:
         handle_to_send = 9
-    # print(f'{len(encrypted_data)=}, {encrypted_data}')
     print_blue(f'Sending to {device_name} raw data: {data.hex()}, {data}, {handle_to_send}') 
 
     while True:
@@ -193,9 +153,9 @@ def send_data_to_target(data, device_name, encrypt=True, save=True):
 def send_data(data, device_name='all', encrypt=True, save=True):
     if device_name == 'all':
         for iter_device_name, (iface_index, mac_addr, perph, characteristic) in perphs.items():
-            send_data_to_target(data, iter_device_name, encrypt=encrypt, save=save)
+            send_data_to_device(data, iter_device_name, encrypt=encrypt, save=save)
     else:
-        send_data_to_target(data, device_name, encrypt=encrypt, save=save)
+        send_data_to_device(data, device_name, encrypt=encrypt, save=save)
 
 
 def turn_on(device_name='all'):

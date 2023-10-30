@@ -2,6 +2,7 @@ devices = {
     'Living Left Bulb': {
         'room': 'Living Room',
         'model': 'daybetter',
+        'mac_addr': '03:28:49:6E:52:8E',
     },
     'Living Right Bulb': {
         'room': 'Living Room',
@@ -10,6 +11,7 @@ devices = {
     'Living Right Strip': {
         'room': 'Living Room',
         'model': 'strip',
+        'mac_addr': 'BE:2D:BE:87:93:52',
     },
     'Living Left Strip': {
         'room': 'Living Room',
@@ -18,6 +20,7 @@ devices = {
     'Anteroom Bulb': {
         'room': 'Anteroom',
         'model': 'daybetter',
+        'mac_addr': 'D7:E4:A9:41:8F:75',
     },
     'Anteroom Strip': {
         'room': 'Anteroom',
@@ -34,6 +37,7 @@ devices = {
     'Entryway Strip': {
         'room': 'Entryway',
         'model': 'strip',
+        'mac_addr': '0F:38:85:75:9F:D2',
     },
     'Kitchen Bulb': {
         'room': 'Kitchen',
@@ -42,18 +46,22 @@ devices = {
     'Kitchen Left Strip': {
         'room': 'Kitchen',
         'model': 'strip',
+        'mac_addr': '37:66:0E:1D:C0:F3',
     },
     'Kitchen Right Strip': {
         'room': 'Kitchen',
         'model': 'strip',
+        'mac_addr': 'DA:83:30:56:0E:55',
     },
     'Kitchen Stove Strip': {
         'room': 'Kitchen',
         'model': 'strip',
+        'mac_addr': '3A:0E:2A:EB:C5:16',
     },
     'Kitchen Sink Strip': {
         'room': 'Kitchen',
         'model': 'strip',
+        'mac_addr': 'B9:11:BC:D2:78:E1',
     },
     'Dining Bulb': {
         'room': 'Dining',
@@ -62,10 +70,12 @@ devices = {
     'Dining Right Strip': {
         'room': 'Dining',
         'model': 'strip',
+        'mac_addr': '0D:9A:5F:FB:74:63',
     },
     'Dining Left Strip': {
         'room': 'Dining',
         'model': 'strip',
+        'mac_addr': '67:8D:9B:5E:25:6B',
     },
     'Basement Steps Bulb': {
         'room': 'Basement',
@@ -78,9 +88,14 @@ devices = {
     'Basement Front Strip': {
         'room': 'Basement',
         'model': 'strip',
+        'mac_addr': 'DC:7F:1F:81:C1:B7',
     },
     'Basement Back Strip': {
         'room': 'Basement',
         'model': 'strip',
+        'mac_addr': '5A:06:01:CD:CF:C8',
     }, 
 }
+
+STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in devices.items() if 'strip' in name.lower()}
+MAC_TO_NAME = {mac_addr: name for name, mac_addr in STRIP_MAC_ADDRS.items()}

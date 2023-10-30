@@ -360,7 +360,7 @@ class SceneItem extends HTMLElement {
 
         this.onclick = () => {
             event.stopPropagation();
-            sendScene(this.commands);
+            sendScene(this.name);
         };
 
         sceneListElem.appendChild(this);
@@ -437,10 +437,10 @@ function sendColor(device, pattern, val) {
     socket.send(JSON.stringify(msg));
 }
 
-function sendScene(commands) {
+function sendScene(scene_name) {
     let msg = {
         uuid: uuid,
-        commands: commands
+        scene_name: scene_name
     };
     socket.send(JSON.stringify(msg));
 }
