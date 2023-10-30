@@ -42,14 +42,14 @@ import devices
 
 antenna_bt_lights = [
     'Anteroom Strip',
-    'Living Right Strip',
-    'Living Left Strip',
+    # 'Living Right Strip',
+    # 'Living Left Strip',
 
-    'Kitchen Left Strip',
-    'Kitchen Right Strip',
+    # 'Kitchen Left Strip',
+    # 'Kitchen Right Strip',
 
-    'Kitchen Sink Strip',
-    'Kitchen Stove Strip',
+    # 'Kitchen Sink Strip',
+    # 'Kitchen Stove Strip',
 
     # !TODO figure out how to connect to these
     # 'Basement Front Strip',
@@ -57,9 +57,9 @@ antenna_bt_lights = [
 ]
 
 tp_link_bt_lights = [
-    'Entryway Strip',
-    'Dining Right Strip',
-    'Dining Left Strip',
+    # 'Entryway Strip',
+    # 'Dining Right Strip',
+    # 'Dining Left Strip',
 ]
 
 antenna_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in antenna_bt_lights}
@@ -122,7 +122,9 @@ def try_connect(iface_index, device_name, mac_addr, perph):
     for _ in range(5):
         try:
             print_blue(f'Trying to connect to {device_name} - {mac_addr} on iface {iface_index}')
+            print(f'{perph.getState()=}')
             perph.connect(mac_addr, 'public', iface=iface_index)
+            print(f'{perph.getState()=}')
             # characteristics = perph.getCharacteristics()
             # i_think_writer_characteristic = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
             break
