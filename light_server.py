@@ -208,7 +208,7 @@ async def apply_scene(scene_name):
             if 'power' in command: # !TODO can you ever have both?
                 key = (device_name, 'power')
                 if key in scene_futures:
-                    if not scene_futures[device_name].done():
+                    if not scene_futures[key].done():
                         scene_futures[key].cancel()
 
                 if model == 'strip':
@@ -216,9 +216,9 @@ async def apply_scene(scene_name):
                 else:
                     scene_futures[key] = threadpool_executor.submit(ensure_power, device_name, command['power'])
             elif 'pattern' in command:
-                key = (device_name, 'power')
+                key = (device_name, 'pattern')
                 if key in scene_futures:
-                    if not scene_futures[device_name].done():
+                    if not scene_futures[key].done():
                         scene_futures[key].cancel()
 
                 if model == 'strip':
