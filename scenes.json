@@ -1,9 +1,7 @@
 {
     "Halloween": {
-        "Living Right Strip": {"pattern": "orange green scroll"},
-        "Living Left Strip": {"pattern": "orange green scroll"},
-        "Living Left Bulb": {"pattern": "orange"},
-        "Living Right Bulb": {"pattern": "orange"},
+        "Living Room Strips": {"pattern": "orange green scroll"},
+        "Living Room Bulbs": {"pattern": "orange"},
 
         "Anteroom Strip": {"pattern": "red purple scroll"},
         "Anteroom Bulb": {"pattern": "green", "val": 50},
@@ -14,39 +12,28 @@
         "Entryway Strip": {"pattern": "warm", "val": 2},
         "Entryway Bulb": {"power": false},
 
-        "Kitchen Left Strip": {"pattern": "red purple scroll"},
-        "Kitchen Right Strip": {"pattern": "red purple scroll"},
-        "Kitchen Stove Strip": {"pattern": "red purple scroll"},
-        "Kitchen Sink Strip": {"pattern": "red purple scroll"},
+        "Kitchen Strips": {"pattern": "red purple scroll"},
         "Kitchen Bulb": {"pattern": "purple", "val": 50},
 
-        "Dining Right Strip": {"pattern": "blue green scroll"},
-        "Dining Left Strip": {"pattern": "blue green scroll"},
+        "Dining Strips": {"pattern": "blue green scroll"},
         "Dining Bulb": {"pattern": "green", "val": 50}
     },
 
     "Halloween 2": {
-        "Living Right Strip": {"pattern": "orange green scroll"},
-        "Living Left Strip": {"pattern": "orange green scroll"},
-        "Living Left Bulb": {"pattern": "orange"},
-        "Living Right Bulb": {"pattern": "orange"},
+        "Living Room Strips": {"pattern": "orange green scroll"},
+        "Living Room Bulbs": {"pattern": "orange"},
 
         "Anteroom Strip": {"pattern": "red purple scroll"},
         "Anteroom Bulb": {"pattern": "green", "val": 50},
         "Closet Bulb": {"pattern": "green", "val": 50},
-        "Basement Steps Bulb": {"pattern": "red", "val": 100},
+        "Basement Steps Bulb": {"pattern": "red"},
 
-        "Entryway Strip": {"pattern": "red"},
-        "Entryway Bulb": {"pattern": "red"},
+        "Entryway": {"pattern": "red"},
 
-        "Kitchen Left Strip": {"pattern": "green purple scroll"},
-        "Kitchen Right Strip": {"pattern": "green purple scroll"},
-        "Kitchen Stove Strip": {"pattern": "green purple scroll"},
-        "Kitchen Sink Strip": {"pattern": "green purple scroll"},
+        "Kitchen Strips": {"pattern": "green purple scroll"},
         "Kitchen Bulb": {"pattern": "purple", "val": 50},
 
-        "Dining Right Strip": {"pattern": "blue green scroll"},
-        "Dining Left Strip": {"pattern": "blue green scroll"},
+        "Dining Strips": {"pattern": "blue green scroll"},
         "Dining Bulb": {"pattern": "green", "val": 50}
     },
 

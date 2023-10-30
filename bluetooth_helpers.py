@@ -125,13 +125,13 @@ def send_data(data, device_name, handle=6, encrypt=True):
         return print_red(f'Error, {device_name} not in perphs')
     iface_index, mac_addr, perph, _characteristic = perphs[device_name]
 
-    print_blue(f'Sending to {device_name} data (unencrypted): {data.hex()}, {data}, {handle}') 
+    # print_blue(f'Sending to {device_name} data (unencrypted): {data.hex()}, {data}, {handle}') 
     if encrypt:
         data = ideal_encryption.encrypt(data)
     
     while True:
         try:
-            print(f'  Sending to {device_name} data: {data.hex()}, {data}, {handle=}, {encrypt=}')
+            # print(f'  Sending to {device_name} data: {data.hex()}, {data}, {handle=}, {encrypt=}')
             perph.writeCharacteristic(handle, data, withResponse=False) # or characteristic.write(encrypted_data, withResponse=False)
             break
         except Exception as e:

@@ -132,7 +132,7 @@ def update_status(device_name):
         'power': power,
         'online': online
     }
-    print(f'Status of "{device_name}" is now:\n{json.dumps(status[device_name], indent=4)}')
+    # print(f'Status of "{device_name}" is now:\n{json.dumps(status[device_name], indent=4)}')
 
 
 def ensure_power(device_name, wanted_power):
@@ -159,7 +159,6 @@ async def apply_scene(scene_name):
     if scene_name not in scenes:
         return print_red(f'apply_scene: invalid scene name: {scene_name}')
     
-    affected_devices = set()
     print_blue(f'Applying scene {scene_name} with {len(scenes[scene_name])} commands)')
     for pattern_target, command in scenes[scene_name].items():
         to_run_devices = []
@@ -208,11 +207,18 @@ async def apply_scene(scene_name):
             if device_name in scene_futures:
                 if not scene_futures[device_name].done():
                     scene_futures[device_name].cancel()
+            
+            model = devices.DEVICES[device_name]['model']
             if 'power' in command: # !TODO can you ever have both?
-                scene_futures[device_name] = threadpool_executor.submit(ensure_power, device_name, command['power'])
+                if model == 'strip':
+                    ensure_power(device_name, command['power'])
+                else:
+                    scene_futures[device_name] = threadpool_executor.submit(ensure_power, device_name, command['power'])
             elif 'pattern' in command:
-                scene_futures[device_name] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
-            affected_devices.add(device_name)
+                if model == 'strip':
+                    apply_pattern(device_name, command['pattern'], command.get('val', 100))
+                else:
+                    scene_futures[device_name] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
     for future in concurrent.futures.as_completed(set(scene_futures.values()), timeout=4):
         future.result() # prints potential exceptions
 
