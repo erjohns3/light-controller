@@ -74,14 +74,14 @@ def refresh_configs(first_run=False):
                         'sat': sat,
                     }
                 built_scene = {}
-                for device_name in devices.devices:
+                for device_name in devices.DEVICES:
                     built_scene[device_name] = {"pattern": name}
                 new_scenes[f'All {name}'] = built_scene
 
         for strip_or_bulb, actual_colors in new_colors.items():
             for name, val_dict in actual_colors.items():
                 built_scene = {}
-                for device_name in devices.devices:
+                for device_name in devices.DEVICES:
                     if 'strip' in device_name.lower():
                         built_scene[device_name] = {"pattern": name}
                 new_scenes[f'All Strips {name}'] = built_scene
@@ -97,12 +97,12 @@ def refresh_configs(first_run=False):
 
 
 def update_status(device_name):
-    model = devices.devices[device_name]['model']
+    model = devices.DEVICES[device_name]['model']
     pattern = 'red'
     val = 10
     power = False
     online = False
-    if devices.devices[device_name]['model'] == 'daybetter':
+    if devices.DEVICES[device_name]['model'] == 'daybetter':
         result = tuya_devices[device_name].state()
         # print(f'update_status: {device_name}')
         # print(f'update_status: {result}')
@@ -124,7 +124,7 @@ def update_status(device_name):
                     if 'hue' in patterns[model][pattern_name]:
                         if hue == patterns[model][pattern_name]['hue'] and sat == patterns[model][pattern_name]['sat']:
                             pattern = pattern_name
-    if devices.devices[device_name]['model'] == 'strip':
+    if devices.DEVICES[device_name]['model'] == 'strip':
         online = bluetooth_helpers.is_connected(device_name)
     status[device_name] = {
         'pattern': pattern,
@@ -137,14 +137,14 @@ def update_status(device_name):
 
 def ensure_power(device_name, wanted_power):
     print(f'ensure_power: {device_name} to {wanted_power}')
-    model = devices.devices[device_name]['model']
+    model = devices.DEVICES[device_name]['model']
     if model == 'daybetter':
         if wanted_power and not status[device_name]['power']:
             tuya_devices[device_name].turn_on()
         elif not wanted_power and status[device_name]['power']:
             tuya_devices[device_name].turn_off()
     elif model == 'strip': 
-        if wanted_power: # strip state isn't reliable
+        if wanted_power:
             bluetooth_helpers.turn_on(device_name=device_name)
         else:
             bluetooth_helpers.turn_off(device_name=device_name)
@@ -163,24 +163,48 @@ async def apply_scene(scene_name):
     print_blue(f'Applying scene {scene_name} with {len(scenes[scene_name])} commands)')
     for pattern_target, command in scenes[scene_name].items():
         to_run_devices = []
-        if pattern_target in devices.devices:
+        if pattern_target in devices.DEVICES:
             to_run_devices.append(pattern_target)
         elif pattern_target == 'All':
-            to_run_devices = list(devices.devices.keys())
-        elif pattern_target == 'All Strips':
-            for name in devices.devices.keys():
-                if 'strip' in name.lower():
-                    to_run_devices.append(name)
+            to_run_devices = list(devices.DEVICES.keys())
         elif pattern_target == 'All Bulbs':
-            for name in devices.devices:
-                if 'bulb' in name.lower():
-                    to_run_devices.append(name)
+            to_run_devices = [name for name in devices.DEVICES.keys() if 'bulb' in name.lower()]
+        elif pattern_target == 'All Strips':
+            to_run_devices = [name for name in devices.DEVICES.keys() if 'strip' in name.lower()]
         else:
-            print_red(f'apply_scene: invalid pattern target name: {pattern_target}')
+            potentials_1, potentials_2 = set(), set()
+            if 'Strips' not in pattern_target:
+                for name in devices.DEVICES:
+                    if 'bulb' in name.lower():
+                        potentials_1.add(name)
+            if 'Bulbs' not in pattern_target:
+                for name in devices.DEVICES.keys():
+                    if 'strip' in name.lower():
+                        potentials_1.add(name)
+            for group_name, rooms in devices.ROOM_GROUPS.items():
+                if group_name in pattern_target:
+                    for room in rooms:
+                        for name in devices.DEVICES:
+                            if devices.DEVICES[name]['room'] == room:
+                                potentials_2.add(name)
+            for room in devices.ALL_ROOMS:
+                if room in pattern_target:
+                    for name in devices.DEVICES:
+                        if devices.DEVICES[name]['room'] == room:
+                            potentials_2.add(name)
+            print(f'potentials_1: {potentials_1}')
+            print(f'potentials_2: {potentials_2}')
+            to_run_devices = list(potentials_1.intersection(potentials_2))
+        
+        if not to_run_devices:
+            print_red(f'apply_scene: NO DEVICES FOUND invalid pattern target name: {pattern_target}')
             continue
         
         for device_name in to_run_devices:
-            print(f'apply_scene: looking at {device_name}')
+            if device_name not in status:
+                print_yellow(f'Skipping ensure_power for {device_name} because it is not in status')
+                continue
+
             if device_name in scene_futures:
                 if not scene_futures[device_name].done():
                     scene_futures[device_name].cancel()
@@ -189,8 +213,8 @@ async def apply_scene(scene_name):
             elif 'pattern' in command:
                 scene_futures[device_name] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
             affected_devices.add(device_name)
-    list(concurrent.futures.as_completed(set(scene_futures.values()), timeout=4))
-
+    for future in concurrent.futures.as_completed(set(scene_futures.values()), timeout=4):
+        future.result() # prints potential exceptions
 
 def hsv_to_rgb(h, s, v):
     return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
@@ -198,7 +222,7 @@ def hsv_to_rgb(h, s, v):
 
 def apply_pattern(device_name, pattern_name, val):
     print(f'apply_pattern: {device_name} to {pattern_name} with val {val}')
-    model = devices.devices[device_name]['model']
+    model = devices.DEVICES[device_name]['model']
 
     pattern = patterns[model][pattern_name]
     if model == 'daybetter':
@@ -233,7 +257,7 @@ def apply_pattern(device_name, pattern_name, val):
                     color_dict = colors[model][name_of_color]
                     h, s = color_dict['hue'], color_dict['sat']
                     curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
-                bluetooth_helpers.send_multi_color(device_name, speed, mode, curr_colors)
+                bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False)
 
             status[device_name]['pattern'] = pattern
             status[device_name]['val'] = val
@@ -244,7 +268,7 @@ def apply_pattern(device_name, pattern_name, val):
 async def init_client(websocket, path):
     message = {
         'config': {
-            'devices': devices.devices,
+            'devices': devices.DEVICES,
             'patterns': patterns,
             'scenes': scenes,
         },
@@ -290,7 +314,7 @@ async def reload_configs_watcher():
         if rebroadcast_config:
             message = {
                 'config': {
-                    'devices': devices.devices,
+                    'devices': devices.DEVICES,
                     'patterns': patterns,
                     'scenes': scenes,
                 },
@@ -349,14 +373,15 @@ if __name__ == '__main__':
         print(f'connected to tuya device {device_name}')
         update_status(device_name)
     
-    futures = [threadpool_executor.submit(bluetooth_helpers.try_connect_all)]
+    bulb_futures = []
+    strip_future = threadpool_executor.submit(bluetooth_helpers.try_connect_all)
     for raw in tuya_raws['result']:
         device_name = raw['name']
-        if device_name in devices.devices:
+        if device_name in devices.DEVICES:
             id = raw['id']
             for dev in tuya_devs:
                 if dev['id'] == id:
-                    futures.append(threadpool_executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))
+                    bulb_futures.append(threadpool_executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))
                     break
 
 
@@ -389,7 +414,15 @@ if __name__ == '__main__':
         asyncio.create_task(reload_configs_watcher())
         await websocket_server.wait_closed()
 
-    list(concurrent.futures.as_completed(futures)) # wait for all tuya devices to connect
+    for future in concurrent.futures.as_completed(bulb_futures): # wait for all tuya devices to connect
+        future.result() # prints potential exceptions
+    for strip_name in strip_future.result():
+        status[strip_name] = {
+            'pattern': 'red',
+            'val': 10,
+            'power': True,
+            'online': True
+        }
     asyncio.run(start_async())
 
 
@@ -400,7 +433,7 @@ if __name__ == '__main__':
 
 # def set_state(device, state):
 #     device_name = device
-#     model = devices.devices[device_name]['model']
+#     model = devices.DEVICES[device_name]['model']
 #     if 'pattern' in state:
 #         pattern_name = state['pattern']
 #         pattern = patterns[model][pattern_name]

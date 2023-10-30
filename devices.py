@@ -1,4 +1,4 @@
-devices = {
+DEVICES = {
     'Living Left Bulb': {
         'room': 'Living Room',
         'model': 'daybetter',
@@ -97,5 +97,10 @@ devices = {
     }, 
 }
 
-STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in devices.items() if 'strip' in name.lower()}
+STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in DEVICES.items() if 'strip' in name.lower()}
 MAC_TO_NAME = {mac_addr: name for name, mac_addr in STRIP_MAC_ADDRS.items()}
+ALL_ROOMS = set([the_dict['room'] for the_dict in DEVICES.values()])
+ROOM_GROUPS = {
+    'First Floor': ['Living Room', 'Anteroom', 'Closet', 'Entryway', 'Kitchen', 'Dining'],
+    'Basement': ['Basement'],
+}

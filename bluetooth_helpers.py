@@ -77,13 +77,16 @@ for iface_index, name_mac in iface_index_to_macs.items():
         perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
 
 def try_connect_all():
+    devices_connected_to = []
     for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
         characteristic = try_connect(iface_index, device_name, mac_addr, perph)
         if characteristic:
             print_green(f'Connected to {device_name}')        
             perphs[device_name] = [iface_index, mac_addr, perph, characteristic]
+            devices_connected_to.append(device_name)
         else:
             print_red(f'Unable to connect to: {device_name}')
+    return devices_connected_to
 
 
 def disconnect_all():
@@ -128,6 +131,7 @@ def send_data(data, device_name, handle=6, encrypt=True):
     
     while True:
         try:
+            print(f'  Sending to {device_name} data: {data.hex()}, {data}, {handle=}, {encrypt=}')
             perph.writeCharacteristic(handle, data, withResponse=False) # or characteristic.write(encrypted_data, withResponse=False)
             break
         except Exception as e:
@@ -142,6 +146,7 @@ def send_data(data, device_name, handle=6, encrypt=True):
 
 saved_data = {}
 def send_single_color(device_name, r, g, b):
+    print(f'sending single color {r, g, b}')
     data = ideal_protocol.single_color(r=r, g=g, b=b)
     send_data(data=data, device_name=device_name)
     saved_data[device_name] = [{
@@ -151,10 +156,10 @@ def send_single_color(device_name, r, g, b):
     }]
 
 
-def send_multi_color(device_name, colors, speed, mode):
-    data_part_1 = ideal_protocol.multi_color_part_1(
-        model_index=ideal_protocol.ideal_mode[mode], speed=speed, color_arr_size=len(colors), saturation=100 # idk if saturation here does anything
-    )
+def send_multi_color(device_name, colors, mode, speed, reverse):
+    if mode not in ideal_protocol.ideal_mode:
+        return print_red(f'Error, {mode} not in ideal_protocol.ideal_mode')
+    data_part_1 = ideal_protocol.multi_color_part_1(model_index=ideal_protocol.ideal_mode[mode], speed=speed, color_arr_size=len(colors), reverse=reverse)
     send_data(data_part_1, device_name=device_name)
 
     data_part_2 = ideal_protocol.multi_color_part_2(colors)
@@ -171,7 +176,7 @@ def send_multi_color(device_name, colors, speed, mode):
     }]
 
 
-def turn_on():
+def turn_on(device_name):
     if device_name not in saved_data:
         print_yellow(f'Warning, turning on to normal "warm" because havent sent anything to this {device_name} yet')
         saved_data[device_name] = [{'data': ideal_protocol.single_color(255, 80, 5), 'handle': 6, 'encrypt': True}]
@@ -182,8 +187,8 @@ def turn_on():
         send_data(data=data, device_name=device_name, handle=handle, encrypt=encrypt)
 
 
-def turn_off():
-    send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name, save=False)
+def turn_off(device_name):
+    send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name)
 
 
 if __name__ == '__main__':

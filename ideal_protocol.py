@@ -5,6 +5,7 @@ parent_path = pathlib.Path(__file__).parent.absolute()
 sys.path.insert(0, str(parent_path.parent.resolve()))
 from helpers import *
 
+# speed=speed, color_arr_size=len(colors), saturation=100 # idk if saturation here does anything
 
 def multi_color_part_1(model_index=7, reverse=0, speed=1, color_arr_size=2, saturation=100):
     arr_1 = bytes([
@@ -23,7 +24,7 @@ def multi_color_part_1(model_index=7, reverse=0, speed=1, color_arr_size=2, satu
 def multi_color_part_2(colors):
     hex_string = f'1300'
     for r, b, g in colors:
-        hex_string += f'{r:02x}{g:02x}{b:02x}'
+        hex_string += f'{r:02x}{b:02x}{g:02x}'
     hex_string += '0' * (196 - len(hex_string))
     return bytes.fromhex(hex_string)
 
