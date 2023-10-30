@@ -187,7 +187,7 @@ async def apply_scene(scene_name):
             elif 'pattern' in command:
                 scene_futures[device_name] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
             affected_devices.add(device_name)
-    list(concurrent.futures.as_completed(set(scene_futures.value()), timeout=4))
+    list(concurrent.futures.as_completed(set(scene_futures.values()), timeout=4))
 
 
 def hsv_to_rgb(h, s, v):
