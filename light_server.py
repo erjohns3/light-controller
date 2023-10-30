@@ -203,22 +203,28 @@ async def apply_scene(scene_name):
             if device_name not in status:
                 print_yellow(f'Skipping ensure_power for {device_name} because it is not in status')
                 continue
-
-            if device_name in scene_futures:
-                if not scene_futures[device_name].done():
-                    scene_futures[device_name].cancel()
             
             model = devices.DEVICES[device_name]['model']
             if 'power' in command: # !TODO can you ever have both?
+                key = (device_name, 'power')
+                if key in scene_futures:
+                    if not scene_futures[device_name].done():
+                        scene_futures[key].cancel()
+
                 if model == 'strip':
                     ensure_power(device_name, command['power'])
                 else:
-                    scene_futures[device_name] = threadpool_executor.submit(ensure_power, device_name, command['power'])
+                    scene_futures[key] = threadpool_executor.submit(ensure_power, device_name, command['power'])
             elif 'pattern' in command:
+                key = (device_name, 'power')
+                if key in scene_futures:
+                    if not scene_futures[device_name].done():
+                        scene_futures[key].cancel()
+
                 if model == 'strip':
                     apply_pattern(device_name, command['pattern'], command.get('val', 100))
                 else:
-                    scene_futures[device_name] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
+                    scene_futures[key] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
     for future in concurrent.futures.as_completed(set(scene_futures.values()), timeout=4):
         future.result() # prints potential exceptions
 
@@ -369,8 +375,6 @@ if __name__ == '__main__':
     print('connecting to tuya...')
     status = {}
     def create_tuya_bulb(device_name, dev_id, ip, key, version):
-        if device_name == 'Basement Bulb':
-            return
         tuya_devices[device_name] = tinytuya.BulbDevice(
             dev_id=dev_id,
             address=ip,
