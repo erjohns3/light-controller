@@ -51,6 +51,7 @@ antenna_bt_lights = [
     'Kitchen Sink Strip',
     'Kitchen Stove Strip',
 
+    # !TODO figure out how to connect to these
     # 'Basement Front Strip',
     # 'Basement Back Strip',
 ]
@@ -66,8 +67,10 @@ tp_link_bt = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name 
 
 #   sudo hcitool -h  ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
+
+# !TODO need to actually run hciconfig -a and parse output to assign these correctly (rebooting changes order sometimes)
 iface_index_to_macs = {
-    0: antenna_bt_lights, # not sure about these orders
+    0: antenna_bt_lights,
     1: tp_link_bt,
 }
 

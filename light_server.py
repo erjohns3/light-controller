@@ -136,7 +136,7 @@ def update_status(device_name):
 
 
 def ensure_power(device_name, wanted_power):
-    print(f'ensure_power: {device_name} to {wanted_power}')
+    # print(f'ensure_power: {device_name} to {wanted_power}')
     model = devices.DEVICES[device_name]['model']
     if model == 'daybetter':
         if wanted_power and not status[device_name]['power']:
@@ -201,7 +201,7 @@ async def apply_scene(scene_name):
         
         for device_name in to_run_devices:
             if device_name not in status:
-                print_yellow(f'Skipping ensure_power for {device_name} because it is not in status')
+                print_yellow(f'Skipping ensure_power for {device_name} because it is not in status (probably never connected)')
                 continue
             
             model = devices.DEVICES[device_name]['model']
