@@ -191,8 +191,8 @@ async def apply_scene(scene_name):
                     for name in devices.DEVICES:
                         if devices.DEVICES[name]['room'] == room:
                             potentials_2.add(name)
-            print(f'potentials_1: {potentials_1}')
-            print(f'potentials_2: {potentials_2}')
+            # print(f'potentials_1: {potentials_1}')
+            # print(f'potentials_2: {potentials_2}')
             to_run_devices = list(potentials_1.intersection(potentials_2))
         
         if not to_run_devices:
@@ -233,7 +233,7 @@ def hsv_to_rgb(h, s, v):
 
 
 def apply_pattern(device_name, pattern_name, val):
-    print(f'apply_pattern: {device_name} to {pattern_name} with val {val}')
+    # print(f'apply_pattern: {device_name} to {pattern_name} with val {val}')
     model = devices.DEVICES[device_name]['model']
 
     pattern = patterns[model][pattern_name]

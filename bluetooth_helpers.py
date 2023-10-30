@@ -146,7 +146,7 @@ def send_data(data, device_name, handle=6, encrypt=True):
 
 saved_data = {}
 def send_single_color(device_name, r, g, b):
-    print(f'sending single color {r, g, b}')
+    # print(f'sending single color {r, g, b}')
     data = ideal_protocol.single_color(r=r, g=g, b=b)
     send_data(data=data, device_name=device_name)
     saved_data[device_name] = [{
