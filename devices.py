@@ -2,7 +2,6 @@ devices = {
     'Living Left Bulb': {
         'room': 'Living Room',
         'model': 'daybetter',
-        'mac_addr': '03:28:49:6E:52:8E',
     },
     'Living Right Bulb': {
         'room': 'Living Room',
@@ -16,6 +15,7 @@ devices = {
     'Living Left Strip': {
         'room': 'Living Room',
         'model': 'strip',
+        'mac_addr': '03:28:49:6E:52:8E',
     },
     'Anteroom Bulb': {
         'room': 'Anteroom',
