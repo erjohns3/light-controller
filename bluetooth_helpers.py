@@ -63,7 +63,7 @@ tp_link_bt_lights = [
 ]
 
 antenna_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in antenna_bt_lights}
-tp_link_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in tp_link_bt}
+tp_link_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in tp_link_bt_lights}
 
 # hciconfig -a -> hci0    FOR DETAILED INFO
 bd_addr_to_bt = {
