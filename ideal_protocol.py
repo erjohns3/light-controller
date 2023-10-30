@@ -24,27 +24,21 @@ def multi_color_part_2(colors):
     hex_string = f'1300'
     for r, b, g in colors:
         hex_string += f'{r:02x}{g:02x}{b:02x}'
-
     hex_string += '0' * (196 - len(hex_string))
     return bytes.fromhex(hex_string)
 
 
-def multi_color_part_2(r1=0, g1=0, b1=0, r2=0, g2=0, b2=0, ):
-    hex_string = f'1300{r2:02x}{g2:02x}{b2:02x}{r1:02x}{g1:02x}{b1:02x}000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
-    return bytes.fromhex(hex_string)
-
-def single_color(r, g, b, r2=None, g2=None, b2=None, speed=80, saturation=100):
-    r2 = r2 or r
-    g2 = g2 or g
-    b2 = b or b
-
-    model_index = 0 # idk what this is yet, look in LightsColor.java
-    reverse = True
-
-    assert(0 <= r <= 255 and 0 <= g <= 255 and 0 <= b <= 255 and 0 <= r2 <= 255 and 0 <= g2 <= 255 and 0 <= b2 <= 255)
-    assert(type(r) == type(g) == type(b) == type(r2) == type(g2) == type(b2) == type(speed) == type(saturation) == int)    
-
-    return bytes([15, 83, 71, 76, 83, model_index, 1 ^ int(reverse), 100, speed, r, g, b, r2, g2, b2, saturation])
+def single_color(r, g, b):
+    assert(0 <= r <= 255 and 0 <= g <= 255 and 0 <= b <= 255)
+    assert(type(r) == type(g) == type(b))
+    return bytes([15, 83, 71, 76, 83, 
+                  0, # model_index !TODO we aren't setting this properly, but hasn't burned us yet
+                  1 ^ int(True), # reverse, i don't think does anything 
+                  100, # no idea 
+                  80, # speed, useless
+                  r, g, b, r, g, b, 
+                  100 # no idea
+    ])
 
 ideal_mode = {
     'blurred_scroll': 9,
@@ -90,6 +84,21 @@ ideal_mode = {
 
 
 ########### havent found use yet but maybe useful #############
+
+
+# def single_color_old(r, g, b, r2=None, g2=None, b2=None, speed=80, saturation=100):
+#     r2 = r2 or r
+#     g2 = g2 or g
+#     b2 = b or b
+
+#     model_index = 0 # idk what this is yet, look in LightsColor.java
+#     reverse = True
+
+#     assert(0 <= r <= 255 and 0 <= g <= 255 and 0 <= b <= 255 and 0 <= r2 <= 255 and 0 <= g2 <= 255 and 0 <= b2 <= 255)
+#     assert(type(r) == type(g) == type(b) == type(r2) == type(g2) == type(b2) == type(speed) == type(saturation) == int)    
+
+#     return bytes([15, 83, 71, 76, 83, model_index, 1 ^ int(reverse), 100, speed, r, g, b, r2, g2, b2, saturation])
+
 
 
 # def extract_red(color_int):

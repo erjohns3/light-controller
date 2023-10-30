@@ -374,12 +374,12 @@ customElements.define('scene-item', SceneItem);
 
 
 function getColor(pattern, val=1){
-    if(pattern.temp){
-        var temp = (pattern.temp - 4500)/2000;
-        if(temp > 0){
-            return `rgb(${(255-temp*50)*val}, ${255*val}, ${255*val})`;
+    if(pattern.temperature){
+        var temperature = (pattern.temperature - 4500)/2000;
+        if(temperature > 0){
+            return `rgb(${(255-temperature*50)*val}, ${255*val}, ${255*val})`;
         }else{
-            return `rgb(${255*val}, ${(255+temp*70)*val}, ${(255+temp*140)*val})`;
+            return `rgb(${255*val}, ${(255+temperature*70)*val}, ${(255+temperature*140)*val})`;
         }
     }else{
         let rgb = hslToRgb(pattern.hue/360, pattern.sat/100, 0.5)

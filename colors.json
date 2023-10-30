@@ -1,10 +1,10 @@
 {
     "daybetter": {
         "warm": {
-            "temp": 2500
+            "temperature": 2500
         },
         "cool": {
-            "temp": 6500
+            "temperature": 6500
         },
         "red": {
             "hue": 0,
