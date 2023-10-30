@@ -139,7 +139,7 @@ def is_connected(device_name):
     if device_name not in perphs or perphs._helper is None:
         return False
     return perphs[device_name].getState() == 'conn'
-      
+
 
 retried_connections = {}
 def send_data(data, device_name, handle=6, encrypt=True):
