@@ -20,11 +20,11 @@ devices = {
     'Anteroom Bulb': {
         'room': 'Anteroom',
         'model': 'daybetter',
-        'mac_addr': 'D7:E4:A9:41:8F:75',
     },
     'Anteroom Strip': {
         'room': 'Anteroom',
         'model': 'strip',
+        'mac_addr': 'D7:E4:A9:41:8F:75',
     },
     'Closet Bulb': {
         'room': 'Closet',
