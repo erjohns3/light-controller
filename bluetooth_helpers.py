@@ -56,23 +56,40 @@ antenna_bt_lights = [
     # 'Basement Back Strip',
 ]
 
-tp_link_bt = [
+tp_link_bt_lights = [
     'Entryway Strip',
     'Dining Right Strip',
     'Dining Left Strip',
 ]
 
 antenna_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in antenna_bt_lights}
-tp_link_bt = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in tp_link_bt}
+tp_link_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in tp_link_bt}
 
-#   sudo hcitool -h  ->  hci0 MAC_ADDR
-# hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
-
-# !TODO need to actually run hciconfig -a and parse output to assign these correctly (rebooting changes order sometimes)
-iface_index_to_macs = {
-    0: antenna_bt_lights,
-    1: tp_link_bt,
+# hciconfig -a -> hci0    FOR DETAILED INFO
+bd_addr_to_bt = {
+    '00:E0:03:00:03:20': antenna_bt_lights,
+    '00:1A:7D:DA:71:15': tp_link_bt_lights,
+    # 'D8:3A:DD:49:62:B0': built_in_rasp_pi_bt, # have this rfkilled right now
 }
+
+def get_iface_index_to_mac():
+    # should return something like: iface_index_to_macs = {0: antenna_bt_lights, 1: tp_link_bt_lights}
+    building = {}
+    retcode, stdout, stderr = run_command_blocking([
+        'hcitool',
+        'dev',
+    ])
+    if retcode:
+        print_red(f'Error running get_iface_index_to_mac, {retcode=}, {stderr}')
+        exit()
+    for line in stdout.splitlines():
+        if 'hci' not in line:
+            continue
+        hci_name, bd_addr = line.strip().split()
+        hci_index = int(hci_name.replace('hci', ''))
+        building[hci_index] = bd_addr_to_bt[bd_addr]
+    return building
+iface_index_to_macs = get_iface_index_to_mac()
 
 perphs = {}
 for iface_index, name_mac in iface_index_to_macs.items():
@@ -100,6 +117,7 @@ def disconnect_all():
             perph.disconnect()
 
 
+# may block indefinatly
 def try_connect(iface_index, device_name, mac_addr, perph):
     for _ in range(5):
         try:
