@@ -152,11 +152,13 @@ def ensure_power(device_name, wanted_power):
     status[device_name]['power'] = wanted_power
 
 
+threadpool_executor = concurrent.futures.ThreadPoolExecutor(max_workers=16)
 async def apply_scene(scene_name):
     if scene_name not in scenes:
         return print_red(f'apply_scene: invalid scene name: {scene_name}')
     
     affected_devices = set()
+    futures = []
     print_blue(f'Setting scene {scene_name} with {len(scenes[scene_name])} commands)')
     for pattern_target, command in scenes[scene_name].items():
         to_run_devices = []
@@ -178,9 +180,9 @@ async def apply_scene(scene_name):
         
         for device_name in to_run_devices:
             if 'power' in command: # !TODO can you ever have both?
-                ensure_power(device_name, command['power'])
+                futures.append(threadpool_executor.submit(ensure_power, device_name, command['power']))
             if 'pattern' in command:
-                apply_pattern(device_name, command['pattern'], command.get('val', 100))
+                futures.append(threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100)))
             affected_devices.add(device_name)
     for device_name in affected_devices:
         update_status(device_name)
@@ -339,17 +341,15 @@ if __name__ == '__main__':
         print(f'connected to tuya device {device_name}')
         update_status(device_name)
     
-    futures = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as executor:
-        futures.append(executor.submit(bluetooth_helpers.try_connect_all))
-        for raw in tuya_raws['result']:
-            device_name = raw['name']
-            if device_name in devices.devices:
-                id = raw['id']
-                for dev in tuya_devs:
-                    if dev['id'] == id:
-                        futures.append(executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))
-                        break
+    futures = [threadpool_executor.submit(bluetooth_helpers.try_connect_all)]
+    for raw in tuya_raws['result']:
+        device_name = raw['name']
+        if device_name in devices.devices:
+            id = raw['id']
+            for dev in tuya_devs:
+                if dev['id'] == id:
+                    futures.append(threadpool_executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))
+                    break
 
 
     ######################################################
