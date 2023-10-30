@@ -67,8 +67,8 @@ tp_link_bt = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name 
 #   sudo hcitool -h  ->  hci0 MAC_ADDR
 # hciconfig -a -> hci0  ->  Type: Primary  Bus: UART
 iface_index_to_macs = {
-    1: antenna_bt_lights, # not sure about these orders
-    2: tp_link_bt,
+    0: antenna_bt_lights, # not sure about these orders
+    1: tp_link_bt,
 }
 
 perphs = {}
