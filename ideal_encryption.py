@@ -3,13 +3,10 @@ import sys
 
 from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-from cryptography.hazmat.primitives import padding
 
 parent_path = pathlib.Path(__file__).parent.absolute()
 sys.path.insert(0, str(parent_path.parent.resolve()))
 from helpers import *
-
-# unpadder = padding.PKCS7(128).unpadder()
 
 backend = default_backend()
 encryption_key = bytes.fromhex('34522A5B7A6E492C08090A9D8D2A23F8')
@@ -20,7 +17,6 @@ def encrypt(text):
 def unencrypt(ciphertext):
     decryptor = Cipher(algorithms.AES(encryption_key), modes.ECB(), backend=backend).decryptor()
     return decryptor.update(ciphertext) + decryptor.finalize()
-
 
 
 

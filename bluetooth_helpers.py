@@ -111,34 +111,24 @@ def try_connect(iface_index, device_name, mac_addr, perph):
     return True
 
 
+# !TODO
 def is_connected(name):
     return name in perphs
 
 
 retried_connections = {}
-last_useful_data_send = {}
-def send_data_to_device(data, device_name, encrypt=True, save=True):
+def send_data(data, device_name, handle=6, encrypt=True):
     if device_name not in perphs:
         return print_red(f'Error, {device_name} not in perphs')
-
     iface_index, mac_addr, perph, _characteristic = perphs[device_name]
-    if save and encrypt:
-        last_useful_data_send[device_name] = data
 
+    print_blue(f'Sending to {device_name} data (unencrypted): {data.hex()}, {data}, {handle}') 
     if encrypt:
-        encrypted_data = ideal_encryption.encrypt(data)
-    else:
-        encrypted_data = data    
+        data = ideal_encryption.encrypt(data)
     
-    # characteristic.write(encrypted_data, withResponse=False)
-    handle_to_send = 6
-    if len(encrypted_data) > 32:
-        handle_to_send = 9
-    print_blue(f'Sending to {device_name} raw data: {data.hex()}, {data}, {handle_to_send}') 
-
     while True:
         try:
-            perph.writeCharacteristic(handle_to_send, encrypted_data, withResponse=False)
+            perph.writeCharacteristic(handle, data, withResponse=False) # or characteristic.write(encrypted_data, withResponse=False)
             break
         except Exception as e:
             try_connect(iface_index, device_name, mac_addr, perph)
@@ -150,27 +140,50 @@ def send_data_to_device(data, device_name, encrypt=True, save=True):
     return True
 
 
-def send_data(data, device_name='all', encrypt=True, save=True):
-    if device_name == 'all':
-        for iter_device_name, (iface_index, mac_addr, perph, characteristic) in perphs.items():
-            send_data_to_device(data, iter_device_name, encrypt=encrypt, save=save)
-    else:
-        send_data_to_device(data, device_name, encrypt=encrypt, save=save)
+saved_data = {}
+def send_single_color(device_name, r, g, b):
+    data = ideal_protocol.single_color(r=r, g=g, b=b)
+    send_data(data=data, device_name=device_name)
+    saved_data[device_name] = [{
+        'data': data,
+        'handle': 6,
+        'encrypt': True,
+    }]
 
 
-def turn_on(device_name='all'):
-    last_data = ideal_protocol.single_color(255, 80, 5)
-    if device_name in last_useful_data_send:
-        last_data = last_useful_data_send[device_name]
-        print(f'turning on to last data: {last_data}')
-    else:
-        print_yellow(f'Warning, using default data because havent sent anything to this {device_name} yet')
-    send_data(data=last_data, device_name=device_name)
+def send_multi_color(device_name, colors, speed, mode):
+    data_part_1 = ideal_protocol.multi_color_part_1(
+        model_index=ideal_protocol.ideal_mode[mode], speed=speed, color_arr_size=len(colors), saturation=100 # idk if saturation here does anything
+    )
+    send_data(data_part_1, device_name=device_name)
+
+    data_part_2 = ideal_protocol.multi_color_part_2(colors)
+    send_data(data_part_2, device_name=device_name, handle=9, encrypt=False)
+    
+    saved_data[device_name] = [{
+        'data': data_part_1,
+        'handle': 6,
+        'encrypt': True,
+    }, {
+        'data': data_part_2,
+        'handle': 9,
+        'encrypt': False,
+    }]
 
 
-def turn_off(device_name='all'):
+def turn_on():
+    if device_name not in saved_data:
+        print_yellow(f'Warning, turning on to normal "warm" because havent sent anything to this {device_name} yet')
+        saved_data[device_name] = [{'data': ideal_protocol.single_color(255, 80, 5), 'handle': 6, 'encrypt': True}]
+    
+    last_data = saved_data[device_name]
+    for save_dict in last_data:
+        data, handle, encrypt = save_dict['data'], save_dict['handle'], save_dict['encrypt']
+        send_data(data=data, device_name=device_name, handle=handle, encrypt=encrypt)
+
+
+def turn_off():
     send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name, save=False)
-
 
 
 if __name__ == '__main__':

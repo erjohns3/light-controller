@@ -16,7 +16,6 @@ from watchdog.observers import Observer
 
 from helpers import *
 import bluetooth_helpers
-import ideal_protocol
 import devices
 
 
@@ -126,8 +125,7 @@ def update_status(device_name):
                         if hue == patterns[model][pattern_name]['hue'] and sat == patterns[model][pattern_name]['sat']:
                             pattern = pattern_name
     if devices.devices[device_name]['model'] == 'strip':
-        if bluetooth_helpers.is_connected(device_name):
-            online = True
+        online = bluetooth_helpers.is_connected(device_name)
     status[device_name] = {
         'pattern': pattern,
         'val': val,
@@ -214,13 +212,10 @@ def apply_pattern(device_name, pattern_name, val):
             if pattern['mode'] == 'static':
                 h, s = pattern['hue'], pattern['sat']
                 r, g, b = hsv_to_rgb(h, s, val)
-                data = ideal_protocol.single_color(r=r, g=g, b=b)
-                bluetooth_helpers.send_data(data=data, device_name=device_name)
+                bluetooth_helpers.send_single_color(device_name, r, g, b)
             else:
-                # h1, s1, h2, s2 = pattern['hue_1'], pattern['sat_1'] * 2.55, pattern['hue_2'], pattern['sat_2'] * 2.55
-                speed, mode = pattern['speed'], pattern['mode']
-                
-                colors_to_mode = []
+                speed, mode = pattern['speed'], pattern['mode']                
+                curr_colors = []
                 for item in pattern['colors']:
                     if isinstance(item, list):
                         name_of_color = item[0]
@@ -230,23 +225,12 @@ def apply_pattern(device_name, pattern_name, val):
                         val_mult = 1
                     color_dict = colors[model][name_of_color]
                     h, s = color_dict['hue'], color_dict['sat']
-                    colors_to_mode.append(hsv_to_rgb(h, s, val * val_mult))
-
-                data = ideal_protocol.multi_color_part_1(
-                    model_index=ideal_protocol.ideal_mode[mode], speed=speed, color_arr_size=len(colors_to_mode), saturation=100 # idk if saturation here does anything
-                ) 
-                bluetooth_helpers.send_data(data, device_name=device_name)
-
-                data = ideal_protocol.multi_color_part_2(colors_to_mode)
-                bluetooth_helpers.send_data(data, encrypt=False, device_name=device_name)
+                    curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
+                bluetooth_helpers.send_multi_color(device_name, speed, mode, curr_colors)
 
             status[device_name]['pattern'] = pattern
             status[device_name]['val'] = val
-            status[device_name]['power'] = True
-            status[device_name]['online'] = True
-        else:
-            status[device_name]['online'] = False
-    
+            status[device_name]['power'] = True    
 
 
 async def init_client(websocket, path):
