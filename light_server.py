@@ -136,6 +136,7 @@ def update_status(device_name):
 
 
 def ensure_power(device_name, wanted_power):
+    print(f'ensure_power: {device_name} to {wanted_power}')
     model = devices.devices[device_name]['model']
     if model == 'daybetter':
         if wanted_power and not status[device_name]['power']:
@@ -195,6 +196,7 @@ def hsv_to_rgb(h, s, v):
 
 
 def apply_pattern(device_name, pattern_name, val):
+    print(f'apply_pattern: {device_name} to {pattern_name} with val {val}')
     model = devices.devices[device_name]['model']
 
     pattern = patterns[model][pattern_name]
