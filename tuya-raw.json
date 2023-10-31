@@ -24,11 +24,133 @@
                 },
                 {
                     "code": "work_mode",
-                    "value": "white"
+                    "value": "colour"
                 },
                 {
                     "code": "bright_value_v2",
                     "value": 1000
+                },
+                {
+                    "code": "temp_value_v2",
+                    "value": 1000
+                },
+                {
+                    "code": "colour_data_v2",
+                    "value": "{\"h\":9,\"s\":1000,\"v\":1000}"
+                },
+                {
+                    "code": "scene_data_v2",
+                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
+                },
+                {
+                    "code": "countdown_1",
+                    "value": 0
+                },
+                {
+                    "code": "music_data",
+                    "value": ""
+                },
+                {
+                    "code": "control_data",
+                    "value": ""
+                }
+            ],
+            "sub": false,
+            "time_zone": "-04:00",
+            "uid": "***REMOVED***",
+            "update_time": 1698702168,
+            "uuid": "a9ac33325e76866b"
+        },
+        {
+            "active_time": 1683602127,
+            "biz_type": 0,
+            "category": "dj",
+            "create_time": 1683602127,
+            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
+            "id": "ebf0263b9b89ab1c20o8ji",
+            "ip": "***REMOVED***",
+            "lat": "42.3855",
+            "local_key": "***REMOVED***",
+            "lon": "-71.1267",
+            "model": "",
+            "name": "Closet Bulb",
+            "online": true,
+            "owner_id": "***REMOVED***",
+            "product_id": "uuyc3x6l7gusczhb",
+            "product_name": "120V A60 9W SMART BULB",
+            "status": [
+                {
+                    "code": "switch_led",
+                    "value": true
+                },
+                {
+                    "code": "work_mode",
+                    "value": "colour"
+                },
+                {
+                    "code": "bright_value_v2",
+                    "value": 1000
+                },
+                {
+                    "code": "temp_value_v2",
+                    "value": 1000
+                },
+                {
+                    "code": "colour_data_v2",
+                    "value": "{\"h\":120,\"s\":1000,\"v\":500}"
+                },
+                {
+                    "code": "scene_data_v2",
+                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
+                },
+                {
+                    "code": "countdown_1",
+                    "value": 0
+                },
+                {
+                    "code": "music_data",
+                    "value": ""
+                },
+                {
+                    "code": "control_data",
+                    "value": ""
+                }
+            ],
+            "sub": false,
+            "time_zone": "-04:00",
+            "uid": "***REMOVED***",
+            "update_time": 1698654234,
+            "uuid": "c65f2be0b95e656b"
+        },
+        {
+            "active_time": 1698607935,
+            "biz_type": 0,
+            "category": "dj",
+            "create_time": 1681584341,
+            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
+            "id": "eba0290f3410cdd19csl4f",
+            "ip": "***REMOVED***",
+            "lat": "42.3900",
+            "local_key": "***REMOVED***",
+            "lon": "-71.1300",
+            "model": "",
+            "name": "Living Right Bulb",
+            "online": true,
+            "owner_id": "***REMOVED***",
+            "product_id": "uuyc3x6l7gusczhb",
+            "product_name": "120V A60 9W SMART BULB",
+            "status": [
+                {
+                    "code": "switch_led",
+                    "value": true
+                },
+                {
+                    "code": "work_mode",
+                    "value": "white"
+                },
+                {
+                    "code": "bright_value_v2",
+                    "value": 212
                 },
                 {
                     "code": "temp_value_v2",
@@ -58,8 +180,8 @@
             "sub": false,
             "time_zone": "-04:00",
             "uid": "***REMOVED***",
-            "update_time": 1698381757,
-            "uuid": "a9ac33325e76866b",
+            "update_time": 1698648705,
+            "uuid": "d58d3775674e1574",
             "mapping": {
                 "20": {
                     "code": "switch_led",
@@ -303,18 +425,18 @@
             }
         },
         {
-            "active_time": 1696491979,
+            "active_time": 1683612976,
             "biz_type": 0,
             "category": "dj",
-            "create_time": 1681584341,
+            "create_time": 1681589301,
             "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "eba0290f3410cdd19csl4f",
+            "id": "eb6e96e008657132d7uyyt",
             "ip": "***REMOVED***",
             "lat": "42.3855",
             "local_key": "***REMOVED***",
             "lon": "-71.1267",
             "model": "",
-            "name": "Living Right Bulb",
+            "name": "Kitchen Bulb",
             "online": true,
             "owner_id": "***REMOVED***",
             "product_id": "uuyc3x6l7gusczhb",
@@ -330,19 +452,19 @@
                 },
                 {
                     "code": "bright_value_v2",
-                    "value": 202
+                    "value": 1000
                 },
                 {
                     "code": "temp_value_v2",
-                    "value": 0
+                    "value": 1000
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
+                    "value": "{\"h\":270,\"s\":1000,\"v\":500}"
                 },
                 {
                     "code": "scene_data_v2",
-                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":0,\"h\":0,\"s\":1000,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":100,\"unit_switch_duration\":100,\"v\":1000}]}"
+                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
                 },
                 {
                     "code": "countdown_1",
@@ -360,8 +482,69 @@
             "sub": false,
             "time_zone": "-04:00",
             "uid": "***REMOVED***",
-            "update_time": 1698381717,
-            "uuid": "d58d3775674e1574"
+            "update_time": 1698648402,
+            "uuid": "7e4fd493c801c564"
+        },
+        {
+            "active_time": 1683750405,
+            "biz_type": 0,
+            "category": "dj",
+            "create_time": 1681584351,
+            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
+            "id": "eba563caac01d349a5pvjh",
+            "ip": "***REMOVED***",
+            "lat": "42.3855",
+            "local_key": "***REMOVED***",
+            "lon": "-71.1267",
+            "model": "",
+            "name": "Anteroom Bulb",
+            "online": true,
+            "owner_id": "***REMOVED***",
+            "product_id": "uuyc3x6l7gusczhb",
+            "product_name": "120V A60 9W SMART BULB",
+            "status": [
+                {
+                    "code": "switch_led",
+                    "value": true
+                },
+                {
+                    "code": "work_mode",
+                    "value": "colour"
+                },
+                {
+                    "code": "bright_value_v2",
+                    "value": 1000
+                },
+                {
+                    "code": "temp_value_v2",
+                    "value": 1000
+                },
+                {
+                    "code": "colour_data_v2",
+                    "value": "{\"h\":120,\"s\":1000,\"v\":500}"
+                },
+                {
+                    "code": "scene_data_v2",
+                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
+                },
+                {
+                    "code": "countdown_1",
+                    "value": 0
+                },
+                {
+                    "code": "music_data",
+                    "value": ""
+                },
+                {
+                    "code": "control_data",
+                    "value": ""
+                }
+            ],
+            "sub": false,
+            "time_zone": "-04:00",
+            "uid": "***REMOVED***",
+            "update_time": 1698648401,
+            "uuid": "56ebb6a445c28140"
         },
         {
             "active_time": 1698273249,
@@ -395,11 +578,11 @@
                 },
                 {
                     "code": "temp_value_v2",
-                    "value": 0
+                    "value": 1000
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
+                    "value": "{\"h\":120,\"s\":1000,\"v\":500}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -421,252 +604,8 @@
             "sub": false,
             "time_zone": "-04:00",
             "uid": "***REMOVED***",
-            "update_time": 1698273251,
+            "update_time": 1698648383,
             "uuid": "ce83a21ded3d733b"
-        },
-        {
-            "active_time": 1683767190,
-            "biz_type": 0,
-            "category": "dj",
-            "create_time": 1681589293,
-            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "ebec4c6a743d43ded5wsja",
-            "ip": "***REMOVED***",
-            "lat": "42.3855",
-            "local_key": "***REMOVED***",
-            "lon": "-71.1267",
-            "model": "",
-            "name": "Entryway Bulb",
-            "online": true,
-            "owner_id": "***REMOVED***",
-            "product_id": "uuyc3x6l7gusczhb",
-            "product_name": "120V A60 9W SMART BULB",
-            "status": [
-                {
-                    "code": "switch_led",
-                    "value": true
-                },
-                {
-                    "code": "work_mode",
-                    "value": "colour"
-                },
-                {
-                    "code": "bright_value_v2",
-                    "value": 10
-                },
-                {
-                    "code": "temp_value_v2",
-                    "value": 0
-                },
-                {
-                    "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
-                },
-                {
-                    "code": "scene_data_v2",
-                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
-                },
-                {
-                    "code": "countdown_1",
-                    "value": 0
-                },
-                {
-                    "code": "music_data",
-                    "value": ""
-                },
-                {
-                    "code": "control_data",
-                    "value": ""
-                }
-            ],
-            "sub": false,
-            "time_zone": "-04:00",
-            "uid": "***REMOVED***",
-            "update_time": 1698270230,
-            "uuid": "840605a3a3375604"
-        },
-        {
-            "active_time": 1683602127,
-            "biz_type": 0,
-            "category": "dj",
-            "create_time": 1683602127,
-            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "ebf0263b9b89ab1c20o8ji",
-            "ip": "***REMOVED***",
-            "lat": "42.3855",
-            "local_key": "***REMOVED***",
-            "lon": "-71.1267",
-            "model": "",
-            "name": "Closet Bulb",
-            "online": true,
-            "owner_id": "***REMOVED***",
-            "product_id": "uuyc3x6l7gusczhb",
-            "product_name": "120V A60 9W SMART BULB",
-            "status": [
-                {
-                    "code": "switch_led",
-                    "value": true
-                },
-                {
-                    "code": "work_mode",
-                    "value": "colour"
-                },
-                {
-                    "code": "bright_value_v2",
-                    "value": 10
-                },
-                {
-                    "code": "temp_value_v2",
-                    "value": 0
-                },
-                {
-                    "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
-                },
-                {
-                    "code": "scene_data_v2",
-                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
-                },
-                {
-                    "code": "countdown_1",
-                    "value": 0
-                },
-                {
-                    "code": "music_data",
-                    "value": ""
-                },
-                {
-                    "code": "control_data",
-                    "value": ""
-                }
-            ],
-            "sub": false,
-            "time_zone": "-04:00",
-            "uid": "***REMOVED***",
-            "update_time": 1698211348,
-            "uuid": "c65f2be0b95e656b"
-        },
-        {
-            "active_time": 1697673295,
-            "biz_type": 0,
-            "category": "dj",
-            "create_time": 1681589301,
-            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "eb731103942fa31929paru",
-            "ip": "***REMOVED***",
-            "lat": "42.3855",
-            "local_key": "***REMOVED***",
-            "lon": "-71.1267",
-            "model": "",
-            "name": "Basement Bulb",
-            "online": true,
-            "owner_id": "***REMOVED***",
-            "product_id": "uuyc3x6l7gusczhb",
-            "product_name": "120V A60 9W SMART BULB",
-            "status": [
-                {
-                    "code": "switch_led",
-                    "value": true
-                },
-                {
-                    "code": "work_mode",
-                    "value": "colour"
-                },
-                {
-                    "code": "bright_value_v2",
-                    "value": 10
-                },
-                {
-                    "code": "temp_value_v2",
-                    "value": 0
-                },
-                {
-                    "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
-                },
-                {
-                    "code": "scene_data_v2",
-                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
-                },
-                {
-                    "code": "countdown_1",
-                    "value": 0
-                },
-                {
-                    "code": "music_data",
-                    "value": ""
-                },
-                {
-                    "code": "control_data",
-                    "value": ""
-                }
-            ],
-            "sub": false,
-            "time_zone": "-04:00",
-            "uid": "***REMOVED***",
-            "update_time": 1698211347,
-            "uuid": "f569eeef04956e69"
-        },
-        {
-            "active_time": 1683750405,
-            "biz_type": 0,
-            "category": "dj",
-            "create_time": 1681584351,
-            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "eba563caac01d349a5pvjh",
-            "ip": "***REMOVED***",
-            "lat": "42.3855",
-            "local_key": "***REMOVED***",
-            "lon": "-71.1267",
-            "model": "",
-            "name": "Anteroom Bulb",
-            "online": true,
-            "owner_id": "***REMOVED***",
-            "product_id": "uuyc3x6l7gusczhb",
-            "product_name": "120V A60 9W SMART BULB",
-            "status": [
-                {
-                    "code": "switch_led",
-                    "value": true
-                },
-                {
-                    "code": "work_mode",
-                    "value": "colour"
-                },
-                {
-                    "code": "bright_value_v2",
-                    "value": 100
-                },
-                {
-                    "code": "temp_value_v2",
-                    "value": 0
-                },
-                {
-                    "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
-                },
-                {
-                    "code": "scene_data_v2",
-                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
-                },
-                {
-                    "code": "countdown_1",
-                    "value": 0
-                },
-                {
-                    "code": "music_data",
-                    "value": ""
-                },
-                {
-                    "code": "control_data",
-                    "value": ""
-                }
-            ],
-            "sub": false,
-            "time_zone": "-04:00",
-            "uid": "***REMOVED***",
-            "update_time": 1698211344,
-            "uuid": "56ebb6a445c28140"
         },
         {
             "active_time": 1684466069,
@@ -696,15 +635,15 @@
                 },
                 {
                     "code": "bright_value_v2",
-                    "value": 195
+                    "value": 1000
                 },
                 {
                     "code": "temp_value_v2",
-                    "value": 0
+                    "value": 1000
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
+                    "value": "{\"h\":0,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -726,22 +665,83 @@
             "sub": false,
             "time_zone": "-04:00",
             "uid": "***REMOVED***",
-            "update_time": 1698211344,
+            "update_time": 1698648366,
             "uuid": "6afd2da9437f8eb3"
         },
         {
-            "active_time": 1683612976,
+            "active_time": 1697673295,
             "biz_type": 0,
             "category": "dj",
             "create_time": 1681589301,
             "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
-            "id": "eb6e96e008657132d7uyyt",
+            "id": "eb731103942fa31929paru",
             "ip": "***REMOVED***",
             "lat": "42.3855",
             "local_key": "***REMOVED***",
             "lon": "-71.1267",
             "model": "",
-            "name": "Kitchen Bulb",
+            "name": "Basement Bulb",
+            "online": true,
+            "owner_id": "***REMOVED***",
+            "product_id": "uuyc3x6l7gusczhb",
+            "product_name": "120V A60 9W SMART BULB",
+            "status": [
+                {
+                    "code": "switch_led",
+                    "value": true
+                },
+                {
+                    "code": "work_mode",
+                    "value": "white"
+                },
+                {
+                    "code": "bright_value_v2",
+                    "value": 10
+                },
+                {
+                    "code": "temp_value_v2",
+                    "value": 0
+                },
+                {
+                    "code": "colour_data_v2",
+                    "value": "{\"h\":120,\"s\":1000,\"v\":1000}"
+                },
+                {
+                    "code": "scene_data_v2",
+                    "value": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}"
+                },
+                {
+                    "code": "countdown_1",
+                    "value": 0
+                },
+                {
+                    "code": "music_data",
+                    "value": ""
+                },
+                {
+                    "code": "control_data",
+                    "value": ""
+                }
+            ],
+            "sub": false,
+            "time_zone": "-04:00",
+            "uid": "***REMOVED***",
+            "update_time": 1698631943,
+            "uuid": "f569eeef04956e69"
+        },
+        {
+            "active_time": 1683767190,
+            "biz_type": 0,
+            "category": "dj",
+            "create_time": 1681589293,
+            "icon": "smart/solution/143006/37e69c2be34b7642_cover.png",
+            "id": "ebec4c6a743d43ded5wsja",
+            "ip": "***REMOVED***",
+            "lat": "42.3855",
+            "local_key": "***REMOVED***",
+            "lon": "-71.1267",
+            "model": "",
+            "name": "Entryway Bulb",
             "online": true,
             "owner_id": "***REMOVED***",
             "product_id": "uuyc3x6l7gusczhb",
@@ -757,15 +757,15 @@
                 },
                 {
                     "code": "bright_value_v2",
-                    "value": 500
+                    "value": 1000
                 },
                 {
                     "code": "temp_value_v2",
-                    "value": 0
+                    "value": 1000
                 },
                 {
                     "code": "colour_data_v2",
-                    "value": "{\"h\":11,\"s\":1000,\"v\":1000}"
+                    "value": "{\"h\":0,\"s\":1000,\"v\":1000}"
                 },
                 {
                     "code": "scene_data_v2",
@@ -787,18 +787,18 @@
             "sub": false,
             "time_zone": "-04:00",
             "uid": "***REMOVED***",
-            "update_time": 1698211343,
-            "uuid": "7e4fd493c801c564"
+            "update_time": 1698601708,
+            "uuid": "840605a3a3375604"
         }
     ],
     "success": true,
-    "t": 1698385226189,
-    "tid": "5468c55a748b11ee946f2e28f447d5d3",
+    "t": 1698715532557,
+    "tid": "6256d426778c11ee946f2e28f447d5d3",
     "file": {
         "name": "tuya-raw.json",
         "description": "Full raw list of Tuya devices.",
         "account": "***REMOVED***",
-        "date": "2023-10-27T01:40:27.632740",
+        "date": "2023-10-30T21:25:33.991374",
         "tinytuya": "1.12.11"
     }
 }

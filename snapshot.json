@@ -1,15 +1,15 @@
 {
-    "timestamp": 1698385234.3266323,
+    "timestamp": 1698715542.092411,
     "devices": [
         {
-            "id": "eb69953d86f6995cc1qwif",
-            "ip": "192.168.86.40",
+            "id": "eba563caac01d349a5pvjh",
+            "ip": "192.168.86.77",
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
-            "name": "Living Left Bulb",
+            "name": "Anteroom",
             "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:97:de",
+            "mac": "a0:92:08:8d:af:0f",
             "ability": 0,
             "token": "",
             "wf_cfg": "",
@@ -19,10 +19,10 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "white",
+                    "21": "colour",
                     "22": 1000,
-                    "23": 0,
-                    "24": "000003e803e8",
+                    "23": 1000,
+                    "24": "007803e801f4",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -49,9 +49,9 @@
                 "dps": {
                     "20": true,
                     "21": "colour",
-                    "22": 195,
-                    "23": 0,
-                    "24": "000b03e803e8",
+                    "22": 1000,
+                    "23": 1000,
+                    "24": "000003e803e8",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -65,7 +65,7 @@
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
-            "name": "Living Right",
+            "name": "Living Right Bulb",
             "key": "***REMOVED***",
             "mac": "a0:92:08:8d:ae:99",
             "ability": 0,
@@ -77,11 +77,11 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "colour",
-                    "22": 202,
+                    "21": "white",
+                    "22": 212,
                     "23": 0,
-                    "24": "000b03e803e8",
-                    "25": "00646400000003e803e800000000",
+                    "24": "000003e803e8",
+                    "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
             },
@@ -108,95 +108,8 @@
                     "20": true,
                     "21": "colour",
                     "22": 1000,
-                    "23": 0,
-                    "24": "000b03e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eb731103942fa31929paru",
-            "ip": "192.168.86.32",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Basement",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:87:ed",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "colour",
-                    "22": 10,
-                    "23": 0,
-                    "24": "000b03e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "ebf0263b9b89ab1c20o8ji",
-            "ip": "192.168.86.88",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Closet",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:28:51",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "colour",
-                    "22": 10,
-                    "23": 0,
-                    "24": "000b03e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "ebec4c6a743d43ded5wsja",
-            "ip": "192.168.86.78",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Entryway",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:ab:19",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "colour",
-                    "22": 10,
-                    "23": 0,
-                    "24": "000b03e803e8",
+                    "23": 1000,
+                    "24": "007803e801f4",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -223,9 +136,9 @@
                 "dps": {
                     "20": true,
                     "21": "colour",
-                    "22": 500,
-                    "23": 0,
-                    "24": "000b03e803e8",
+                    "22": 1000,
+                    "23": 1000,
+                    "24": "010e03e801f4",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -234,14 +147,14 @@
             "ver": "3.3"
         },
         {
-            "id": "eba563caac01d349a5pvjh",
-            "ip": "192.168.86.77",
+            "id": "ebf0263b9b89ab1c20o8ji",
+            "ip": "192.168.86.88",
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
-            "name": "Anteroom",
+            "name": "Closet",
             "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:af:0f",
+            "mac": "a0:92:08:8d:28:51",
             "ability": 0,
             "token": "",
             "wf_cfg": "",
@@ -252,9 +165,96 @@
                 "dps": {
                     "20": true,
                     "21": "colour",
-                    "22": 100,
+                    "22": 1000,
+                    "23": 1000,
+                    "24": "007803e801f4",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb731103942fa31929paru",
+            "ip": "192.168.86.32",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Basement",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:87:ed",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "white",
+                    "22": 10,
                     "23": 0,
-                    "24": "000b03e803e8",
+                    "24": "007803e803e8",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb69953d86f6995cc1qwif",
+            "ip": "192.168.86.40",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Living Left Bulb",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:97:de",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "colour",
+                    "22": 1000,
+                    "23": 1000,
+                    "24": "000903e803e8",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "ebec4c6a743d43ded5wsja",
+            "ip": "192.168.86.78",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Entryway",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:ab:19",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "colour",
+                    "22": 1000,
+                    "23": 1000,
+                    "24": "000003e803e8",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
