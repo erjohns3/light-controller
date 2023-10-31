@@ -29,7 +29,7 @@
 import pathlib
 import sys
 
-from bluepy.btle import Peripheral, BTLEException, Scanner
+from bluepy.btle import Peripheral, BTLEException
 
 parent_path = pathlib.Path(__file__).parent.absolute()
 sys.path.insert(0, str(parent_path.parent.resolve()))
@@ -117,7 +117,6 @@ def disconnect_all():
             perph.disconnect()
 
 
-# may block indefinatly
 def try_connect(iface_index, device_name, mac_addr, perph):
     for _ in range(5):
         try:
@@ -141,8 +140,8 @@ def is_connected(device_name):
     return perphs[device_name].getState() == 'conn'
 
 
-retried_connections = {}
-def send_data(data, device_name, handle=6, encrypt=True):
+# may block indefinatly
+def send_data(data, device_name, handle=6, encrypt=True, retry_infinite=False):
     if device_name not in perphs:
         return print_red(f'Error, {device_name} not in perphs')
     iface_index, mac_addr, perph, _characteristic = perphs[device_name]
@@ -151,26 +150,27 @@ def send_data(data, device_name, handle=6, encrypt=True):
     if encrypt:
         data = ideal_encryption.encrypt(data)
     
+    times_retried = 0
     while True:
         try:
             # print(f'  Sending to {device_name} data: {data.hex()}, {data}, {handle=}, {encrypt=}')
             perph.writeCharacteristic(handle, data, withResponse=False) # or characteristic.write(encrypted_data, withResponse=False)
-            break
-        except Exception as e:
+            return True
+        except Exception:
+            if not retry_infinite:
+                print_yellow(f'Error sending to {device_name}, stacktrace is {red(get_stack_trace())}')
+                return False
+            print_yellow(f'Retry_infinite is True. Error sending to {device_name}, retries at {times_retried}, about to try to connect again. stacktrace is {red(get_stack_trace())}')
+            times_retried += 1
             try_connect(iface_index, device_name, mac_addr, perph)
-            retried_connections[device_name] = retried_connections.get(device_name, 0) + 1
-            print_red(f'Error sending to {device_name}, stacktrace is {get_stack_trace()}')
-            print(f'Retries at {retried_connections}')
-            if retried_connections[device_name] > 10:
-                time.sleep(1)
-    return True
 
 
 saved_data = {}
-def send_single_color(device_name, r, g, b):
+def send_single_color(device_name, r, g, b, retry_infinite=False):
     # print(f'sending single color {r, g, b}')
     data = ideal_protocol.single_color(r=r, g=g, b=b)
-    send_data(data=data, device_name=device_name)
+    if not send_data(data=data, device_name=device_name, retry_infinite=retry_infinite):
+        return False
     saved_data[device_name] = [{
         'data': data,
         'handle': 6,
@@ -178,14 +178,16 @@ def send_single_color(device_name, r, g, b):
     }]
 
 
-def send_multi_color(device_name, colors, mode, speed, reverse):
+def send_multi_color(device_name, colors, mode, speed, reverse, retry_infinite=False):
     if mode not in ideal_protocol.ideal_mode:
         return print_red(f'Error, {mode} not in ideal_protocol.ideal_mode')
     data_part_1 = ideal_protocol.multi_color_part_1(model_index=ideal_protocol.ideal_mode[mode], speed=speed, color_arr_size=len(colors), reverse=reverse)
-    send_data(data_part_1, device_name=device_name)
+    if not send_data(data_part_1, device_name=device_name, retry_infinite=retry_infinite):
+        return False
 
     data_part_2 = ideal_protocol.multi_color_part_2(colors)
-    send_data(data_part_2, device_name=device_name, handle=9, encrypt=False)
+    if not send_data(data_part_2, device_name=device_name, handle=9, encrypt=False, retry_infinite=retry_infinite):
+        return False
     
     saved_data[device_name] = [{
         'data': data_part_1,
@@ -196,9 +198,10 @@ def send_multi_color(device_name, colors, mode, speed, reverse):
         'handle': 9,
         'encrypt': False,
     }]
+    return True
 
 
-def turn_on(device_name):
+def turn_on(device_name, retry_infinite=False):
     if device_name not in saved_data:
         print_yellow(f'Warning, turning on to normal "warm" because havent sent anything to this {device_name} yet')
         saved_data[device_name] = [{'data': ideal_protocol.single_color(255, 80, 5), 'handle': 6, 'encrypt': True}]
@@ -206,11 +209,13 @@ def turn_on(device_name):
     last_data = saved_data[device_name]
     for save_dict in last_data:
         data, handle, encrypt = save_dict['data'], save_dict['handle'], save_dict['encrypt']
-        send_data(data=data, device_name=device_name, handle=handle, encrypt=encrypt)
+        if not send_data(data=data, device_name=device_name, handle=handle, encrypt=encrypt, retry_infinite=retry_infinite):
+            return False
+    return True
 
 
-def turn_off(device_name):
-    send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name)
+def turn_off(device_name, retry_infinite=False):
+    return send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name, retry_infinite=retry_infinite)
 
 
 if __name__ == '__main__':

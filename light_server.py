@@ -134,8 +134,60 @@ def update_status(device_name):
     }
     # print(f'Status of "{device_name}" is now:\n{json.dumps(status[device_name], indent=4)}')
 
+def hsv_to_rgb(h, s, v):
+    return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
 
-def ensure_power(device_name, wanted_power):
+
+# !TODO doesn't retry tuya i dont think
+def apply_pattern(device_name, pattern_name, val, retry_infinite=False):
+    # print(f'apply_pattern: {device_name} to {pattern_name} with val {val}')
+    model = devices.DEVICES[device_name]['model']
+
+    pattern = patterns[model][pattern_name]
+    if model == 'daybetter':
+        if 'temperature' in pattern:
+            result = tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
+            if 'dps' in result:
+                status[device_name]['pattern'] = pattern_name
+                status[device_name]['val'] = val
+        else:
+            result = tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+            if 'dps' in result:
+                status[device_name]['pattern'] = pattern_name
+                status[device_name]['val'] = val
+        if not status[device_name]['power']:
+            tuya_devices[device_name].turn_on()
+    elif model == 'strip':
+        if pattern['mode'] == 'static':
+            h, s = pattern['hue'], pattern['sat']
+            r, g, b = hsv_to_rgb(h, s, val)
+            if not bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=retry_infinite):
+                return False
+        else:
+            speed, mode = pattern['speed'], pattern['mode']                
+            curr_colors = []
+            for item in pattern['colors']:
+                if isinstance(item, list):
+                    name_of_color = item[0]
+                    val_mult = item[1]
+                else:
+                    name_of_color = item
+                    val_mult = 1
+                color_dict = colors[model][name_of_color]
+                h, s = color_dict['hue'], color_dict['sat']
+                curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
+            if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=retry_infinite):
+                return False
+
+        status[device_name]['pattern'] = pattern
+        status[device_name]['val'] = val
+        status[device_name]['power'] = True    
+    update_status(device_name)
+    return True
+
+
+# !TODO doesn't retry tuya i dont think
+def ensure_power(device_name, wanted_power, retry_infinite=False):
     # print(f'ensure_power: {device_name} to {wanted_power}')
     model = devices.DEVICES[device_name]['model']
     if model == 'daybetter':
@@ -145,12 +197,15 @@ def ensure_power(device_name, wanted_power):
             tuya_devices[device_name].turn_off()
     elif model == 'strip': 
         if wanted_power:
-            bluetooth_helpers.turn_on(device_name=device_name)
+            if not bluetooth_helpers.turn_on(device_name=device_name, retry_infinite=retry_infinite):
+                return False
         else:
-            bluetooth_helpers.turn_off(device_name=device_name)
+            if not bluetooth_helpers.turn_off(device_name=device_name, retry_infinite=retry_infinite):
+                return False
     else:
         return print_red(f'ensure_power: invalid model: {model}')
     status[device_name]['power'] = wanted_power
+    return True
 
 
 threadpool_executor = concurrent.futures.ThreadPoolExecutor(max_workers=16)
@@ -191,8 +246,6 @@ async def apply_scene(scene_name):
                     for name in devices.DEVICES:
                         if devices.DEVICES[name]['room'] == room:
                             potentials_2.add(name)
-            # print(f'potentials_1: {potentials_1}')
-            # print(f'potentials_2: {potentials_2}')
             to_run_devices = list(potentials_1.intersection(potentials_2))
         
         if not to_run_devices:
@@ -211,70 +264,27 @@ async def apply_scene(scene_name):
                     if not scene_futures[key].done():
                         scene_futures[key].cancel()
 
+                success = False
                 if model == 'strip':
-                    ensure_power(device_name, command['power'])
-                else:
-                    scene_futures[key] = threadpool_executor.submit(ensure_power, device_name, command['power'])
+                    success = ensure_power(device_name, command['power'])
+                
+                if not success:
+                    scene_futures[key] = threadpool_executor.submit(ensure_power, device_name, command['power'], retry_infinite=True)
             elif 'pattern' in command:
                 key = (device_name, 'pattern')
                 if key in scene_futures:
                     if not scene_futures[key].done():
                         scene_futures[key].cancel()
 
+                success = False
                 if model == 'strip':
-                    apply_pattern(device_name, command['pattern'], command.get('val', 100))
-                else:
-                    scene_futures[key] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100))
+                    success = apply_pattern(device_name, command['pattern'], command.get('val', 100))
+
+                if not success:
+                    scene_futures[key] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100), retry_infinite=True)
     for future in concurrent.futures.as_completed(set(scene_futures.values()), timeout=4):
         future.result() # prints potential exceptions
-
-def hsv_to_rgb(h, s, v):
-    return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
-
-
-def apply_pattern(device_name, pattern_name, val):
-    # print(f'apply_pattern: {device_name} to {pattern_name} with val {val}')
-    model = devices.DEVICES[device_name]['model']
-
-    pattern = patterns[model][pattern_name]
-    if model == 'daybetter':
-        if 'temperature' in pattern:
-            result = tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
-            if 'dps' in result:
-                status[device_name]['pattern'] = pattern_name
-                status[device_name]['val'] = val
-        else:
-            result = tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
-            if 'dps' in result:
-                status[device_name]['pattern'] = pattern_name
-                status[device_name]['val'] = val
-        if not status[device_name]['power']:
-            tuya_devices[device_name].turn_on()
-    elif model == 'strip':
-        if bluetooth_helpers.is_connected(device_name):
-            if pattern['mode'] == 'static':
-                h, s = pattern['hue'], pattern['sat']
-                r, g, b = hsv_to_rgb(h, s, val)
-                bluetooth_helpers.send_single_color(device_name, r, g, b)
-            else:
-                speed, mode = pattern['speed'], pattern['mode']                
-                curr_colors = []
-                for item in pattern['colors']:
-                    if isinstance(item, list):
-                        name_of_color = item[0]
-                        val_mult = item[1]
-                    else:
-                        name_of_color = item
-                        val_mult = 1
-                    color_dict = colors[model][name_of_color]
-                    h, s = color_dict['hue'], color_dict['sat']
-                    curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
-                bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False)
-
-            status[device_name]['pattern'] = pattern
-            status[device_name]['val'] = val
-            status[device_name]['power'] = True    
-    update_status(device_name)
+    # !TODO ERIC shouldn't we dump to clients here?
 
 
 async def init_client(websocket, path):
