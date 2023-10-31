@@ -135,9 +135,13 @@ def try_connect(iface_index, device_name, mac_addr, perph):
 
 
 def is_connected(device_name):
-    if device_name not in perphs or perphs._helper is None:
+
+    if device_name not in perphs:
         return False
-    return perphs[device_name].getState() == 'conn'
+    perph = perphs[device_name][2]
+    if perph._helper is None:
+        return False
+    return perph.getState() == 'conn'
 
 
 # may block indefinatly
