@@ -167,7 +167,8 @@ def send_data(data, device_name, handle=6, encrypt=True, retry_infinite=False):
             print_yellow(f'Retry_infinite is True. Error sending to {device_name}, retries at {times_retried}, about to try to connect again. stacktrace is {red(get_stack_trace())}')
             times_retried += 1
             try_connect(iface_index, device_name, mac_addr, perph)
-
+            if times_retried > 2:
+                time.sleep(4)
 
 saved_data = {}
 def send_single_color(device_name, r, g, b, retry_infinite=False):
