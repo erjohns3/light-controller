@@ -98,10 +98,10 @@ def refresh_configs(first_run=False):
 
 def update_status(device_name):
     model = devices.DEVICES[device_name]['model']
-    pattern = 'red'
-    val = 10
-    power = False
-    online = False
+    pattern = status.get(device_name, {}).get('pattern', 'red')
+    val = status.get(device_name, {}).get('val', 10)
+    power = status.get(device_name, {}).get('power', False)
+    online = status.get(device_name, {}).get('pattern', False)
     if devices.DEVICES[device_name]['model'] == 'daybetter':
         result = tuya_devices[device_name].state()
         # print(f'update_status: {device_name}')
@@ -132,6 +132,7 @@ def update_status(device_name):
         'power': power,
         'online': online
     }
+
     # print(f'Status of "{device_name}" is now:\n{json.dumps(status[device_name], indent=4)}')
 
 def hsv_to_rgb(h, s, v):
@@ -158,6 +159,7 @@ def apply_pattern(device_name, pattern_name, val, retry_infinite=False):
         if not status[device_name]['power']:
             tuya_devices[device_name].turn_on()
     elif model == 'strip':
+        calculated_val = val
         if pattern['mode'] == 'static':
             h, s = pattern['hue'], pattern['sat']
             r, g, b = hsv_to_rgb(h, s, val)
@@ -176,12 +178,13 @@ def apply_pattern(device_name, pattern_name, val, retry_infinite=False):
                 color_dict = colors[model][name_of_color]
                 h, s = color_dict['hue'], color_dict['sat']
                 curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
+                calculated_val = val * val_mult
             if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=retry_infinite):
                 return False
 
-        status[device_name]['pattern'] = pattern
-        status[device_name]['val'] = val
-        status[device_name]['power'] = True    
+        status[device_name]['pattern'] = pattern_name
+        status[device_name]['val'] = calculated_val
+        status[device_name]['power'] = True
     update_status(device_name)
     return True
 

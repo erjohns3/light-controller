@@ -181,6 +181,7 @@ def send_single_color(device_name, r, g, b, retry_infinite=False):
         'handle': 6,
         'encrypt': True,
     }]
+    return True
 
 
 def send_multi_color(device_name, colors, mode, speed, reverse, retry_infinite=False):
