@@ -145,7 +145,9 @@ function socketInit() {
             }
         }
         if(msg.status){
-            status = msg.status;
+            for (var device_name in msg.status) {
+                our_status[device_name] = msg.status[device_name];
+            }
             console.log(msg.status);
             for(var model in deviceOptionElems){
                 deviceOptionElems[model].update();
@@ -203,14 +205,15 @@ class DeviceItem extends HTMLElement {
 
     update(){
         console.log(this.name);
-        if(this.pattern != msg.status[this.name].pattern){
-            this.pattern = msg.status[this.name].pattern;
+        console.log(our_status);
+        if(this.pattern != our_status[this.name].pattern){
+            this.pattern = our_status[this.name].pattern;
 
             this.setPattern();
         }
 
-        if(this.online != msg.status[this.name].online){
-            this.online = msg.status[this.name].online;
+        if(this.online != our_status[this.name].online){
+            this.online = our_status[this.name].online;
 
             if(this.online){
                 this.classList.remove('gray');
@@ -289,17 +292,17 @@ class DeviceOption extends HTMLElement {
         if (!this.active){
             return;
         }
-        console.log(msg.status[this.device]);
-        if(this.pattern != msg.status[this.device].pattern){
-            this.setPattern(msg.status[this.device].pattern);
+        console.log(our_status[this.device]);
+        if(this.pattern != our_status[this.device].pattern){
+            this.setPattern(our_status[this.device].pattern);
         }
 
-        if(this.power != msg.status[this.device].power){
-            this.setPower(msg.status[this.device].power);
+        if(this.power != our_status[this.device].power){
+            this.setPower(our_status[this.device].power);
         }
 
-        if(this.brightness != msg.status[this.device].val){
-            this.setBrightness(msg.status[this.device].val)
+        if(this.brightness != our_status[this.device].val){
+            this.setBrightness(our_status[this.device].val)
         }
     }
 
@@ -333,6 +336,7 @@ class DeviceOption extends HTMLElement {
         this.device = device;
         this.titleElem.textContent = device;
         this.active = true;
+        console.log("show");
         this.update();
         this.style.translate = '0';
     }
@@ -366,10 +370,9 @@ class SceneItem extends HTMLElement {
 
         sceneListElem.appendChild(this);
     }
-
-    update(){
+    // update(){
         
-    }
+    // }
 }
 customElements.define('scene-item', SceneItem);
 
@@ -456,7 +459,7 @@ var rooms = {};
 var devices = {}
 var scenes = {};
 var patterns = {};
-var status = {};
+var our_status = {};
 var msg = {};
 
 var queuing = false;
