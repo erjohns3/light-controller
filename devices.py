@@ -85,16 +85,16 @@ DEVICES = {
         'room': 'Basement',
         'model': 'daybetter',
     },  
-    'Basement Front Strip': {
-        'room': 'Basement',
-        'model': 'strip',
-        'mac_addr': 'DC:7F:1F:81:C1:B7',
-    },
-    'Basement Back Strip': {
-        'room': 'Basement',
-        'model': 'strip',
-        'mac_addr': '5A:06:01:CD:CF:C8',
-    }, 
+    # 'Basement Front Strip': {
+    #     'room': 'Basement',
+    #     'model': 'strip',
+    #     'mac_addr': 'DC:7F:1F:81:C1:B7',
+    # },
+    # 'Basement Back Strip': {
+    #     'room': 'Basement',
+    #     'model': 'strip',
+    #     'mac_addr': '5A:06:01:CD:CF:C8',
+    # }, 
 }
 
 STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in DEVICES.items() if 'strip' in name.lower()}

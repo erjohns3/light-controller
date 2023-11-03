@@ -208,8 +208,51 @@ def ensure_power(device_name, wanted_power, retry_infinite=False):
     return True
 
 
+command_futures = {}
+def resolve_futures(timeout=2):
+    try:
+        for future in concurrent.futures.as_completed(set(command_futures.values()), timeout=timeout):
+            future.result() # prints potential exceptions
+    except TimeoutError:
+        print_yellow(f'Timed out waiting for futures to resolve. this is probably fine')
+    # except Exception as e:
+    #     raise e
+
+
+
 threadpool_executor = concurrent.futures.ThreadPoolExecutor(max_workers=16)
-scene_futures = {}
+async def issue_command(device_name, command):
+    if device_name not in status:
+        print_yellow(f'Skipping ensure_power for {device_name} because it is not in status (probably never connected)')
+        return False
+    
+    model = devices.DEVICES[device_name]['model']
+    if 'power' in command: # !TODO can you ever have both?
+        key = (device_name, 'power')
+        if key in command_futures:
+            if not command_futures[key].done():
+                command_futures[key].cancel()
+
+        success = False
+        if model == 'strip':
+            success = ensure_power(device_name, command['power'])
+        
+        if not success:
+            command_futures[key] = threadpool_executor.submit(ensure_power, device_name, command['power'], retry_infinite=True)
+    elif 'pattern' in command:
+        key = (device_name, 'pattern')
+        if key in command_futures:
+            if not command_futures[key].done():
+                command_futures[key].cancel()
+
+        success = False
+        if model == 'strip':
+            success = apply_pattern(device_name, command['pattern'], command.get('val', 100))
+
+        if not success:
+            command_futures[key] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100), retry_infinite=True)
+
+
 async def apply_scene(scene_name):
     if scene_name not in scenes:
         return print_red(f'apply_scene: invalid scene name: {scene_name}')
@@ -253,37 +296,8 @@ async def apply_scene(scene_name):
             continue
         
         for device_name in to_run_devices:
-            if device_name not in status:
-                print_yellow(f'Skipping ensure_power for {device_name} because it is not in status (probably never connected)')
-                continue
-            
-            model = devices.DEVICES[device_name]['model']
-            if 'power' in command: # !TODO can you ever have both?
-                key = (device_name, 'power')
-                if key in scene_futures:
-                    if not scene_futures[key].done():
-                        scene_futures[key].cancel()
-
-                success = False
-                if model == 'strip':
-                    success = ensure_power(device_name, command['power'])
-                
-                if not success:
-                    scene_futures[key] = threadpool_executor.submit(ensure_power, device_name, command['power'], retry_infinite=True)
-            elif 'pattern' in command:
-                key = (device_name, 'pattern')
-                if key in scene_futures:
-                    if not scene_futures[key].done():
-                        scene_futures[key].cancel()
-
-                success = False
-                if model == 'strip':
-                    success = apply_pattern(device_name, command['pattern'], command.get('val', 100))
-
-                if not success:
-                    scene_futures[key] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100), retry_infinite=True)
-    for future in concurrent.futures.as_completed(set(scene_futures.values()), timeout=4):
-        future.result() # prints potential exceptions
+            await issue_command(device_name, command)
+    resolve_futures()
     # !TODO ERIC shouldn't we dump to clients here?
 
 
@@ -322,9 +336,15 @@ async def init_client(websocket, path):
         print('message recieved: ', msg)
         if 'query' in msg:
             pass
+        
+        if 'scene' in msg:
+            await apply_scene(msg['scene'])
 
-        if 'scene_name' in msg:
-            await apply_scene(msg['scene_name'])
+        if 'commands' in msg:
+            for device_name in msg['commands']:
+                command = msg['commands'][device_name]
+                await issue_command(device_name, command)
+            resolve_futures(timeout=.1)
         
         await broadcast_status()
 

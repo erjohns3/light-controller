@@ -47,6 +47,7 @@
         "Anteroom": {"power": false}
     },
 
+    "All Max": { "All": {"pattern": "white", "val": 100} },
     "blue pink scroll": { "First Floor Strips": {"pattern": "blue pink scroll"} },
     "let them go": { "First Floor Strips": {"pattern": "let them go"} },
     "Rainbow Strip": { "First Floor Strips": {"pattern": "rainbow"} },
