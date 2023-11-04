@@ -285,6 +285,8 @@ def strip_handler(device_name):
     
     while True:
         event.wait()
+        event.clear()
+        
         if desired['power'] and not current['power']:
             bluetooth_helpers.turn_on(device_name)
         elif not desired['power'] and current['power']:
@@ -321,7 +323,7 @@ def strip_handler(device_name):
             current_state[device_name]['pattern'] = pattern
             current_state[device_name]['val'] = calculated_val
             current_state[device_name]['power'] = True
-        event.clear()
+        
         if event_loop is not None:
             asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
 
@@ -360,34 +362,35 @@ def bulb_handler(device_name, id, ip, key, version):
     
     while True:
         event.wait()
+        event.clear()
         changed = False
 
-        if current_state[device_name]['online']:
-            if desired['power'] and not current['power']:
-                tuya_devices[device_name].turn_on()
-                changed = True
-            elif not desired['power'] and current['power']:
-                tuya_devices[device_name].turn_off()
-                changed = True
-                
-            if desired['pattern'] != current['pattern'] or desired['val'] != current['val']:
-                changed = True
-                pattern = patterns['daybetter'][desired['pattern']]
-                val = desired['val']
-                print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
-                if 'temperature' in pattern:
-                    tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
-                else:
-                    tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
-                if not current_state[device_name]['power']:
-                    tuya_devices[device_name].turn_on()
+        if not current_state[device_name]['online']:
+            changed = True
+
+        if desired['power'] and not current['power']:
+            tuya_devices[device_name].turn_on()
+            changed = True
+        elif not desired['power'] and current['power']:
+            tuya_devices[device_name].turn_off()
+            changed = True
             
-        if changed:
-            check_bulb(device_name)
-        else:
-            event.clear()
-            if event_loop is not None:
-                asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
+        if desired['pattern'] != current['pattern'] or desired['val'] != current['val']:
+            changed = True
+            pattern = patterns['daybetter'][desired['pattern']]
+            val = desired['val']
+            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+            if 'temperature' in pattern:
+                tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
+            else:
+                tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+            if not current_state[device_name]['power']:
+                tuya_devices[device_name].turn_on()
+            
+        check_bulb(device_name)
+
+        if event_loop is not None:
+            asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
         time.sleep(0.01) # throttling
 
 
