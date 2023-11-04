@@ -206,6 +206,10 @@ class DeviceItem extends HTMLElement {
     update(){
         console.log(this.name);
         console.log(our_status);
+        if (our_status[this.name] == null) {
+            return
+        }
+
         if(this.pattern != our_status[this.name].pattern){
             this.pattern = our_status[this.name].pattern;
 

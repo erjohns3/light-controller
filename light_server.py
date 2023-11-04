@@ -58,33 +58,40 @@ def refresh_configs(first_run=False):
         with open(this_file_directory.joinpath('colors.json'), 'r') as f:
             new_colors = json.loads(f.read())
 
+        wanted_new_scenes = {}
         for strip_or_bulb, actual_colors in new_colors.items():
-            for name, val_dict in actual_colors.items():
+            for pattern_name, val_dict in actual_colors.items():
                 if 'temperature' in val_dict:
                     temperature = val_dict['temperature']
-                    new_patterns[strip_or_bulb][name] = {
+                    new_patterns[strip_or_bulb][pattern_name] = {
                         'mode': 'static',
                         'temperature': temperature
                     }
                 else:
                     hue, sat = val_dict['hue'], val_dict['sat']
-                    new_patterns[strip_or_bulb][name] = {
+                    new_patterns[strip_or_bulb][pattern_name] = {
                         'mode': 'static',
                         'hue': hue,
                         'sat': sat,
                     }
+                if pattern_name not in wanted_new_scenes:
+                    wanted_new_scenes[pattern_name] = 0
+                wanted_new_scenes[pattern_name] += 1
+        
+        for pattern_name, num in wanted_new_scenes.items():
+            if num == 2:
                 built_scene = {}
                 for device_name in devices.DEVICES:
-                    built_scene[device_name] = {"pattern": name}
-                new_scenes[f'All {name}'] = built_scene
+                    built_scene[device_name] = {"pattern": pattern_name}
+                new_scenes[f'All {pattern_name}'] = built_scene
 
         for strip_or_bulb, actual_colors in new_colors.items():
-            for name, val_dict in actual_colors.items():
+            for pattern_name, val_dict in actual_colors.items():
                 built_scene = {}
                 for device_name in devices.DEVICES:
                     if 'strip' in device_name.lower():
-                        built_scene[device_name] = {"pattern": name}
-                new_scenes[f'All Strips {name}'] = built_scene
+                        built_scene[device_name] = {"pattern": pattern_name}
+                new_scenes[f'All Strips {pattern_name}'] = built_scene
         patterns = new_patterns
         scenes = new_scenes
         colors = new_colors

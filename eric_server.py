@@ -97,167 +97,11 @@ def refresh_configs(first_run=False):
         print_red('failed to load patterns.json, scenes.json, or colors.json')
 
 
-def update_status(device_name):
-    model = devices.DEVICES[device_name]['model']
-    pattern = status.get(device_name, {}).get('pattern', 'red')
-    val = status.get(device_name, {}).get('val', 10)
-    power = status.get(device_name, {}).get('power', False)
-    online = status.get(device_name, {}).get('pattern', False)
-    if devices.DEVICES[device_name]['model'] == 'daybetter':
-        result = tuya_devices[device_name].state()
-        if 'Error' in result:
-            print_red(f'update_status: error in result: {result}')
-        elif 'is_on' in result:
-            power = result['is_on']
-            online = True
-            if result['mode'] == 'white':
-                val = result['brightness'] / 10
-                temperature = result['colourtemp']*4 + 2500
-                for pattern_name in patterns[model]:
-                    if 'temperature' in patterns[model][pattern_name]:
-                        if temperature == patterns[model][pattern_name]['temperature']:
-                            pattern = pattern_name
-            elif result['mode'] == 'colour':
-                hue = round(int(result['colour'][0:4], 16))
-                sat = round(int(result['colour'][4:8], 16) / 10)
-                val = round(int(result['colour'][8:12], 16) / 10)
-                for pattern_name in patterns[model]:
-                    if 'hue' in patterns[model][pattern_name]:
-                        if hue == patterns[model][pattern_name]['hue'] and sat == patterns[model][pattern_name]['sat']:
-                            pattern = pattern_name
-        else:
-            print_red(f'Unreachable: {result}')
-
-    if devices.DEVICES[device_name]['model'] == 'strip':
-        online = bluetooth_helpers.is_connected(device_name)
-    status[device_name] = {
-        'pattern': pattern,
-        'val': val,
-        'power': power,
-        'online': online
-    }
-    if event_loop is not None:
-        asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
-
-def hsv_to_rgb(h, s, v):
-    return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
-
-
-# !TODO doesn't retry tuya i dont think
-def apply_pattern(device_name, pattern_name, val, retry_infinite=False):
-    # print(f'apply_pattern: {device_name} to {pattern_name} with val {val}')
-    model = devices.DEVICES[device_name]['model']
-
-    pattern = patterns[model][pattern_name]
-    if model == 'daybetter':
-        if 'temperature' in pattern:
-            result = tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
-            if 'dps' in result:
-                status[device_name]['pattern'] = pattern_name
-                status[device_name]['val'] = val
-        else:
-            result = tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
-            if 'dps' in result:
-                status[device_name]['pattern'] = pattern_name
-                status[device_name]['val'] = val
-        if not status[device_name]['power']:
-            tuya_devices[device_name].turn_on()
-    elif model == 'strip':
-        calculated_val = val
-        if pattern['mode'] == 'static':
-            h, s = pattern['hue'], pattern['sat']
-            r, g, b = hsv_to_rgb(h, s, val)
-            if not bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=retry_infinite):
-                return False
-        else:
-            speed, mode = pattern['speed'], pattern['mode']                
-            curr_colors = []
-            for item in pattern['colors']:
-                if isinstance(item, list):
-                    name_of_color = item[0]
-                    val_mult = item[1]
-                else:
-                    name_of_color = item
-                    val_mult = 1
-                color_dict = colors[model][name_of_color]
-                h, s = color_dict['hue'], color_dict['sat']
-                curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
-                calculated_val = val * val_mult
-            if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=retry_infinite):
-                return False
-
-        status[device_name]['pattern'] = pattern_name
-        status[device_name]['val'] = calculated_val
-        status[device_name]['power'] = True
-    update_status(device_name)
-    return True
-
-
-# !TODO doesn't retry tuya i dont think
-def ensure_power(device_name, wanted_power, retry_infinite=False):
-    # print(f'ensure_power: {device_name} to {wanted_power}')
-    model = devices.DEVICES[device_name]['model']
-    if model == 'daybetter':
-        if wanted_power and not status[device_name]['power']:
-            tuya_devices[device_name].turn_on()
-        elif not wanted_power and status[device_name]['power']:
-            tuya_devices[device_name].turn_off()
-    elif model == 'strip': 
-        if wanted_power:
-            if not bluetooth_helpers.turn_on(device_name=device_name, retry_infinite=retry_infinite):
-                return False
-        else:
-            if not bluetooth_helpers.turn_off(device_name=device_name, retry_infinite=retry_infinite):
-                return False
-    else:
-        return print_red(f'ensure_power: invalid model: {model}')
-    status[device_name]['power'] = wanted_power
-    update_status(device_name)
-    return True
-
-
-command_futures = {}
-def resolve_futures(timeout=2):
-    try:
-        for future in concurrent.futures.as_completed(set(command_futures.values()), timeout=timeout):
-            future.result() # prints potential exceptions
-    except TimeoutError:
-        print_yellow(f'Timed out waiting for futures to resolve. this is probably fine')
-
-
-threadpool_executor = concurrent.futures.ThreadPoolExecutor(max_workers=16)
-async def issue_command(device_name, command):
-    if device_name not in status:
-        print_yellow(f'Skipping ensure_power for {device_name} because it is not in status (probably never connected)')
-        return False
-    
-    model = devices.DEVICES[device_name]['model']
-    if 'power' in command: # !TODO can you ever have both?
-        key = (device_name, 'power')
-        if key in command_futures:
-            if not command_futures[key].done():
-                command_futures[key].cancel()
-
-        success = False
-        if model == 'strip':
-            success = ensure_power(device_name, command['power'])
-        
-        if not success:
-            command_futures[key] = threadpool_executor.submit(ensure_power, device_name, command['power'], retry_infinite=True)
-    elif 'pattern' in command:
-        key = (device_name, 'pattern')
-        if key in command_futures:
-            if not command_futures[key].done():
-                command_futures[key].cancel()
-
-        success = False
-        if model == 'strip':
-            success = apply_pattern(device_name, command['pattern'], command.get('val', 100))
-
-        if not success:
-            command_futures[key] = threadpool_executor.submit(apply_pattern, device_name, command['pattern'], command.get('val', 100), retry_infinite=True)
-    
-
+def issue_command(device_name, command):
+    print(f'Issuing command to {device_name}: {command}')
+    for key, val in command.items():
+        desired_state[device_name][key] = val
+    device_events[device_name].set()
 
 
 async def apply_scene(scene_name):
@@ -303,9 +147,7 @@ async def apply_scene(scene_name):
             continue
         
         for device_name in to_run_devices:
-            await issue_command(device_name, command)
-    resolve_futures()
-    # !TODO ERIC shouldn't we dump to clients here?
+            issue_command(device_name, command)
 
 
 async def init_client(websocket, path):
@@ -315,8 +157,9 @@ async def init_client(websocket, path):
             'patterns': patterns,
             'scenes': scenes,
         },
-        'status': status
+        'status': current_state
     }
+    print(f'Dumping to phone: {json.dumps(current_state, indent=2)}')
     dump = json.dumps(message)
     try:
         await websocket.send(dump)
@@ -350,8 +193,7 @@ async def init_client(websocket, path):
         if 'commands' in msg:
             for device_name in msg['commands']:
                 command = msg['commands'][device_name]
-                await issue_command(device_name, command)
-            resolve_futures(timeout=.01)
+                issue_command(device_name, command)
         await broadcast_status()
 
 
@@ -373,14 +215,13 @@ async def reload_configs_watcher():
 
 
 async def broadcast_status_for_device(device_name):
-    message = { 'status': {device_name: status[device_name]} }
+    message = { 'status': {device_name: current_state[device_name]} }
     await broadcast(sockets, json.dumps(message))
 
 
 async def broadcast_status():
-    message = { 'status': status }
+    message = { 'status': current_state }
     await broadcast(sockets, json.dumps(message))
-
 
 async def broadcast(sockets, msg):
     for socket in sockets:
@@ -392,32 +233,35 @@ async def broadcast(sockets, msg):
 current_state = {}
 desired_state = {}
 device_events = {}
-
 def check_bulb(device_name):
     result = tuya_devices[device_name].state()
-    print(result)
+    print(f'Result from tuya.state(): {result}')
     current_state[device_name]['online'] = 'is_on' in result
-    if 'is_on' in result:
-        current_state[device_name]['power'] = result['is_on']
-        if result['mode'] == 'white':
-            current_state[device_name]['val'] = result['brightness'] / 10
-            temperature = result['colourtemp']*4 + 2500
-            for pattern_name in patterns['daybetter']:
-                if 'temperature' in patterns['daybetter'][pattern_name]:
-                    if temperature == patterns['daybetter'][pattern_name]['temperature']:
-                        current_state[device_name]['pattern'] = pattern_name
-        else:
-            hue = round(int(result['colour'][0:4], 16))
-            sat = round(int(result['colour'][4:8], 16) / 10)
-            current_state[device_name]['val'] = round(int(result['colour'][8:12], 16) / 10)
-            for pattern_name in patterns['daybetter']:
-                if 'hue' in patterns['daybetter'][pattern_name]:
-                    if hue == patterns['daybetter'][pattern_name]['hue'] and sat == patterns['daybetter'][pattern_name]['sat']:
-                        current_state[device_name]['pattern'] = pattern_name
+    if 'is_on' not in result:
+        return False 
+       
+    current_state[device_name]['power'] = result['is_on']
+    if 'mode' not in result:
+        return False
+    
+    if result['mode'] == 'white':
+        current_state[device_name]['val'] = result['brightness'] / 10
+        temperature = result['colourtemp']*4 + 2500
+        for pattern_name in patterns['daybetter']:
+            if 'temperature' in patterns['daybetter'][pattern_name]:
+                if temperature == patterns['daybetter'][pattern_name]['temperature']:
+                    current_state[device_name]['pattern'] = pattern_name
+    else:
+        hue = round(int(result['colour'][0:4], 16))
+        sat = round(int(result['colour'][4:8], 16) / 10)
+        current_state[device_name]['val'] = round(int(result['colour'][8:12], 16) / 10)
+        for pattern_name in patterns['daybetter']:
+            if 'hue' in patterns['daybetter'][pattern_name]:
+                if hue == patterns['daybetter'][pattern_name]['hue'] and sat == patterns['daybetter'][pattern_name]['sat']:
+                    current_state[device_name]['pattern'] = pattern_name
 
 
-def init_bulb(device_name):
-
+def init_bulb(device_name, id, ip, key, version):
     current_state[device_name] = {
         'pattern': 'red',
         'val': 10,
@@ -425,18 +269,19 @@ def init_bulb(device_name):
         'online': False
     }
     model = devices.DEVICES[device_name]['model']
-    device_events[device_name] = threading.Event
+    device_events[device_name] = threading.Event()
     
     tuya_devices[device_name] = tinytuya.BulbDevice(
-        dev_id="eb731103942fa31929paru",
-        address="192.168.86.32",
-        local_key="***REMOVED***", 
-        version="3.3",
+        dev_id=id,
+        address=ip,
+        local_key=key, 
+        version=version,
         connection_timeout=3,
         connection_retry_limit=1,
         connection_retry_delay=0)
     
     check_bulb(device_name)
+    asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
 
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
 
@@ -445,7 +290,10 @@ def init_bulb(device_name):
     event = device_events[device_name]
     
     while True:
+        print_yellow(f'I am {device_name} and I am waiting for an event')
+
         event.wait()
+        print_green(f'I am {device_name} and I got an event')
 
         changed = False
 
@@ -460,6 +308,7 @@ def init_bulb(device_name):
             changed = True
             pattern = patterns[model][desired['pattern']]
             val = desired['val']
+            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
             if 'temperature' in pattern:
                 tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
             else:
@@ -468,12 +317,11 @@ def init_bulb(device_name):
                 tuya_devices[device_name].turn_on()
         
         if changed:
-            check_bulb()
+            check_bulb(device_name)
         else:
             event.clear()
             asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
-
-        # time.sleep(0.1) # throttling
+        time.sleep(0.01) # throttling
 
 
 def signal_handler(sig, frame):
@@ -495,45 +343,20 @@ if __name__ == '__main__':
         observer.stop()
         sys.exit()
 
-
     print('connecting to tuya...')
-    status = {}
-    def create_tuya_bulb(device_name, dev_id, ip, key, version):
-        tuya_devices[device_name] = tinytuya.BulbDevice(
-            dev_id=dev_id,
-            address=ip,
-            local_key=key, 
-            version=version)
-        print(f'connected to tuya device {device_name}')
-        update_status(device_name)
-    
-    bulb_futures = []
-    strip_future = threadpool_executor.submit(bluetooth_helpers.try_connect_all)
     for raw in tuya_raws['result']:
         device_name = raw['name']
         if device_name in devices.DEVICES:
             tuya_id = raw['id']
             for dev in tuya_devs:
                 if dev['id'] == tuya_id:
-                    bulb_futures.append(threadpool_executor.submit(create_tuya_bulb, device_name, dev['id'], dev['ip'], dev['key'], dev['version']))
+                    threading.Thread(target=init_bulb, args=[device_name, dev['id'], dev['ip'], dev['key'], dev['version']], daemon=True).start()
                     break
 
 
     ######################################################
 
-    if is_andrewpi():
-        local_ip = '192.168.86.84'
-    else:
-        local_ip = 'UNKNOWN_IP'
-    try:
-        info = socket.gethostbyname_ex(socket.gethostname())
-        if '127.0.1' not in info[2][0]:
-            local_ip = info[2][0]
-        else:
-            print_yellow('warning, failed to gethostbyname_ex accurately, ip could be wrong')
-    except:
-        pass
-
+    local_ip = '192.168.86.84'
     HTTP_PORT = 6100
     WEBSOCKET_PORT = 6101
     def http_server():
@@ -547,14 +370,4 @@ if __name__ == '__main__':
         websocket_server = await websockets.serve(init_client, '0.0.0.0', WEBSOCKET_PORT)
         asyncio.create_task(reload_configs_watcher())
         await websocket_server.wait_closed()
-
-    for future in concurrent.futures.as_completed(bulb_futures): # wait for all tuya devices to connect
-        future.result() # prints potential exceptions
-    for strip_name in strip_future.result():
-        status[strip_name] = {
-            'pattern': 'red',
-            'val': 10,
-            'power': True,
-            'online': True
-        }
     asyncio.run(start_async())
