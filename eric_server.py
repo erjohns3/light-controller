@@ -159,7 +159,6 @@ async def init_client(websocket, path):
         },
         'status': current_state
     }
-    print(f'Dumping to phone: {json.dumps(current_state, indent=2)}')
     dump = json.dumps(message)
     try:
         await websocket.send(dump)
@@ -235,13 +234,13 @@ desired_state = {}
 device_events = {}
 def check_bulb(device_name):
     result = tuya_devices[device_name].state()
-    print(f'Result from tuya.state(): {result}')
     current_state[device_name]['online'] = 'is_on' in result
     if 'is_on' not in result:
         return False 
        
     current_state[device_name]['power'] = result['is_on']
     if 'mode' not in result:
+        print_yellow(f'Mode wasn\'t in result, raw result from tuya.state(): {result}')
         return False
     
     if result['mode'] == 'white':
@@ -261,14 +260,83 @@ def check_bulb(device_name):
                     current_state[device_name]['pattern'] = pattern_name
 
 
-def init_bulb(device_name, id, ip, key, version):
+def hsv_to_rgb(h, s, v):
+    return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
+
+
+def strip_handler(device_name):
     current_state[device_name] = {
-        'pattern': 'red',
-        'val': 10,
+        'pattern': 'white',
+        'val': 0,
+        'power': False,
+        # !TODO I dont think this is blocking...
+        'online': bluetooth_helpers.connect_device(device_name),
+    }
+    desired_state[device_name] = copy.deepcopy(current_state[device_name])
+    device_events[device_name] = threading.Event()
+    
+    if event_loop is not None:
+        asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
+    desired_state[device_name] = copy.deepcopy(current_state[device_name])
+
+    desired = desired_state[device_name]
+    current = current_state[device_name]
+    event = device_events[device_name]
+    
+    while True:
+        event.wait()
+        if desired['power'] and not current['power']:
+            bluetooth_helpers.turn_on(device_name)
+        elif not desired['power'] and current['power']:
+            bluetooth_helpers.turn_off(device_name)
+            
+        pattern = patterns['strip'][desired['pattern']]
+        val = desired['val']
+        print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+
+        # !TODO need to somehow set the state object if becomes disconnected...
+        calculated_val = val
+        if pattern['mode'] == 'static':
+            h, s = pattern['hue'], pattern['sat']
+            r, g, b = hsv_to_rgb(h, s, val)
+            if not bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=True):
+                return False
+        else:
+            speed, mode = pattern['speed'], pattern['mode']                
+            curr_colors = []
+            for item in pattern['colors']:
+                if isinstance(item, list):
+                    name_of_color = item[0]
+                    val_mult = item[1]
+                else:
+                    name_of_color = item
+                    val_mult = 1
+                color_dict = colors['strip'][name_of_color]
+                h, s = color_dict['hue'], color_dict['sat']
+                curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
+                calculated_val = val * val_mult
+            if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=True):
+                return False
+
+            current_state[device_name]['pattern'] = pattern
+            current_state[device_name]['val'] = calculated_val
+            current_state[device_name]['power'] = True
+        event.clear()
+        if event_loop is not None:
+            asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
+
+
+
+
+
+
+def bulb_handler(device_name, id, ip, key, version):
+    current_state[device_name] = {
+        'pattern': 'white',
+        'val': 0,
         'power': False,
         'online': False
     }
-    model = devices.DEVICES[device_name]['model']
     device_events[device_name] = threading.Event()
     
     tuya_devices[device_name] = tinytuya.BulbDevice(
@@ -281,7 +349,8 @@ def init_bulb(device_name, id, ip, key, version):
         connection_retry_delay=0)
     
     check_bulb(device_name)
-    asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
+    if event_loop is not None:
+        asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
 
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
 
@@ -290,37 +359,35 @@ def init_bulb(device_name, id, ip, key, version):
     event = device_events[device_name]
     
     while True:
-        print_yellow(f'I am {device_name} and I am waiting for an event')
-
         event.wait()
-        print_green(f'I am {device_name} and I got an event')
-
         changed = False
 
-        if desired['power'] and not current['power']:
-            tuya_devices[device_name].turn_on()
-            changed = True
-        elif not desired['power'] and current['power']:
-            tuya_devices[device_name].turn_off()
-            changed = True
-            
-        if desired['pattern'] != current['pattern'] or desired['val'] != current['val']:
-            changed = True
-            pattern = patterns[model][desired['pattern']]
-            val = desired['val']
-            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
-            if 'temperature' in pattern:
-                tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
-            else:
-                tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
-            if not current_state[device_name]['power']:
+        if current_state[device_name]['online']:
+            if desired['power'] and not current['power']:
                 tuya_devices[device_name].turn_on()
-        
+                changed = True
+            elif not desired['power'] and current['power']:
+                tuya_devices[device_name].turn_off()
+                changed = True
+                
+            if desired['pattern'] != current['pattern'] or desired['val'] != current['val']:
+                changed = True
+                pattern = patterns['daybetter'][desired['pattern']]
+                val = desired['val']
+                print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+                if 'temperature' in pattern:
+                    tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
+                else:
+                    tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+                if not current_state[device_name]['power']:
+                    tuya_devices[device_name].turn_on()
+            
         if changed:
             check_bulb(device_name)
         else:
             event.clear()
-            asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
+            if event_loop is not None:
+                asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
         time.sleep(0.01) # throttling
 
 
@@ -343,14 +410,20 @@ if __name__ == '__main__':
         observer.stop()
         sys.exit()
 
-    print('connecting to tuya...')
+    print_blue('Spawning Strip threads...')
+    for device_name, device in devices.DEVICES.items():
+        if device['model'] != 'strip':
+            continue
+        threading.Thread(target=strip_handler, args=[device_name], daemon=True).start()
+
+    print_blue('Spawning Tuya threads...')
     for raw in tuya_raws['result']:
         device_name = raw['name']
         if device_name in devices.DEVICES:
             tuya_id = raw['id']
             for dev in tuya_devs:
                 if dev['id'] == tuya_id:
-                    threading.Thread(target=init_bulb, args=[device_name, dev['id'], dev['ip'], dev['key'], dev['version']], daemon=True).start()
+                    threading.Thread(target=bulb_handler, args=[device_name, dev['id'], dev['ip'], dev['key'], dev['version']], daemon=True).start()
                     break
 
 

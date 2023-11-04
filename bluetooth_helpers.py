@@ -92,11 +92,22 @@ def get_iface_index_to_mac():
 iface_index_to_macs = get_iface_index_to_mac()
 
 perphs = {}
-for iface_index, name_mac in iface_index_to_macs.items():
-    for device_name, mac_addr in name_mac.items():
-        perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
+def connect_device(device_name):
+    if device_name not in perphs:
+        for iface_index, name_mac in iface_index_to_macs.items():
+            if device_name in name_mac:
+                perphs[device_name] = [iface_index, name_mac[device_name], Peripheral(iface=iface_index), None]
+
+    iface_index, mac_addr, perph, _characteristic = perphs[device_name]
+    return try_connect(iface_index, device_name, mac_addr, perph)
+
 
 def try_connect_all():
+    for iface_index, name_mac in iface_index_to_macs.items():
+        for device_name, mac_addr in name_mac.items():
+            perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
+
+
     devices_connected_to = []
     for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
         characteristic = try_connect(iface_index, device_name, mac_addr, perph)
@@ -130,12 +141,11 @@ def try_connect(iface_index, device_name, mac_addr, perph):
             print_yellow(f'Exception {e}. Failed to connect to {device_name} - {mac_addr}, stacktrace is {get_stack_trace()}')
             continue
     else:
-        return print('returning false')
+        return False
     return True
 
 
 def is_connected(device_name):
-
     if device_name not in perphs:
         return False
     perph = perphs[device_name][2]
@@ -225,15 +235,7 @@ def turn_off(device_name, retry_infinite=False):
 
 
 if __name__ == '__main__':
-    for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
-        characteristic = try_connect(iface_index, device_name, mac_addr, perph)
-        if characteristic:
-            print_green(f'Connected to {device_name}')        
-            perphs[device_name] = [iface_index, mac_addr, perph, characteristic]
-        else:
-            print_red(f'Unable to connect to {device_name}')
-            exit()
-
+    try_connect_all()
     try:
         while True:
             cmd_to_run = input(blue(f'Enter "red green blue red2=red green2=green blue2=blue speed=80 saturation=100" values 0 - 255\n'))

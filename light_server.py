@@ -311,8 +311,6 @@ async def apply_scene(scene_name):
         for device_name in to_run_devices:
             await issue_command(device_name, command)
     resolve_futures()
-    # !TODO ERIC shouldn't we dump to clients here?
-
 
 async def init_client(websocket, path):
     message = {
