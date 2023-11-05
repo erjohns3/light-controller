@@ -59,33 +59,40 @@ def refresh_configs(first_run=False):
         with open(this_file_directory.joinpath('colors.json'), 'r') as f:
             new_colors = json.loads(f.read())
 
+        wanted_new_scenes = {}
         for strip_or_bulb, actual_colors in new_colors.items():
-            for name, val_dict in actual_colors.items():
+            for pattern_name, val_dict in actual_colors.items():
                 if 'temperature' in val_dict:
                     temperature = val_dict['temperature']
-                    new_patterns[strip_or_bulb][name] = {
+                    new_patterns[strip_or_bulb][pattern_name] = {
                         'mode': 'static',
                         'temperature': temperature
                     }
                 else:
                     hue, sat = val_dict['hue'], val_dict['sat']
-                    new_patterns[strip_or_bulb][name] = {
+                    new_patterns[strip_or_bulb][pattern_name] = {
                         'mode': 'static',
                         'hue': hue,
                         'sat': sat,
                     }
+                if pattern_name not in wanted_new_scenes:
+                    wanted_new_scenes[pattern_name] = 0
+                wanted_new_scenes[pattern_name] += 1
+        
+        for pattern_name, num in wanted_new_scenes.items():
+            if num == 2:
                 built_scene = {}
                 for device_name in devices.DEVICES:
-                    built_scene[device_name] = {"pattern": name}
-                new_scenes[f'All {name}'] = built_scene
+                    built_scene[device_name] = {"pattern": pattern_name}
+                new_scenes[f'All {pattern_name}'] = built_scene
 
         for strip_or_bulb, actual_colors in new_colors.items():
-            for name, val_dict in actual_colors.items():
+            for pattern_name, val_dict in actual_colors.items():
                 built_scene = {}
                 for device_name in devices.DEVICES:
                     if 'strip' in device_name.lower():
-                        built_scene[device_name] = {"pattern": name}
-                new_scenes[f'All Strips {name}'] = built_scene
+                        built_scene[device_name] = {"pattern": pattern_name}
+                new_scenes[f'All Strips {pattern_name}'] = built_scene
         patterns = new_patterns
         scenes = new_scenes
         colors = new_colors
@@ -190,11 +197,11 @@ async def init_client(websocket, path):
             await apply_scene(msg['scene'])
 
         if 'commands' in msg:
+            print(f'command recieved: {msg["commands"]}')
             for device_name in msg['commands']:
                 command = msg['commands'][device_name]
                 issue_command(device_name, command)
-        await broadcast_status()
-
+    
 
 rebroadcast_config = False
 async def reload_configs_watcher():
@@ -213,8 +220,9 @@ async def reload_configs_watcher():
         await asyncio.sleep(1)
 
 
-async def broadcast_status_for_device(device_name):
+async def broadcast_device_status(device_name):
     message = { 'status': {device_name: current_state[device_name]} }
+    print(f'broadcasting device status: {message}')
     await broadcast(sockets, json.dumps(message))
 
 
@@ -229,39 +237,52 @@ async def broadcast(sockets, msg):
         except:
             print(f'socket send failed. socket: {socket}', flush=True)
 
+def broadcast_device_state_threaded(device_name):
+    if event_loop is not None:
+        asyncio.run_coroutine_threadsafe(broadcast_device_status(device_name), event_loop)
+
+
+def hsv_to_rgb(h, s, v):
+    return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
+
+
 current_state = {}
 desired_state = {}
 device_events = {}
+
 def check_bulb(device_name):
     result = tuya_devices[device_name].state()
-    current_state[device_name]['online'] = 'is_on' in result
+    next_state = {}
+    next_state['online'] = 'is_on' in result
     if 'is_on' not in result:
         return False 
        
-    current_state[device_name]['power'] = result['is_on']
+    next_state['power'] = result['is_on']
     if 'mode' not in result:
         print_yellow(f'Mode wasn\'t in result, raw result from tuya.state(): {result}')
         return False
     
     if result['mode'] == 'white':
-        current_state[device_name]['val'] = result['brightness'] / 10
+        next_state['val'] = result['brightness'] / 10
         temperature = result['colourtemp']*4 + 2500
         for pattern_name in patterns['daybetter']:
             if 'temperature' in patterns['daybetter'][pattern_name]:
                 if temperature == patterns['daybetter'][pattern_name]['temperature']:
-                    current_state[device_name]['pattern'] = pattern_name
+                    next_state['pattern'] = pattern_name
     else:
         hue = round(int(result['colour'][0:4], 16))
         sat = round(int(result['colour'][4:8], 16) / 10)
-        current_state[device_name]['val'] = round(int(result['colour'][8:12], 16) / 10)
+        next_state['val'] = round(int(result['colour'][8:12], 16) / 10)
         for pattern_name in patterns['daybetter']:
             if 'hue' in patterns['daybetter'][pattern_name]:
                 if hue == patterns['daybetter'][pattern_name]['hue'] and sat == patterns['daybetter'][pattern_name]['sat']:
-                    current_state[device_name]['pattern'] = pattern_name
-
-
-def hsv_to_rgb(h, s, v):
-    return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
+                    next_state['pattern'] = pattern_name
+    changed = False
+    for key, val in next_state.items():
+        if current_state[device_name][key] != val:
+            current_state[device_name][key] = val
+            changed = True
+    return changed
 
 
 def strip_handler(device_name):
@@ -269,15 +290,14 @@ def strip_handler(device_name):
         'pattern': 'white',
         'val': 0,
         'power': False,
-        # !TODO I dont think this is blocking...
-        'online': bluetooth_helpers.connect_device(device_name),
+        'online': False,
     }
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
     device_events[device_name] = threading.Event()
-    
-    if event_loop is not None:
-        asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
-    desired_state[device_name] = copy.deepcopy(current_state[device_name])
+
+    broadcast_device_state_threaded(device_name)
+
+    current_state[device_name]['online'] = bluetooth_helpers.connect_device(device_name)
 
     desired = desired_state[device_name]
     current = current_state[device_name]
@@ -286,50 +306,52 @@ def strip_handler(device_name):
     while True:
         event.wait()
         event.clear()
+
+        print(f'Current power is {current["power"]}, desired power is {desired["power"]}')
+        print(f'Current pattern is {current["pattern"]}, desired pattern is {desired["pattern"]}')
         
+        if desired['pattern'] != current['pattern'] or desired['val'] != current['val']:
+            desired['power'] = True
+            pattern = patterns['strip'][desired['pattern']]
+            val = desired['val']
+            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+
+            print(f'current["pattern"] = {current["pattern"]}, desired["pattern"] = {desired["pattern"]}')
+            # !TODO need to somehow set the state object if becomes disconnected...
+            calculated_val = val
+            if pattern['mode'] == 'static':
+                h, s = pattern['hue'], pattern['sat']
+                r, g, b = hsv_to_rgb(h, s, val)
+                if not bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=True):
+                    return False
+            else:
+                speed, mode = pattern['speed'], pattern['mode']                
+                curr_colors = []
+                for item in pattern['colors']:
+                    if isinstance(item, list):
+                        name_of_color = item[0]
+                        val_mult = item[1]
+                    else:
+                        name_of_color = item
+                        val_mult = 1
+                    color_dict = colors['strip'][name_of_color]
+                    h, s = color_dict['hue'], color_dict['sat']
+                    calculated_val = val * val_mult
+                    curr_colors.append(hsv_to_rgb(h, s, calculated_val))
+                if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=True):
+                    return False
+
+            current['pattern'] = desired['pattern']
+            current['val'] = calculated_val
+
         if desired['power'] and not current['power']:
-            bluetooth_helpers.turn_on(device_name)
+            bluetooth_helpers.turn_on(device_name, retry_infinite=True)
+            current['power'] = True
         elif not desired['power'] and current['power']:
-            bluetooth_helpers.turn_off(device_name)
-            
-        pattern = patterns['strip'][desired['pattern']]
-        val = desired['val']
-        print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+            bluetooth_helpers.turn_off(device_name, retry_infinite=True)
+            current['power'] = False
 
-        # !TODO need to somehow set the state object if becomes disconnected...
-        calculated_val = val
-        if pattern['mode'] == 'static':
-            h, s = pattern['hue'], pattern['sat']
-            r, g, b = hsv_to_rgb(h, s, val)
-            if not bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=True):
-                return False
-        else:
-            speed, mode = pattern['speed'], pattern['mode']                
-            curr_colors = []
-            for item in pattern['colors']:
-                if isinstance(item, list):
-                    name_of_color = item[0]
-                    val_mult = item[1]
-                else:
-                    name_of_color = item
-                    val_mult = 1
-                color_dict = colors['strip'][name_of_color]
-                h, s = color_dict['hue'], color_dict['sat']
-                curr_colors.append(hsv_to_rgb(h, s, val * val_mult))
-                calculated_val = val * val_mult
-            if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=True):
-                return False
-
-            current_state[device_name]['pattern'] = pattern
-            current_state[device_name]['val'] = calculated_val
-            current_state[device_name]['power'] = True
-        
-        if event_loop is not None:
-            asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
-
-
-
-
+        broadcast_device_state_threaded(device_name)
 
 
 def bulb_handler(device_name, id, ip, key, version):
@@ -350,9 +372,8 @@ def bulb_handler(device_name, id, ip, key, version):
         connection_retry_limit=1,
         connection_retry_delay=0)
     
-    check_bulb(device_name)
-    if event_loop is not None:
-        asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
+    if check_bulb(device_name):
+        broadcast_device_state_threaded(device_name)
 
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
 
@@ -363,20 +384,10 @@ def bulb_handler(device_name, id, ip, key, version):
     while True:
         event.wait()
         event.clear()
-        changed = False
 
-        if not current_state[device_name]['online']:
-            changed = True
-
-        if desired['power'] and not current['power']:
-            tuya_devices[device_name].turn_on()
-            changed = True
-        elif not desired['power'] and current['power']:
-            tuya_devices[device_name].turn_off()
-            changed = True
-            
         if desired['pattern'] != current['pattern'] or desired['val'] != current['val']:
-            changed = True
+            desired['power'] = True
+
             pattern = patterns['daybetter'][desired['pattern']]
             val = desired['val']
             print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
@@ -384,14 +395,14 @@ def bulb_handler(device_name, id, ip, key, version):
                 tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
             else:
                 tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
-            if not current_state[device_name]['power']:
-                tuya_devices[device_name].turn_on()
-            
-        check_bulb(device_name)
+        
+        if desired['power'] and not current['power']:
+            tuya_devices[device_name].turn_on()
+        elif not desired['power'] and current['power']:
+            tuya_devices[device_name].turn_off()
 
-        if event_loop is not None:
-            asyncio.run_coroutine_threadsafe(broadcast_status_for_device(device_name), event_loop)
-        time.sleep(0.01) # throttling
+        if check_bulb(device_name):
+            broadcast_device_state_threaded(device_name)
 
 
 def signal_handler(sig, frame):
@@ -415,9 +426,9 @@ if __name__ == '__main__':
 
     print_blue('Spawning Strip threads...')
     for device_name, device in devices.DEVICES.items():
-        if device['model'] != 'strip':
-            continue
-        threading.Thread(target=strip_handler, args=[device_name], daemon=True).start()
+        if device['model'] == 'strip':
+            # continue
+            threading.Thread(target=strip_handler, args=[device_name], daemon=True).start()
 
     print_blue('Spawning Tuya threads...')
     for raw in tuya_raws['result']:

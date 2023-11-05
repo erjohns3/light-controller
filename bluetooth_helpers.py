@@ -92,21 +92,25 @@ def get_iface_index_to_mac():
 iface_index_to_macs = get_iface_index_to_mac()
 
 perphs = {}
-def connect_device(device_name):
+def ensure_perph(device_name):
     if device_name not in perphs:
         for iface_index, name_mac in iface_index_to_macs.items():
             if device_name in name_mac:
                 perphs[device_name] = [iface_index, name_mac[device_name], Peripheral(iface=iface_index), None]
+                return perphs[device_name]
+            else:
+                print_yellow(f'Warning, {device_name} not in {name_mac}, cant build perph')
 
-    iface_index, mac_addr, perph, _characteristic = perphs[device_name]
+
+def connect_device(device_name):
+    iface_index, mac_addr, perph, _characteristic = ensure_perph(device_name)
     return try_connect(iface_index, device_name, mac_addr, perph)
 
 
 def try_connect_all():
-    for iface_index, name_mac in iface_index_to_macs.items():
-        for device_name, mac_addr in name_mac.items():
-            perphs[device_name] = [iface_index, mac_addr, Peripheral(iface=iface_index), None]
-
+    for device_name, device in devices.DEVICES.items():
+        if device['type'] == 'strip':
+            ensure_perph(device_name)
 
     devices_connected_to = []
     for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
@@ -123,9 +127,8 @@ def try_connect_all():
 def disconnect_all():
     print_red(f'Disconnecting from all strips')
     for _device_name, (_iface_index, mac_addr, perph, characteristic) in perphs.items():
-        if characteristic is not None:
-            print_yellow(f'Disconnecting {mac_addr}')
-            perph.disconnect()
+        print_yellow(f'Disconnecting {mac_addr}')
+        perph.disconnect()
 
 
 def try_connect(iface_index, device_name, mac_addr, perph):
@@ -160,14 +163,12 @@ def send_data(data, device_name, handle=6, encrypt=True, retry_infinite=False):
         return print_red(f'Error, {device_name} not in perphs')
     iface_index, mac_addr, perph, _characteristic = perphs[device_name]
 
-    # print_blue(f'Sending to {device_name} data (unencrypted): {data.hex()}, {data}, {handle}') 
     if encrypt:
         data = ideal_encryption.encrypt(data)
     
     times_retried = 0
     while True:
         try:
-            # print(f'  Sending to {device_name} data: {data.hex()}, {data}, {handle=}, {encrypt=}')
             perph.writeCharacteristic(handle, data, withResponse=False) # or characteristic.write(encrypted_data, withResponse=False)
             return True
         except Exception:
