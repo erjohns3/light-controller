@@ -49,10 +49,11 @@
             <div id='device-list'></div>
         </div>
         <div id='scenes-page'>
-            <div class="queue-item">
-                <div class='queue-name'>Queue</div>
+            <div id='scene-box'>
+                <div id='scene-list'></div>
             </div>
-            <div id='scene-list'></div>
+            <input class='slider' id='scene-brightness-slider' type='range' min='0' max='100' step='5'>
+            <div id='scene-brightness-label'>Brightness: 100</div>
         </div>
     </div>
     <div id='connection'></div>
@@ -61,6 +62,10 @@
 
 <script>
 
+var current_scene = null;
+var sceneBrightsnessLabelElem = document.getElementById('scene-brightness-label');
+var sceneBrightsnessSliderElem = document.getElementById('scene-brightness-slider');
+sceneBrightsnessSliderElem.value = 100;
 
 function socketInit() {
     console.log('socket init');
@@ -114,7 +119,7 @@ function socketInit() {
     socket.onmessage = function (event) {
         console.log('socket message');
         msg = JSON.parse(event.data);
-        console.log(msg);
+        // console.log(msg);
 
         if (msg.config) {
             for(var name in msg.config.patterns){
@@ -140,12 +145,20 @@ function socketInit() {
             for(var name in msg.config.scenes){
                 if(!scenes[name]){
                     scenes[name] = msg.config.scenes[name];
+                    console.log("INITING SCENE", name, "WITH", scenes[name])
                     sceneElems[name] = new SceneItem(name);
                 }
             }
         }
         if(msg.status){
+            if (msg.status.CURRRENT_SCENE) {
+                current_scene = msg.status.CURRRENT_SCENE
+            }
+
             for (var device_name in msg.status) {
+                if (device_name == 'CURRRENT_SCENE') {
+                    continue;
+                }
                 deviceElems[device_name].update(msg.status[device_name]);
                 if(deviceOptionElems[deviceElems[device_name].model].device == device_name){
                     deviceOptionElems[deviceElems[device_name].model].update(device_name);
@@ -201,8 +214,8 @@ class DeviceItem extends HTMLElement {
     }
 
     update(next){
-        console.log(this.name);
-        console.log(next);
+        // console.log(this.name);
+        // console.log(next);
 
         if(this.pattern != next.pattern){
             this.pattern = next.pattern;
@@ -257,15 +270,12 @@ class DeviceOption extends HTMLElement {
         this.brightnessLabelElem = this.querySelector('.brightness-label');
         this.brightnessSliderElem = this.querySelector('.brightness-slider');
         this.brightness = 50;
-        this.brightnessSliderElem.oninput = () => {
-            this.sliderActive = true;
-            this.brightnessLabelElem.textContent = `Brightness: ${Math.max(1, this.brightnessSliderElem.value)}`;
-        };
 
-        this.brightnessSliderElem.onchange = () => {
-            this.sliderActive = false;
-            this.setBrightness(Math.max(1, this.brightnessSliderElem.value));
+        this.brightnessSliderElem.oninput = () => {
+            this.brightnessSliderElem.value = Math.max(1, this.brightnessSliderElem.value);
             sendColor(this.device, this.pattern, this.brightness);
+
+            this.brightnessLabelElem.textContent = `Brightness: ${this.brightnessSliderElem.value}`;
         };
 
         this.power = false;
@@ -349,7 +359,6 @@ class DeviceOption extends HTMLElement {
 }
 customElements.define('device-option', DeviceOption);
 
-
 class SceneItem extends HTMLElement {
     constructor(name) {
         super();
@@ -371,12 +380,8 @@ class SceneItem extends HTMLElement {
 
         sceneListElem.appendChild(this);
     }
-    // update(){
-        
-    // }
 }
 customElements.define('scene-item', SceneItem);
-
 
 function getColor(pattern, val=1){
     if(pattern.temperature){
@@ -443,9 +448,14 @@ function sendColor(device, pattern, val) {
 }
 
 function sendScene(name) {
+    if (name == null) {
+        console.log('no scene currently');
+        return;
+    }
     let msg = {
         uuid: uuid,
-        scene: name
+        scene: name,
+        val: parseInt(sceneBrightsnessSliderElem.value)
     };
     socket.send(JSON.stringify(msg));
 }
@@ -473,6 +483,18 @@ var scenesTab = document.getElementById('scenes-tab');
 scenesTab.onclick = () => { setPage('scenes') };
 
 var pageView = document.getElementById('page-view');
+
+function sliderStart() {
+    pageView.classList.add('noscroll');
+}
+
+function sliderStop() {
+    pageView.classList.remove('noscroll');
+}
+sceneBrightsnessSliderElem.addEventListener('touchstart', sliderStart, { passive: true });
+sceneBrightsnessSliderElem.addEventListener('touchend', sliderStop, { passive: true });
+sceneBrightsnessSliderElem.addEventListener('touchcancel', sliderStop, { passive: true });
+
 
 var tabBar = document.getElementById('tab-bar');
 
@@ -503,6 +525,14 @@ function pageScrolled() {
 };
 
 var currentPage = 0;
+
+sceneBrightsnessSliderElem.oninput = () => {
+    sceneBrightsnessLabelElem.value = Math.max(1, parseInt(sceneBrightsnessSliderElem.value));
+    sceneBrightsnessLabelElem.textContent = `Brightness: ${sceneBrightsnessLabelElem.value}`;
+    console.log('scene brightness', sceneBrightsnessLabelElem.value, 'scene setting', current_scene);
+    sendScene(current_scene);
+};
+
 
 /////////////////////////////////////////
 
@@ -686,6 +716,16 @@ body {
     scroll-snap-stop: always;
 }
 
+#scene-box {
+    position: absolute;
+    overflow-y: scroll;
+    top: 0%;
+    left: 0%;
+    height: 86%;
+    width: 100%;
+    padding: 0;
+}
+
 #scene-list {
     position: absolute;
     top: 0%;
@@ -825,6 +865,28 @@ device-option {
     bottom: 9svh;
     position: absolute;
     left: 28%;
+}
+
+#scene-brightness-slider {
+    position: absolute;
+    -webkit-appearance: none;
+    width: 80%;
+    left: 10%;
+    bottom: 4svh;
+    height: 2svh;
+    border-radius: 5svh;
+    outline: none;
+    /* box-shadow: 0 0 2vh 0vh red; */
+    z-index: 1;
+    /* background: linear-gradient(0.25turn, hsl(0deg 100% 50% / 0%), hsl(0deg 100% 50% / 100%)); */
+}
+
+#scene-brightness-label{
+    font-size: 4vmin;
+    bottom: 9svh;
+    position: absolute;
+    text-align: center;
+    width: 100%
 }
 
 .power{

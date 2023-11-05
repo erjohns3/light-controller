@@ -42,7 +42,7 @@
     },
 
     "Night Chill": { 
-        "First Floor Strips": {"pattern": "warm"},
+        "First Floor Strips": {"pattern": "warm", "val": 30},
         "First Floor Bulbs": {"power": false}
     },
 

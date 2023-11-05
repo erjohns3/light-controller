@@ -4,10 +4,8 @@ import pathlib
 import asyncio
 import http.server
 import colorsys
-import socket
 import signal
 import sys
-import concurrent.futures
 import copy
 
 import websockets
@@ -59,6 +57,12 @@ def refresh_configs(first_run=False):
         with open(this_file_directory.joinpath('colors.json'), 'r') as f:
             new_colors = json.loads(f.read())
 
+        # set all vals in scene to 100
+        for scene_name, scene in new_scenes.items():
+            for command_name, command in scene.items():
+                if 'val' not in command and 'pattern' in command:
+                    command['val'] = 100
+
         wanted_new_scenes = {}
         for strip_or_bulb, actual_colors in new_colors.items():
             for pattern_name, val_dict in actual_colors.items():
@@ -106,17 +110,29 @@ def refresh_configs(first_run=False):
 
 def issue_command(device_name, command):
     print(f'Issuing command to {device_name}: {command}')
-    for key, val in command.items():
-        desired_state[device_name][key] = val
+    for k, v in command.items():
+        desired_state[device_name][k] = v
     device_events[device_name].set()
 
 
-async def apply_scene(scene_name):
+async def apply_scene(scene_name, scene_val=100):
     if scene_name not in scenes:
         return print_red(f'apply_scene: invalid scene name: {scene_name}')
     
+    current_state['CURRRENT_SCENE'] = scene_name
+    await broadcast_device_status('CURRRENT_SCENE')
+
     print_blue(f'Applying scene {scene_name} with {len(scenes[scene_name])} commands)')
     for pattern_target, command in scenes[scene_name].items():
+        building_command = copy.deepcopy(command)
+        
+        if 'val' in building_command:
+            print_blue(f'val before: {building_command["val"]}') 
+            building_command['val'] = building_command['val'] * (scene_val / 100)
+            print_blue(f'val after: {building_command["val"]}')
+
+        print(f'pattern_target: {pattern_target}, building_command: {building_command}')
+
         to_run_devices = []
         if pattern_target in devices.DEVICES:
             to_run_devices.append(pattern_target)
@@ -154,7 +170,7 @@ async def apply_scene(scene_name):
             continue
         
         for device_name in to_run_devices:
-            issue_command(device_name, command)
+            issue_command(device_name, building_command)
 
 
 async def init_client(websocket, path):
@@ -194,7 +210,8 @@ async def init_client(websocket, path):
             pass
         
         if 'scene' in msg:
-            await apply_scene(msg['scene'])
+            print('got msg', msg)
+            await apply_scene(msg['scene'], msg.get('val', 100))
 
         if 'commands' in msg:
             print(f'command recieved: {msg["commands"]}')
@@ -229,6 +246,7 @@ async def broadcast_device_status(device_name):
 async def broadcast_status():
     message = { 'status': current_state }
     await broadcast(sockets, json.dumps(message))
+
 
 async def broadcast(sockets, msg):
     for socket in sockets:
@@ -287,9 +305,9 @@ def check_bulb(device_name):
 
 def strip_handler(device_name):
     current_state[device_name] = {
-        'pattern': 'white',
+        'pattern': 'UNKNOWN',
         'val': 0,
-        'power': False,
+        'power': None,
         'online': False,
     }
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
@@ -306,9 +324,6 @@ def strip_handler(device_name):
     while True:
         event.wait()
         event.clear()
-
-        print(f'Current power is {current["power"]}, desired power is {desired["power"]}')
-        print(f'Current pattern is {current["pattern"]}, desired pattern is {desired["pattern"]}')
         
         if desired['pattern'] != current['pattern'] or desired['val'] != current['val']:
             desired['power'] = True

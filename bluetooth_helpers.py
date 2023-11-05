@@ -109,7 +109,7 @@ def connect_device(device_name):
 
 def try_connect_all():
     for device_name, device in devices.DEVICES.items():
-        if device['type'] == 'strip':
+        if device['model'] == 'strip':
             ensure_perph(device_name)
 
     devices_connected_to = []
