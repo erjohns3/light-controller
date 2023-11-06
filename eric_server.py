@@ -403,9 +403,9 @@ def bulb_handler(device_name, id, ip, key, version):
         event.clear()
         
         if desired['power'] and not current['power']:
-            bulb.turn_on(nowait=True)
+            bulb.turn_on()
         elif not desired['power'] and current['power']:
-            bulb.turn_off(nowait=True)
+            bulb.turn_off()
 
         if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * brightness != current['val']):
             pattern = patterns['daybetter'][desired['pattern']]
