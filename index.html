@@ -62,7 +62,6 @@
 
 <script>
 
-var current_scene = null;
 var sceneBrightsnessLabelElem = document.getElementById('scene-brightness-label');
 var sceneBrightsnessSliderElem = document.getElementById('scene-brightness-slider');
 sceneBrightsnessSliderElem.value = 100;
@@ -119,7 +118,7 @@ function socketInit() {
     socket.onmessage = function (event) {
         console.log('socket message');
         msg = JSON.parse(event.data);
-        // console.log(msg);
+        console.log(msg);
 
         if (msg.config) {
             for(var name in msg.config.patterns){
@@ -151,14 +150,11 @@ function socketInit() {
             }
         }
         if(msg.status){
-            if (msg.status.CURRRENT_SCENE) {
-                current_scene = msg.status.CURRRENT_SCENE
+            if (msg.status.brightness) {
+                sceneBrightsnessLabelElem.value = msg.status.brightness
             }
 
             for (var device_name in msg.status) {
-                if (device_name == 'CURRRENT_SCENE') {
-                    continue;
-                }
                 deviceElems[device_name].update(msg.status[device_name]);
                 if(deviceOptionElems[deviceElems[device_name].model].device == device_name){
                     deviceOptionElems[deviceElems[device_name].model].update(device_name);
@@ -272,9 +268,9 @@ class DeviceOption extends HTMLElement {
         this.brightness = 50;
 
         this.brightnessSliderElem.oninput = () => {
-            this.brightnessSliderElem.value = Math.max(1, this.brightnessSliderElem.value);
+            this.brightnessSliderElem.value = Math.max(1, parseInt(this.brightnessSliderElem.value));
+            this.brightness = parseInt(this.brightnessSliderElem.value);
             sendColor(this.device, this.pattern, this.brightness);
-
             this.brightnessLabelElem.textContent = `Brightness: ${this.brightnessSliderElem.value}`;
         };
 
@@ -447,6 +443,14 @@ function sendColor(device, pattern, val) {
     socket.send(JSON.stringify(msg));
 }
 
+function sendBrightness(brightness){
+    let msg = {
+        uuid: uuid,
+        brightness: brightness
+    };
+    socket.send(JSON.stringify(msg));
+}
+
 function sendScene(name) {
     if (name == null) {
         console.log('no scene currently');
@@ -454,8 +458,7 @@ function sendScene(name) {
     }
     let msg = {
         uuid: uuid,
-        scene: name,
-        val: parseInt(sceneBrightsnessSliderElem.value)
+        scene: name
     };
     socket.send(JSON.stringify(msg));
 }
@@ -529,8 +532,7 @@ var currentPage = 0;
 sceneBrightsnessSliderElem.oninput = () => {
     sceneBrightsnessLabelElem.value = Math.max(1, parseInt(sceneBrightsnessSliderElem.value));
     sceneBrightsnessLabelElem.textContent = `Brightness: ${sceneBrightsnessLabelElem.value}`;
-    console.log('scene brightness', sceneBrightsnessLabelElem.value, 'scene setting', current_scene);
-    sendScene(current_scene);
+    sendBrightness(parseInt(sceneBrightsnessLabelElem.value));
 };
 
 
@@ -578,9 +580,8 @@ var connection = document.getElementById('connection');
 
 var uuid = localStorage.getItem('uuid');
 if (uuid == null) {
-
     let array = new Uint8Array(16);
-    self.crypto.getRandomValues(array);
+    crypto.getRandomValues(array);
     var uuid = '';
     for (let i = 0; i < 16; i++) {
         if (i == 4 || i == 6 || i == 8 || i == 10) {

@@ -1,6 +1,7 @@
 {
     "Randy Mode": {
-        "Living Room Bulbs": {"pattern": "warm", "val": 15}
+        "Living Room Bulbs": {"pattern": "warm", "val": 16},
+        "Living Room Strips": {"pattern": "warm", "val": 16}
     },
 
     "Halloween": {
