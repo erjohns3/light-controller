@@ -100,6 +100,7 @@ DEVICES = {
 STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in DEVICES.items() if 'strip' in name.lower()}
 MAC_TO_NAME = {mac_addr: name for name, mac_addr in STRIP_MAC_ADDRS.items()}
 ALL_ROOMS = set([the_dict['room'] for the_dict in DEVICES.values()])
+ROOMS_TO_DEVICES = {room: [name for name, the_dict in DEVICES.items() if the_dict['room'] == room] for room in ALL_ROOMS}
 ROOM_GROUPS = {
     'First Floor': ['Living Room', 'Anteroom', 'Closet', 'Entryway', 'Kitchen', 'Dining'],
     'Basement': ['Basement'],

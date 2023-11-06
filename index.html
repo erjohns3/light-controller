@@ -149,11 +149,10 @@ function socketInit() {
                 }
             }
         }
+        if (msg.brightness) {
+            sceneBrightsnessLabelElem.value = msg.brightness;
+        }
         if(msg.status){
-            if (msg.status.brightness) {
-                sceneBrightsnessLabelElem.value = msg.status.brightness
-            }
-
             for (var device_name in msg.status) {
                 deviceElems[device_name].update(msg.status[device_name]);
                 if(deviceOptionElems[deviceElems[device_name].model].device == device_name){
@@ -191,7 +190,8 @@ class DeviceItem extends HTMLElement {
         deviceListElem.appendChild(this);
     }
 
-    setPattern(){
+    setPattern(pattern){
+        this.pattern = pattern;
         let size = 20;
         let bokehCount = 40;
         
@@ -199,7 +199,11 @@ class DeviceItem extends HTMLElement {
         for(let i=0; i<bokehCount; i++){
             let x = (Math.random() * (100 + (size*2))) - size;
             let y = (Math.random() * (100 + (size*2))) - size;
-            let color = getColor(patterns[this.model][this.pattern], (i*0.1)%1);
+            
+            let color = "rgb(50, 50, 50)";
+            if (this.pattern) {
+                color = getColor(patterns[this.model][this.pattern], (i*0.1)%1);
+            }
             background += `radial-gradient(circle at ${x}% ${y}%, ${color}, transparent ${size}%)`;
             if(i<bokehCount-1){
                 background += ', ';
@@ -210,12 +214,8 @@ class DeviceItem extends HTMLElement {
     }
 
     update(next){
-        // console.log(this.name);
-        // console.log(next);
-
         if(this.pattern != next.pattern){
-            this.pattern = next.pattern;
-            this.setPattern();
+            this.setPattern(next.pattern);
         }
 
         if(this.val != next.val){
@@ -268,10 +268,10 @@ class DeviceOption extends HTMLElement {
         this.brightness = 50;
 
         this.brightnessSliderElem.oninput = () => {
-            this.brightnessSliderElem.value = Math.max(1, parseInt(this.brightnessSliderElem.value));
-            this.brightness = parseInt(this.brightnessSliderElem.value);
+            this.brightness = Math.max(1, parseInt(this.brightnessSliderElem.value));
+            this.brightnessSliderElem.value = this.brightness.toString();
             sendColor(this.device, this.pattern, this.brightness);
-            this.brightnessLabelElem.textContent = `Brightness: ${this.brightnessSliderElem.value}`;
+            this.brightnessLabelElem.textContent = `Brightness: ${this.brightness}`;
         };
 
         this.power = false;
@@ -317,7 +317,10 @@ class DeviceOption extends HTMLElement {
 
     setPattern(pattern){
         this.pattern = pattern;
-        this.color = getColor(patterns[this.model][this.pattern]);
+        let color = "rgb(50, 50, 50)";
+        if (this.pattern) {
+            color = getColor(patterns[this.model][this.pattern]);
+        }
         this.titleElem.style.color = this.color;
         this.powerElem.style.stroke = this.color;
         this.closeElem.style.color = this.color;
@@ -528,11 +531,13 @@ function pageScrolled() {
 };
 
 var currentPage = 0;
+var globalBrightness = 100;
 
 sceneBrightsnessSliderElem.oninput = () => {
-    sceneBrightsnessLabelElem.value = Math.max(1, parseInt(sceneBrightsnessSliderElem.value));
-    sceneBrightsnessLabelElem.textContent = `Brightness: ${sceneBrightsnessLabelElem.value}`;
-    sendBrightness(parseInt(sceneBrightsnessLabelElem.value));
+    globalBrightness = Math.max(1, parseInt(sceneBrightsnessSliderElem.value));
+    sceneBrightsnessSliderElem.value = globalBrightness.toString();
+    sceneBrightsnessLabelElem.textContent = `Brightness: ${globalBrightness}`;
+    sendBrightness(globalBrightness);
 };
 
 

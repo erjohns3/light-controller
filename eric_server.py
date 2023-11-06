@@ -79,48 +79,37 @@ def refresh_configs(first_run=False):
                 device_names = []
                 if pattern_target in devices.DEVICES:
                     device_names.append(pattern_target)
-                if pattern_target == 'All':
+                elif pattern_target == 'All':
                     device_names = list(devices.DEVICES.keys())
                 elif pattern_target == 'All Bulbs':
-                    device_names = [name for name in devices.DEVICES.keys() if 'bulb' in name.lower()]
+                    device_names = [name for name, device in devices.DEVICES.items() if device['model'] == 'daybetter']
                 elif pattern_target == 'All Strips':
-                    device_names = [name for name in devices.DEVICES.keys() if 'strip' in name.lower()]
+                    device_names = [name for name, device in devices.DEVICES.items() if device['model'] == 'strip']
                 else:
-                    potentials_1, potentials_2 = set(), set()
-                    if 'Strips' not in pattern_target:
-                        for name in devices.DEVICES:
-                            if 'bulb' in name.lower():
-                                potentials_1.add(name)
-                    if 'Bulbs' not in pattern_target:
-                        for name in devices.DEVICES.keys():
-                            if 'strip' in name.lower():
-                                potentials_1.add(name)
+                    potential_devices, potential_rooms = set(), set()
+                    for device_name, device in devices.DEVICES.items():
+                        if 'bulbs' not in pattern_target.lower() and device['model'] == 'strip':
+                            potential_devices.add(device_name)
+                        if 'strips' not in pattern_target.lower() and device['model'] == 'daybetter':
+                            potential_devices.add(device_name)
+    
                     for group_name, rooms in devices.ROOM_GROUPS.items():
                         if group_name in pattern_target:
                             for room in rooms:
-                                for name in devices.DEVICES:
-                                    if devices.DEVICES[name]['room'] == room:
-                                        potentials_2.add(name)
+                                for device_name in devices.ROOMS_TO_DEVICES[room]:
+                                    potential_rooms.add(device_name)
                     for room in devices.ALL_ROOMS:
                         if room in pattern_target:
-                            for name in devices.DEVICES:
-                                if devices.DEVICES[name]['room'] == room:
-                                    potentials_2.add(name)
-                    device_names = list(potentials_1.intersection(potentials_2))
-                    
+                            for device_name in devices.ROOMS_TO_DEVICES[room]:
+                                potential_rooms.add(device_name)
+                    device_names = list(potential_devices.intersection(potential_rooms))
+                    if len(device_names) == 0:
+                        print_red(f'Warning, no things found for {pattern_target=}, {potential_devices=}, {potential_rooms=}')
+                        exit()
                 scene.pop(pattern_target)
+
                 for device_name in device_names:
                     scene[device_name] = command
-            # print(f'new scene: {scene}')
-
-        # set all vals in scene to 100
-        for _scene_name, scene in new_scenes.items():
-            for _command_name, command in scene.items():
-                if 'pattern' in command:
-                    if 'val' not in command:
-                        command['val'] = 100
-                    if 'power' not in command:
-                        command['power'] = True
 
         wanted_new_scenes = {}
         for strip_or_bulb, actual_colors in new_colors.items():
@@ -142,12 +131,6 @@ def refresh_configs(first_run=False):
                     wanted_new_scenes[pattern_name] = 0
                 wanted_new_scenes[pattern_name] += 1
         
-        # print_red('BEFOREEEE')
-        # for model_colors in new_colors.values():
-        #     for color in model_colors.values():
-        #         print(f'color: {color}')
-        # exit()
-
         for pattern_name, num in wanted_new_scenes.items():
             if num == 2:
                 built_scene = {}
@@ -162,6 +145,22 @@ def refresh_configs(first_run=False):
                     if 'strip' in device_name.lower():
                         built_scene[device_name] = {"pattern": pattern_name}
                 new_scenes[f'All Strips {pattern_name}'] = built_scene
+
+        # set all vals in scene to 100
+        for _scene_name, scene in new_scenes.items():
+            for _command_name, command in scene.items():
+                if 'pattern' in command:
+                    if 'val' not in command:
+                        command['val'] = 100
+                    if 'power' not in command:
+                        command['power'] = True
+
+        # for scene_name, scene in reversed(list(new_scenes.items())):
+        #     print_green(f'Scene: {scene_name}')
+        #     for device_name, command in scene.items():
+        #         print(f'    {device_name}: {command}')
+        # exit()
+
         patterns = new_patterns
         scenes = new_scenes
         colors = new_colors
@@ -233,17 +232,26 @@ async def init_client(websocket, path):
         if 'commands' in msg:
             for device_name, command in msg['commands'].items():
                 apply_command(device_name, command)
-    
 
-async def broadcast_device_status(device_name):
-    message = { 'status': {device_name: current_state[device_name]} }
-    print(f'broadcasting device status: {message}')
-    await broadcast(sockets, json.dumps(message))
+broadcast_device_lock = threading.Lock()
+broadcast_device_status_queue = {}    
 
 
-async def broadcast_status():
-    message = { 'status': current_state }
-    await broadcast(sockets, json.dumps(message))
+async def broadcast_device_status_periodically():
+    global broadcast_device_status_queue
+    while True:
+        if broadcast_device_status_queue:
+            with broadcast_device_lock:
+                to_send = copy.deepcopy(broadcast_device_status_queue)
+                broadcast_device_status_queue = {}
+            print(f'broadcasting device status: {to_send}')
+            await broadcast(sockets, json.dumps({'status': to_send }))
+        await asyncio.sleep(.15)
+
+# async def broadcast_device_status(device_name):
+#     message = { 'status': {device_name: current_state[device_name]} }
+#     print(f'broadcasting device status: {message}')
+#     await broadcast(sockets, json.dumps(message))
 
 
 async def broadcast(sockets, msg):
@@ -253,9 +261,13 @@ async def broadcast(sockets, msg):
         except:
             print(f'socket send failed. socket: {socket}', flush=True)
 
+
+# if event_loop is not None:
+#     asyncio.run_coroutine_threadsafe(broadcast_device_status(device_name), event_loop)
 def broadcast_device_state_threaded(device_name):
-    if event_loop is not None:
-        asyncio.run_coroutine_threadsafe(broadcast_device_status(device_name), event_loop)
+    with broadcast_device_lock:
+        broadcast_device_status_queue[device_name] = current_state[device_name]
+
 
 def hsv_to_rgb(h, s, v):
     return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
@@ -302,17 +314,16 @@ def check_bulb(device_name):
 
 def strip_handler(device_name):
     current_state[device_name] = {
-        'pattern': 'UNKNOWN',
-        'val': 0,
+        'pattern': None,
+        'val': None,
         'power': None,
         'online': False,
     }
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
     device_events[device_name] = threading.Event()
 
-    broadcast_device_state_threaded(device_name)
-
     current_state[device_name]['online'] = bluetooth_helpers.connect_device(device_name)
+    broadcast_device_state_threaded(device_name)
 
     desired = desired_state[device_name]
     current = current_state[device_name]
@@ -371,9 +382,9 @@ def strip_handler(device_name):
 
 def bulb_handler(device_name, id, ip, key, version):
     current_state[device_name] = {
-        'pattern': 'white',
-        'val': 0,
-        'power': False,
+        'pattern': None,
+        'val': None,
+        'power': None,
         'online': False
     }
     device_events[device_name] = threading.Event()
@@ -389,6 +400,7 @@ def bulb_handler(device_name, id, ip, key, version):
         connection_retry_delay=0)
     
     if check_bulb(device_name):
+        print(f'bulb {device_name} - {current_state[device_name]} is online')
         broadcast_device_state_threaded(device_name)
 
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
@@ -470,5 +482,6 @@ if __name__ == '__main__':
         event_loop = asyncio.get_event_loop()
         websocket_server = await websockets.serve(init_client, '0.0.0.0', WEBSOCKET_PORT)
         asyncio.create_task(reload_configs_watcher())
+        asyncio.create_task(broadcast_device_status_periodically())
         await websocket_server.wait_closed()
     asyncio.run(start_async())
