@@ -62,9 +62,9 @@
 
 <script>
 
-var sceneBrightsnessLabelElem = document.getElementById('scene-brightness-label');
-var sceneBrightsnessSliderElem = document.getElementById('scene-brightness-slider');
-sceneBrightsnessSliderElem.value = 100;
+var sceneBrightnessLabelElem = document.getElementById('scene-brightness-label');
+var sceneBrightnessSliderElem = document.getElementById('scene-brightness-slider');
+sceneBrightnessSliderElem.value = 100;
 
 function socketInit() {
     console.log('socket init');
@@ -150,7 +150,8 @@ function socketInit() {
             }
         }
         if (msg.brightness) {
-            sceneBrightsnessLabelElem.value = msg.brightness;
+            sceneBrightnessSliderElem.value = msg.brightness.toString();
+            sceneBrightnessLabelElem.textContent = `Brightness: ${msg.brightness}`
         }
         if(msg.status){
             for (var device_name in msg.status) {
@@ -497,9 +498,9 @@ function sliderStart() {
 function sliderStop() {
     pageView.classList.remove('noscroll');
 }
-sceneBrightsnessSliderElem.addEventListener('touchstart', sliderStart, { passive: true });
-sceneBrightsnessSliderElem.addEventListener('touchend', sliderStop, { passive: true });
-sceneBrightsnessSliderElem.addEventListener('touchcancel', sliderStop, { passive: true });
+sceneBrightnessSliderElem.addEventListener('touchstart', sliderStart, { passive: true });
+sceneBrightnessSliderElem.addEventListener('touchend', sliderStop, { passive: true });
+sceneBrightnessSliderElem.addEventListener('touchcancel', sliderStop, { passive: true });
 
 
 var tabBar = document.getElementById('tab-bar');
@@ -533,10 +534,10 @@ function pageScrolled() {
 var currentPage = 0;
 var globalBrightness = 100;
 
-sceneBrightsnessSliderElem.oninput = () => {
-    globalBrightness = Math.max(1, parseInt(sceneBrightsnessSliderElem.value));
-    sceneBrightsnessSliderElem.value = globalBrightness.toString();
-    sceneBrightsnessLabelElem.textContent = `Brightness: ${globalBrightness}`;
+sceneBrightnessSliderElem.oninput = () => {
+    globalBrightness = Math.max(1, parseInt(sceneBrightnessSliderElem.value));
+    sceneBrightnessSliderElem.value = globalBrightness.toString();
+    sceneBrightnessLabelElem.textContent = `Brightness: ${globalBrightness}`;
     sendBrightness(globalBrightness);
 };
 

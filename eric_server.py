@@ -197,7 +197,7 @@ async def init_client(websocket, path):
             'scenes': scenes,
         },
         'status': current_state,
-        'brightness': brightness
+        'brightness': round(brightness * 100)
     }
     try:
         await websocket.send(json.dumps(message))
@@ -225,7 +225,8 @@ async def init_client(websocket, path):
                 device_events[device_name].set()
             # !TODO 
             # event_loop.call_soon(broadcast, sockets, json.dumps({'brightness': brightness}))
-        
+            event_loop.create_task(broadcast(sockets, json.dumps({'brightness': round(brightness * 100)})))
+
         if 'scene' in msg:
             apply_scene(msg['scene'])
 
@@ -247,11 +248,6 @@ async def broadcast_device_status_periodically():
             print(f'broadcasting device status: {to_send}')
             await broadcast(sockets, json.dumps({'status': to_send }))
         await asyncio.sleep(.15)
-
-# async def broadcast_device_status(device_name):
-#     message = { 'status': {device_name: current_state[device_name]} }
-#     print(f'broadcasting device status: {message}')
-#     await broadcast(sockets, json.dumps(message))
 
 
 async def broadcast(sockets, msg):
@@ -348,7 +344,6 @@ def strip_handler(device_name):
             pattern = patterns['strip'][desired['pattern']]
             print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
 
-            print(f'current["pattern"] = {current["pattern"]}, desired["pattern"] = {desired["pattern"]}')
             # !TODO need to somehow set the state object if becomes disconnected...
             total_val = desired['val'] * brightness
             if pattern['mode'] == 'static':
@@ -419,14 +414,15 @@ def bulb_handler(device_name, id, ip, key, version):
         elif not desired['power'] and current['power']:
             bulb.turn_off()
 
-        if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * brightness != current['val']):
-            pattern = patterns['daybetter'][desired['pattern']]
-            val = desired['val'] * brightness
-            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
-            if 'temperature' in pattern:
-                bulb.set_white(val*10, (pattern['temperature']-2500)//4)
-            else:
-                bulb.set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+        if desired['pattern'] is not None:
+            if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * brightness != current['val']):
+                pattern = patterns['daybetter'][desired['pattern']]
+                val = desired['val'] * brightness
+                print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+                if 'temperature' in pattern:
+                    bulb.set_white(val*10, (pattern['temperature']-2500)//4)
+                else:
+                    bulb.set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
 
         if check_bulb(device_name):
             broadcast_device_state_threaded(device_name)
