@@ -19,6 +19,9 @@
 <body tabindex='-1'>
     <template id='template-device-item'>
         <div class='device-name'></div>
+        <div class='device-pattern'></div>
+        <div class='device-val'></div>
+        <div class='device-power'></div>
     </template>
 
     <template id='template-device-option'>
@@ -49,21 +52,19 @@
             <div id='device-list'></div>
         </div>
         <div id='scenes-page'>
-            <div id='scene-box'>
                 <div id='scene-list'></div>
-            </div>
-            <input class='slider' id='scene-brightness-slider' type='range' min='0' max='100' step='5'>
-            <div id='scene-brightness-label'>Brightness: 100</div>
         </div>
     </div>
+    <input id='global-brightness-slider' class='slider' type='range' min='0' max='100' step='5'>
+    <div id='global-brightness-label'>Brightness: 100</div>
     <div id='connection'></div>
 
 </body>
 
 <script>
 
-var sceneBrightnessLabelElem = document.getElementById('scene-brightness-label');
-var sceneBrightnessSliderElem = document.getElementById('scene-brightness-slider');
+var sceneBrightnessLabelElem = document.getElementById('global-brightness-label');
+var sceneBrightnessSliderElem = document.getElementById('global-brightness-slider');
 sceneBrightnessSliderElem.value = 100;
 
 function socketInit() {
@@ -144,14 +145,15 @@ function socketInit() {
             for(var name in msg.config.scenes){
                 if(!scenes[name]){
                     scenes[name] = msg.config.scenes[name];
-                    console.log("INITING SCENE", name, "WITH", scenes[name])
                     sceneElems[name] = new SceneItem(name);
                 }
             }
         }
         if (msg.brightness) {
-            sceneBrightnessSliderElem.value = msg.brightness.toString();
-            sceneBrightnessLabelElem.textContent = `Brightness: ${msg.brightness}`
+            if(brightnessSliderActive){
+                sceneBrightnessSliderElem.value = msg.brightness.toString();
+                sceneBrightnessLabelElem.textContent = `Brightness: ${msg.brightness}`;
+            }
         }
         if(msg.status){
             for (var device_name in msg.status) {
@@ -172,14 +174,18 @@ class DeviceItem extends HTMLElement {
 
         this.name = name;
         this.model = devices[name].model;
-        this.pattern = '';
-        this.power = true;
-        this.val = 0;
+        this.pattern = null;
+        this.power = null;
+        this.val = null;
 
         this.online = true;
 
         this.nameElem = this.querySelector('.device-name');
         this.nameElem.textContent = this.name;
+
+        this.patternElem = this.querySelector('.device-pattern');
+        this.valElem = this.querySelector('.device-val');
+        this.powerElem = this.querySelector('.device-power');
 
         this.onclick = () => {
             event.stopPropagation();
@@ -193,49 +199,98 @@ class DeviceItem extends HTMLElement {
 
     setPattern(pattern){
         this.pattern = pattern;
-        let size = 20;
-        let bokehCount = 40;
+        this.patternElem.textContent = this.pattern;
         
-        let background = '';
-        for(let i=0; i<bokehCount; i++){
-            let x = (Math.random() * (100 + (size*2))) - size;
-            let y = (Math.random() * (100 + (size*2))) - size;
-            
-            let color = "rgb(50, 50, 50)";
-            if (this.pattern) {
-                color = getColor(patterns[this.model][this.pattern], (i*0.1)%1);
-            }
-            background += `radial-gradient(circle at ${x}% ${y}%, ${color}, transparent ${size}%)`;
-            if(i<bokehCount-1){
-                background += ', ';
-            }
-        }
+        let color = "rgb(50, 50, 50)";
 
-        this.style.backgroundImage = background;
+        if (this.pattern) {
+            color = getColor(patterns[this.model][this.pattern], this.val/100);
+        }
+        
+        // let size = 20;
+        // let bokehCount = 40;
+        // let background = '';
+        // for(let i=0; i<bokehCount; i++){
+        //     let x = (Math.random() * (100 + (size*2))) - size;
+        //     let y = (Math.random() * (100 + (size*2))) - size;
+            
+        //     let color = "rgb(50, 50, 50)";
+        //     if (this.pattern) {
+        //         color = getColor(patterns[this.model][this.pattern], (i*0.1)%1);
+        //     }
+        //     background += `radial-gradient(circle at ${x}% ${y}%, ${color}, transparent ${size}%)`;
+        //     if(i<bokehCount-1){
+        //         background += ', ';
+        //     }
+        // }
+        // this.style.backgroundImage = background;
+
+        
+    }
+
+    setVal(val){
+        this.val = val;
+        this.valElem.textContent = `${this.val}%`;
+    }
+
+    setPower(power){
+        this.power = power;
+        this.powerElem.textContent = ((this.power) ? 'On' : 'Off');
+    }
+
+    setOnline(online){
+        
     }
 
     update(next){
-        if(this.pattern != next.pattern){
-            this.setPattern(next.pattern);
+        console.log(this.name);
+        console.log(next);
+        for(let key in next){
+            this[key] = next[key];
         }
 
-        if(this.val != next.val){
-            this.val = next.val;
-        }
-
-        if(this.power != next.power){
-            this.power = next.power;
-        }
-
-        if(this.online != next.online){
-            this.online = next.online;
-
-            if(this.online){
-                this.classList.remove('gray');
+        if(this.online){
+            this.nameElem.color = 'white';
+            if(this.power){
+                if (this.pattern) {
+                    this.style.backgroundColor = getColor(patterns[this.model][this.pattern], 0.2 + this.val/125);
+                    this.style.borderColor = getColor(patterns[this.model][this.pattern]);
+                }else{
+                    this.style.backgroundColor = 'gray';
+                    this.style.borderColor = 'white';
+                }
             }else{
-                this.classList.add('gray');
+                this.style.backgroundColor = 'black';
+                this.style.borderColor = getColor(patterns[this.model][this.pattern]);
             }
+        }else{
+            this.nameElem.style.color = 'gray';
+            this.style.backgroundColor = 'black';
+            this.style.borderColor = 'gray';
         }
+
+        this.patternElem.textContent = `${this.pattern} ${this.val}% ${(this.power) ? 'On' : 'Off'}`;
+
+        // if(this.pattern != next.pattern){
+        //     this.setPattern(next.pattern);
+        // }
+
+        // if(this.val != next.val){
+        //     this.setVal(next.val);
+        // }
+
+        // if(this.power != next.power){
+        //     this.setPower(next.power);
+        // }
+
+        // if(this.online != next.online){
+        //     this.online = next.online;
+        //     if(this.online){
+        //         this.titleElem.color = 'white';
+        //     }else{
+        //         this.titleElem.color = 'gray';
+        //     }
+        // }
     }
 }
 customElements.define('device-item', DeviceItem);
@@ -249,7 +304,6 @@ class DeviceOption extends HTMLElement {
 
         this.model = model;
         this.device = '';
-        this.sliderActive = false;
 
         this.closeElem = this.querySelector('.close');
         this.closeElem.onclick = () => {
@@ -266,25 +320,36 @@ class DeviceOption extends HTMLElement {
 
         this.brightnessLabelElem = this.querySelector('.brightness-label');
         this.brightnessSliderElem = this.querySelector('.brightness-slider');
+        this.brightnessSliderActive = false;
         this.brightness = 50;
 
         this.brightnessSliderElem.oninput = () => {
-            this.brightness = Math.max(1, parseInt(this.brightnessSliderElem.value));
-            this.brightnessSliderElem.value = this.brightness.toString();
-            sendColor(this.device, this.pattern, this.brightness);
-            this.brightnessLabelElem.textContent = `Brightness: ${this.brightness}`;
+            let brightness = Math.max(1, parseInt(this.brightnessSliderElem.value));
+            this.brightnessSliderElem.value = brightness.toString();
+            sendColor(this.device, this.pattern, brightness);
+            this.brightnessLabelElem.textContent = `Brightness: ${brightness}`;
         };
 
-        this.power = false;
+        this.brightnessSliderElem.addEventListener('touchstart', this.sliderStart, { passive: true });
+        this.brightnessSliderElem.addEventListener('touchend', this.sliderStop, { passive: true });
+        this.brightnessSliderElem.addEventListener('touchcancel', this.sliderStop, { passive: true });
+
+        this.power = true;
         this.powerElem = this.querySelector('.power');
         this.powerElem.onclick = () => {
             // this.setPower(!this.power);
             sendPower(this.device, !this.power);
         };
 
-        this.color = '';
-
         document.body.appendChild(this);
+    }
+
+    sliderStart() {
+        this.brightnessSliderActive = true;
+    }
+
+    sliderStop() {
+        this.brightnessSliderActive = false;
     }
 
     addPattern(name){
@@ -318,19 +383,21 @@ class DeviceOption extends HTMLElement {
 
     setPattern(pattern){
         this.pattern = pattern;
+        console.log(pattern);
         let color = "rgb(50, 50, 50)";
         if (this.pattern) {
             color = getColor(patterns[this.model][this.pattern]);
         }
-        this.titleElem.style.color = this.color;
-        this.powerElem.style.stroke = this.color;
-        this.closeElem.style.color = this.color;
-        this.brightnessSliderElem.style.backgroundColor = this.color;
+        console.log(color);
+        this.titleElem.style.color = color;
+        this.powerElem.style.stroke = color;
+        this.closeElem.style.color = color;
+        this.brightnessSliderElem.style.backgroundColor = color;
     }
 
     setBrightness(brightness){
         this.brightness = brightness;
-        if(!this.sliderActive){
+        if(this.brightnessSliderActive){
             this.brightnessSliderElem.value = this.brightness;
             this.brightnessLabelElem.textContent = `Brightness: ${this.brightness}`;
         }
@@ -387,13 +454,13 @@ function getColor(pattern, val=1){
     if(pattern.temperature){
         var temperature = (pattern.temperature - 4500)/2000;
         if(temperature > 0){
-            return `rgb(${(255-temperature*50)*val}, ${255*val}, ${255*val})`;
+            return `rgb(${Math.round((255-temperature*50)*val)}, ${Math.round(255*val)}, ${Math.round(255*val)})`;
         }else{
-            return `rgb(${255*val}, ${(255+temperature*70)*val}, ${(255+temperature*140)*val})`;
+            return `rgb(${Math.round(255*val)}, ${Math.round((255+temperature*70)*val)}, ${Math.round((255+temperature*140)*val)})`;
         }
     }else{
         let rgb = hslToRgb(pattern.hue/360, pattern.sat/100, 0.5)
-        return `rgb(${rgb[0]*val}, ${rgb[1]*2*val}, ${rgb[2]*2*val})`;
+        return `rgb(${Math.min(255, Math.round(rgb[0]*val))}, ${Math.min(255, Math.round(rgb[1]*2*val))}, ${Math.min(255, Math.round(rgb[2]*2*val))})`;
     }
 }
 
@@ -440,7 +507,8 @@ function sendColor(device, pattern, val) {
         commands: {
             [device]: {
                 pattern: pattern,
-                val: val
+                val: val,
+                power: true
             }
         }
     };
@@ -456,10 +524,6 @@ function sendBrightness(brightness){
 }
 
 function sendScene(name) {
-    if (name == null) {
-        console.log('no scene currently');
-        return;
-    }
     let msg = {
         uuid: uuid,
         scene: name
@@ -493,11 +557,14 @@ var pageView = document.getElementById('page-view');
 
 function sliderStart() {
     pageView.classList.add('noscroll');
+    brightnessSliderActive = true;
 }
 
 function sliderStop() {
     pageView.classList.remove('noscroll');
+    brightnessSliderActive = false;
 }
+var brightnessSliderActive = false;
 sceneBrightnessSliderElem.addEventListener('touchstart', sliderStart, { passive: true });
 sceneBrightnessSliderElem.addEventListener('touchend', sliderStop, { passive: true });
 sceneBrightnessSliderElem.addEventListener('touchcancel', sliderStop, { passive: true });
@@ -618,13 +685,12 @@ body {
     height: 100svh;
     margin: 0;
     padding: 0;
-    touch-action: manipulation;
-    user-select: none;
+    /* touch-action: manipulation;
+    user-select: none; */
     font-family: 'Arial', sans-serif;
     font-size: 0;
     color: white;
     background-color: black;
-    overflow: hidden;
 }
 
 #header {
@@ -675,7 +741,7 @@ body {
 }
 
 #page-view {
-    height: 92svh;
+    height: 80svh;
     width: 100%;
     position: absolute;
     /* opacity: 0; */
@@ -723,16 +789,6 @@ body {
     scroll-snap-stop: always;
 }
 
-#scene-box {
-    position: absolute;
-    overflow-y: scroll;
-    top: 0%;
-    left: 0%;
-    height: 86%;
-    width: 100%;
-    padding: 0;
-}
-
 #scene-list {
     position: absolute;
     top: 0%;
@@ -767,15 +823,41 @@ device-item {
     border-radius: 1vh;
     margin: 2svmin;
     will-change: scale;
+    border: solid 1px;
 }
 
 .device-name {
     position: absolute;
-    width: 80%;
     height: 4svh;
-    top: 3svh;
+    top: 3vmin;
     left: 6%;
     font-size: 4svh;
+    text-shadow: 0 0 1vmin black;
+}
+
+.device-pattern {
+    position: absolute;
+    height: 2svh;
+    bottom: 3vmin;
+    left: 6%;
+    font-size: 2svh;
+    text-shadow: 0 0 1vmin black;
+}
+
+.device-val {
+    position: absolute;
+    height: 2svh;
+    bottom: 1svh;
+    left: 6%;
+    font-size: 2svh;
+}
+
+.device-power {
+    position: absolute;
+    height: 2svh;
+    bottom: 1svh;
+    left: 6%;
+    font-size: 2svh;
 }
 
 device-option {
@@ -799,7 +881,6 @@ device-option {
     top: 3svh;
     left: 6%;
     font-size: 4svh;
-    color: red;
     /* text-shadow: 0 0 3vh; */
     font-weight: bold;
 }
@@ -816,11 +897,12 @@ device-option {
 }
 
 .pattern-item{
-    display: inline-block;
+    display: inline-flex;
     font-size: 5vmin;
+    text-shadow: 0 0 1vmin black;
     height: 25vmin;
     /* line-height: 23vmin; */
-    vertical-align: text-top;
+    vertical-align: middle;
     text-align: center;
     width: 25vmin;
     /* font-weight: bold; */
@@ -833,6 +915,9 @@ device-option {
     /* box-shadow: 0 0 2vh 0vh, inset 0 0 5vh 0vh; */
     border-radius: 3vmin;
     will-change: scale;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
 }
 
 .close {
@@ -842,7 +927,6 @@ device-option {
     top: 3svh;
     right: 6%;
     text-align: center;
-    color: red;
     /* text-shadow: 0 0 1vh; */
     will-change: scale;
 }
@@ -874,7 +958,7 @@ device-option {
     left: 28%;
 }
 
-#scene-brightness-slider {
+#global-brightness-slider {
     position: absolute;
     -webkit-appearance: none;
     width: 80%;
@@ -888,9 +972,9 @@ device-option {
     /* background: linear-gradient(0.25turn, hsl(0deg 100% 50% / 0%), hsl(0deg 100% 50% / 100%)); */
 }
 
-#scene-brightness-label{
+#global-brightness-label{
     font-size: 4vmin;
-    bottom: 9svh;
+    bottom: 8svh;
     position: absolute;
     text-align: center;
     width: 100%

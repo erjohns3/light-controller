@@ -21,7 +21,7 @@ import devices
 this_file_directory = pathlib.Path(__file__).parent.absolute()
 sockets = []
 tuya_devices = {}
-brightness = 1
+global_brightness = 1
 
 class CustomWatcherHandler(FileSystemEventHandler):
     def on_modified(self, _event):
@@ -138,13 +138,17 @@ def refresh_configs(first_run=False):
                     built_scene[device_name] = {"pattern": pattern_name}
                 new_scenes[f'All {pattern_name}'] = built_scene
 
-        for strip_or_bulb, actual_colors in new_colors.items():
-            for pattern_name, val_dict in actual_colors.items():
-                built_scene = {}
-                for device_name in devices.DEVICES:
-                    if 'strip' in device_name.lower():
-                        built_scene[device_name] = {"pattern": pattern_name}
-                new_scenes[f'All Strips {pattern_name}'] = built_scene
+        for pattern_name, val_dict in new_colors['strip'].items():
+            built_scene = {}
+            for device_name in devices.STRIPS:
+                built_scene[device_name] = {"pattern": pattern_name}
+            new_scenes[f'All Strips {pattern_name}'] = built_scene
+
+        for pattern_name, val_dict in new_colors['daybetter'].items():
+            built_scene = {}
+            for device_name in devices.BULBS:
+                built_scene[device_name] = {"pattern": pattern_name}
+            new_scenes[f'All Bulbs {pattern_name}'] = built_scene
 
         # set all vals in scene to 100
         for _scene_name, scene in new_scenes.items():
@@ -187,7 +191,7 @@ def apply_scene(scene_name):
 
 
 async def init_client(websocket, path):
-    global brightness
+    global global_brightness
     sockets.append(websocket)
 
     message = {
@@ -197,7 +201,7 @@ async def init_client(websocket, path):
             'scenes': scenes,
         },
         'status': current_state,
-        'brightness': round(brightness * 100)
+        'brightness': round(global_brightness * 100)
     }
     try:
         await websocket.send(json.dumps(message))
@@ -220,12 +224,10 @@ async def init_client(websocket, path):
 
         print(f'message recieved: {msg}')
         if 'brightness' in msg:
-            brightness = msg['brightness'] / 100
+            global_brightness = msg['brightness'] / 100
             for device_name in devices.DEVICES:
                 device_events[device_name].set()
-            # !TODO 
             # event_loop.call_soon(broadcast, sockets, json.dumps({'brightness': brightness}))
-            event_loop.create_task(broadcast(sockets, json.dumps({'brightness': round(brightness * 100)})))
 
         if 'scene' in msg:
             apply_scene(msg['scene'])
@@ -237,8 +239,18 @@ async def init_client(websocket, path):
 broadcast_device_lock = threading.Lock()
 broadcast_device_status_queue = {}    
 
+async def broadcast_brightness_periodically():
+    sent_brightness = None
+    while True:
+        current_brightness = global_brightness
+        if current_brightness != sent_brightness:
+            sent_brightness = current_brightness
+            await broadcast(sockets, json.dumps({'brightness': round(sent_brightness * 100)}))
 
-async def broadcast_device_status_periodically():
+        await asyncio.sleep(0.5)
+
+
+async def broadcast_status_periodically():
     global broadcast_device_status_queue
     while True:
         if broadcast_device_status_queue:
@@ -247,7 +259,8 @@ async def broadcast_device_status_periodically():
                 broadcast_device_status_queue = {}
             print(f'broadcasting device status: {to_send}')
             await broadcast(sockets, json.dumps({'status': to_send }))
-        await asyncio.sleep(.15)
+            
+        await asyncio.sleep(0.1)
 
 
 async def broadcast(sockets, msg):
@@ -279,21 +292,27 @@ def check_bulb(device_name):
     next_state['online'] = 'is_on' in result
     if 'is_on' in result:        
         next_state['power'] = result['is_on']
-        if 'mode' in result:        
+        if 'mode' in result:
+            best_error = 10000
             if result['mode'] == 'white':
                 next_state['val'] = result['brightness'] / 10
                 temperature = result['colourtemp']*4 + 2500
                 for pattern_name in patterns['daybetter']:
                     if 'temperature' in patterns['daybetter'][pattern_name]:
-                        if temperature == patterns['daybetter'][pattern_name]['temperature']:
+                        curr_error = abs(temperature - patterns['daybetter'][pattern_name]['temperature'])
+                        if curr_error < best_error:
+                            best_error = curr_error
                             next_state['pattern'] = pattern_name
             else:
+                print(f'{device_name}: {result}')
                 hue = round(int(result['colour'][0:4], 16))
                 sat = round(int(result['colour'][4:8], 16) / 10)
                 next_state['val'] = round(int(result['colour'][8:12], 16) / 10)
                 for pattern_name in patterns['daybetter']:
                     if 'hue' in patterns['daybetter'][pattern_name]:
-                        if hue == patterns['daybetter'][pattern_name]['hue'] and sat == patterns['daybetter'][pattern_name]['sat']:
+                        curr_error = abs(hue - patterns['daybetter'][pattern_name]['hue']) + abs(sat - patterns['daybetter'][pattern_name]['sat'])
+                        if curr_error < best_error:
+                            best_error = curr_error
                             next_state['pattern'] = pattern_name
         else:
             print_yellow(f'Mode wasn\'t in result, raw result from tuya.state(): {result}')
@@ -311,8 +330,8 @@ def check_bulb(device_name):
 def strip_handler(device_name):
     current_state[device_name] = {
         'pattern': None,
-        'val': None,
-        'power': None,
+        'val': 100,
+        'power': True,
         'online': False,
     }
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
@@ -330,22 +349,13 @@ def strip_handler(device_name):
         event.clear()
 
         changed = False
-
-        if desired['power'] and not current['power']:
-            bluetooth_helpers.turn_on(device_name, retry_infinite=True)
-            current['power'] = True
-            changed = True
-        elif not desired['power'] and current['power']:
-            bluetooth_helpers.turn_off(device_name, retry_infinite=True)
-            current['power'] = False
-            changed = True
         
-        if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * brightness != current['val']):
+        if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
             pattern = patterns['strip'][desired['pattern']]
             print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
 
             # !TODO need to somehow set the state object if becomes disconnected...
-            total_val = desired['val'] * brightness
+            total_val = desired['val'] * global_brightness
             if pattern['mode'] == 'static':
                 h, s = pattern['hue'], pattern['sat']
                 r, g, b = hsv_to_rgb(h, s, total_val)
@@ -371,6 +381,15 @@ def strip_handler(device_name):
             current['val'] = total_val
             changed = True
 
+        if desired['power'] and not current['power']:
+            bluetooth_helpers.turn_on(device_name, retry_infinite=True)
+            current['power'] = True
+            changed = True
+        elif not desired['power'] and current['power']:
+            bluetooth_helpers.turn_off(device_name, retry_infinite=True)
+            current['power'] = False
+            changed = True
+
         if changed:
             broadcast_device_state_threaded(device_name)
 
@@ -378,8 +397,8 @@ def strip_handler(device_name):
 def bulb_handler(device_name, id, ip, key, version):
     current_state[device_name] = {
         'pattern': None,
-        'val': None,
-        'power': None,
+        'val': 100,
+        'power': True,
         'online': False
     }
     device_events[device_name] = threading.Event()
@@ -408,21 +427,21 @@ def bulb_handler(device_name, id, ip, key, version):
     while True:
         event.wait()
         event.clear()
-        
-        if desired['power'] and not current['power']:
-            bulb.turn_on()
-        elif not desired['power'] and current['power']:
-            bulb.turn_off()
 
         if desired['pattern'] is not None:
-            if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * brightness != current['val']):
+            if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
                 pattern = patterns['daybetter'][desired['pattern']]
-                val = desired['val'] * brightness
+                val = desired['val'] * global_brightness
                 print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
                 if 'temperature' in pattern:
                     bulb.set_white(val*10, (pattern['temperature']-2500)//4)
                 else:
                     bulb.set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+
+        if desired['power'] and not current['power']:
+            bulb.turn_on()
+        elif not desired['power'] and current['power']:
+            bulb.turn_off()
 
         if check_bulb(device_name):
             broadcast_device_state_threaded(device_name)
@@ -478,6 +497,7 @@ if __name__ == '__main__':
         event_loop = asyncio.get_event_loop()
         websocket_server = await websockets.serve(init_client, '0.0.0.0', WEBSOCKET_PORT)
         asyncio.create_task(reload_configs_watcher())
-        asyncio.create_task(broadcast_device_status_periodically())
+        asyncio.create_task(broadcast_status_periodically())
+        asyncio.create_task(broadcast_brightness_periodically())
         await websocket_server.wait_closed()
     asyncio.run(start_async())

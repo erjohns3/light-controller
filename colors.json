@@ -1,7 +1,7 @@
 {
     "daybetter": {
         "white": {
-            "temperature": 5000
+            "temperature": 5500
         },
         "warm": {
             "temperature": 2500
@@ -60,7 +60,7 @@
             "sat": 100
         },
         "orange": {
-            "hue": 10,
+            "hue": 13,
             "sat": 100
         },
         "yellow": {
@@ -73,6 +73,10 @@
         },
         "cyan": {
             "hue": 130,
+            "sat": 100
+        },
+        "seafoam": {
+            "hue": 160,
             "sat": 100
         },
         "blue": {

@@ -97,6 +97,9 @@ DEVICES = {
     # }, 
 }
 
+STRIPS = [name for name, the_dict in DEVICES.items() if 'strip' == the_dict['model']]
+BULBS = [name for name, the_dict in DEVICES.items() if 'daybetter' == the_dict['model']]
+
 STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in DEVICES.items() if 'strip' in name.lower()}
 MAC_TO_NAME = {mac_addr: name for name, mac_addr in STRIP_MAC_ADDRS.items()}
 ALL_ROOMS = set([the_dict['room'] for the_dict in DEVICES.values()])

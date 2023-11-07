@@ -8,6 +8,13 @@
             "colors": ["blue", ["pink", 0.1], ["pink", 0.1], ["pink", 0.1], ["pink", 0.1]]
         },
 
+        "cyan seafoam scroll": {
+            "mode": "scroll",
+            "speed": 1,
+            "colors": ["cyan", "cyan", "cyan", "cyan", "cyan", "seafoam"]
+        },
+
+        
         "blue pink scroll": {
             "mode": "scroll",
             "speed": 1,
