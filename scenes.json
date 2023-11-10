@@ -47,6 +47,11 @@
         "First Floor Bulbs": {"power": false}
     },
 
+    "Chill": { 
+        "First Floor Strips": {"pattern": "warm", "val": 100},
+        "First Floor Bulbs": {"pattern": "warm", "val": 30}
+    },
+
     "Projector": {
         "Living Room": {"power": false},
         "Anteroom": {"power": false}

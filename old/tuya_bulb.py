@@ -12,18 +12,14 @@ bulb = tinytuya.BulbDevice(
     local_key='***REMOVED***', 
     version=3.3)
 
-input('ready')
-
-bulb.set_white(1000,1000, nowait=True)
-
-bulb.turn_on()
-
 # time.sleep(0.1)
 
 # bulb.turn_off()
 
-# bulb.set_white(0,0, nowait=True)
+bulb.set_white(1000, 0)
+# bulb.set_hsv(0, 1, 1)
 
+print(bulb.state())
 
 def set_hsv(device, hsv):
 	commands = {'commands': [

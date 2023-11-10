@@ -19,9 +19,7 @@
 <body tabindex='-1'>
     <template id='template-device-item'>
         <div class='device-name'></div>
-        <div class='device-pattern'></div>
-        <div class='device-val'></div>
-        <div class='device-power'></div>
+        <div class='device-status'></div>
     </template>
 
     <template id='template-device-option'>
@@ -75,12 +73,12 @@ function socketInit() {
     socket.onopen = function () {
         console.log('socket open');
 
-        let query = {
-            uuid: uuid,
-            type: 'query',
-            agent: navigator.userAgent
-        };
-        socket.send(JSON.stringify(query));
+        // let query = {
+        //     uuid: uuid,
+        //     type: 'query',
+        //     agent: navigator.userAgent
+        // };
+        // socket.send(JSON.stringify(query));
 
         socketAttempts = 0;
 
@@ -150,7 +148,7 @@ function socketInit() {
             }
         }
         if (msg.brightness) {
-            if(brightnessSliderActive){
+            if(!brightnessSliderActive){
                 sceneBrightnessSliderElem.value = msg.brightness.toString();
                 sceneBrightnessLabelElem.textContent = `Brightness: ${msg.brightness}`;
             }
@@ -183,9 +181,7 @@ class DeviceItem extends HTMLElement {
         this.nameElem = this.querySelector('.device-name');
         this.nameElem.textContent = this.name;
 
-        this.patternElem = this.querySelector('.device-pattern');
-        this.valElem = this.querySelector('.device-val');
-        this.powerElem = this.querySelector('.device-power');
+        this.statusElem = this.querySelector('.device-status');
 
         this.onclick = () => {
             event.stopPropagation();
@@ -197,51 +193,6 @@ class DeviceItem extends HTMLElement {
         deviceListElem.appendChild(this);
     }
 
-    setPattern(pattern){
-        this.pattern = pattern;
-        this.patternElem.textContent = this.pattern;
-        
-        let color = "rgb(50, 50, 50)";
-
-        if (this.pattern) {
-            color = getColor(patterns[this.model][this.pattern], this.val/100);
-        }
-        
-        // let size = 20;
-        // let bokehCount = 40;
-        // let background = '';
-        // for(let i=0; i<bokehCount; i++){
-        //     let x = (Math.random() * (100 + (size*2))) - size;
-        //     let y = (Math.random() * (100 + (size*2))) - size;
-            
-        //     let color = "rgb(50, 50, 50)";
-        //     if (this.pattern) {
-        //         color = getColor(patterns[this.model][this.pattern], (i*0.1)%1);
-        //     }
-        //     background += `radial-gradient(circle at ${x}% ${y}%, ${color}, transparent ${size}%)`;
-        //     if(i<bokehCount-1){
-        //         background += ', ';
-        //     }
-        // }
-        // this.style.backgroundImage = background;
-
-        
-    }
-
-    setVal(val){
-        this.val = val;
-        this.valElem.textContent = `${this.val}%`;
-    }
-
-    setPower(power){
-        this.power = power;
-        this.powerElem.textContent = ((this.power) ? 'On' : 'Off');
-    }
-
-    setOnline(online){
-        
-    }
-
     update(next){
         console.log(this.name);
         console.log(next);
@@ -250,7 +201,8 @@ class DeviceItem extends HTMLElement {
         }
 
         if(this.online){
-            this.nameElem.color = 'white';
+            this.style.opacity = 1;
+            this.statusElem.textContent = `${this.pattern} ${Math.round(this.val)}% ${(this.power) ? 'On' : 'Off'}`;
             if(this.power){
                 if (this.pattern) {
                     this.style.backgroundColor = getColor(patterns[this.model][this.pattern], 0.2 + this.val/125);
@@ -261,36 +213,18 @@ class DeviceItem extends HTMLElement {
                 }
             }else{
                 this.style.backgroundColor = 'black';
-                this.style.borderColor = getColor(patterns[this.model][this.pattern]);
+                if (this.pattern) {
+                    this.style.borderColor = getColor(patterns[this.model][this.pattern]);
+                }else{
+                    this.style.borderColor = 'white';
+                }
             }
         }else{
-            this.nameElem.style.color = 'gray';
             this.style.backgroundColor = 'black';
-            this.style.borderColor = 'gray';
+            this.style.borderColor = 'white';
+            this.style.opacity = 0.25;
+            this.statusElem.textContent = `${this.pattern} ${Math.round(this.val)}% ${(this.power) ? 'On' : 'Off'} OFFLINE`;
         }
-
-        this.patternElem.textContent = `${this.pattern} ${this.val}% ${(this.power) ? 'On' : 'Off'}`;
-
-        // if(this.pattern != next.pattern){
-        //     this.setPattern(next.pattern);
-        // }
-
-        // if(this.val != next.val){
-        //     this.setVal(next.val);
-        // }
-
-        // if(this.power != next.power){
-        //     this.setPower(next.power);
-        // }
-
-        // if(this.online != next.online){
-        //     this.online = next.online;
-        //     if(this.online){
-        //         this.titleElem.color = 'white';
-        //     }else{
-        //         this.titleElem.color = 'gray';
-        //     }
-        // }
     }
 }
 customElements.define('device-item', DeviceItem);
@@ -321,12 +255,11 @@ class DeviceOption extends HTMLElement {
         this.brightnessLabelElem = this.querySelector('.brightness-label');
         this.brightnessSliderElem = this.querySelector('.brightness-slider');
         this.brightnessSliderActive = false;
-        this.brightness = 50;
 
         this.brightnessSliderElem.oninput = () => {
             let brightness = Math.max(1, parseInt(this.brightnessSliderElem.value));
             this.brightnessSliderElem.value = brightness.toString();
-            sendColor(this.device, this.pattern, brightness);
+            sendVal(this.device, brightness);
             this.brightnessLabelElem.textContent = `Brightness: ${brightness}`;
         };
 
@@ -364,7 +297,7 @@ class DeviceOption extends HTMLElement {
     }
 
     sendPattern(name){
-        sendColor(this.device, name, this.brightness);
+        sendPattern(this.device, name);
     }
 
     update(name){
@@ -376,8 +309,9 @@ class DeviceOption extends HTMLElement {
             this.setPower(deviceElems[name].power);
         }
 
-        if(this.brightness != deviceElems[name].val){
-            this.setBrightness(deviceElems[name].val)
+        let brightness = Math.round(deviceElems[name].val * 100 / globalBrightness);
+        if(this.brightness != brightness){
+            this.setBrightness(brightness);
         }
     }
 
@@ -397,7 +331,7 @@ class DeviceOption extends HTMLElement {
 
     setBrightness(brightness){
         this.brightness = brightness;
-        if(this.brightnessSliderActive){
+        if(!this.brightnessSliderActive){
             this.brightnessSliderElem.value = this.brightness;
             this.brightnessLabelElem.textContent = `Brightness: ${this.brightness}`;
         }
@@ -501,12 +435,24 @@ function sendPower(device, power) {
     socket.send(JSON.stringify(msg));
 }
 
-function sendColor(device, pattern, val) {
+function sendPattern(device, pattern) {
     let msg = {
         uuid: uuid,
         commands: {
             [device]: {
                 pattern: pattern,
+                power: true
+            }
+        }
+    };
+    socket.send(JSON.stringify(msg));
+}
+
+function sendVal(device, val) {
+    let msg = {
+        uuid: uuid,
+        commands: {
+            [device]: {
                 val: val,
                 power: true
             }
@@ -523,10 +469,10 @@ function sendBrightness(brightness){
     socket.send(JSON.stringify(msg));
 }
 
-function sendScene(name) {
+function sendScene(scene) {
     let msg = {
         uuid: uuid,
-        scene: name
+        scene: scene
     };
     socket.send(JSON.stringify(msg));
 }
@@ -835,29 +781,13 @@ device-item {
     text-shadow: 0 0 1vmin black;
 }
 
-.device-pattern {
+.device-status {
     position: absolute;
     height: 2svh;
     bottom: 3vmin;
     left: 6%;
     font-size: 2svh;
     text-shadow: 0 0 1vmin black;
-}
-
-.device-val {
-    position: absolute;
-    height: 2svh;
-    bottom: 1svh;
-    left: 6%;
-    font-size: 2svh;
-}
-
-.device-power {
-    position: absolute;
-    height: 2svh;
-    bottom: 1svh;
-    left: 6%;
-    font-size: 2svh;
 }
 
 device-option {

@@ -2,89 +2,98 @@ DEVICES = {
     'Living Left Bulb': {
         'room': 'Living Room',
         'model': 'daybetter',
+        'mac_addr': 'a0:92:08:8d:97:de'
     },
     'Living Right Bulb': {
         'room': 'Living Room',
         'model': 'daybetter',
-    },
-    'Living Right Strip': {
-        'room': 'Living Room',
-        'model': 'strip',
-        'mac_addr': 'BE:2D:BE:87:93:52',
+        'mac_addr': 'a0:92:08:8d:ae:99'
     },
     'Living Left Strip': {
         'room': 'Living Room',
         'model': 'strip',
-        'mac_addr': '03:28:49:6E:52:8E',
+        'mac_addr': '03:28:49:6E:52:8E'
+    },
+    'Living Right Strip': {
+        'room': 'Living Room',
+        'model': 'strip',
+        'mac_addr': 'BE:2D:BE:87:93:52'
     },
     'Anteroom Bulb': {
         'room': 'Anteroom',
         'model': 'daybetter',
+        'mac_addr': 'a0:92:08:8d:af:0f'
     },
     'Anteroom Strip': {
         'room': 'Anteroom',
         'model': 'strip',
-        'mac_addr': 'D7:E4:A9:41:8F:75',
+        'mac_addr': 'D7:E4:A9:41:8F:75'
     },
     'Closet Bulb': {
         'room': 'Closet',
         'model': 'daybetter',
+        'mac_addr': 'a0:92:08:8d:28:51'
     },
     'Entryway Bulb': {
         'room': 'Entryway',
         'model': 'daybetter',
+        'mac_addr': 'a0:92:08:8d:ab:19'
     },
     'Entryway Strip': {
         'room': 'Entryway',
         'model': 'strip',
-        'mac_addr': '0F:38:85:75:9F:D2',
+        'mac_addr': '0F:38:85:75:9F:D2'
     },
     'Kitchen Bulb': {
         'room': 'Kitchen',
         'model': 'daybetter',
+        'mac_addr': 'a0:92:08:8d:d9:a7'
     },
     'Kitchen Left Strip': {
         'room': 'Kitchen',
         'model': 'strip',
-        'mac_addr': '37:66:0E:1D:C0:F3',
+        'mac_addr': '37:66:0E:1D:C0:F3'
     },
     'Kitchen Right Strip': {
         'room': 'Kitchen',
         'model': 'strip',
-        'mac_addr': 'DA:83:30:56:0E:55',
+        'mac_addr': 'DA:83:30:56:0E:55'
     },
     'Kitchen Stove Strip': {
         'room': 'Kitchen',
         'model': 'strip',
-        'mac_addr': '3A:0E:2A:EB:C5:16',
+        'mac_addr': '3A:0E:2A:EB:C5:16'
     },
     'Kitchen Sink Strip': {
         'room': 'Kitchen',
         'model': 'strip',
-        'mac_addr': 'B9:11:BC:D2:78:E1',
+        'mac_addr': 'B9:11:BC:D2:78:E1'
     },
     'Dining Bulb': {
         'room': 'Dining',
         'model': 'daybetter',
-    },
-    'Dining Right Strip': {
-        'room': 'Dining',
-        'model': 'strip',
-        'mac_addr': '0D:9A:5F:FB:74:63',
+        'mac_addr': 'a0:92:08:8d:96:80'
     },
     'Dining Left Strip': {
         'room': 'Dining',
         'model': 'strip',
-        'mac_addr': '67:8D:9B:5E:25:6B',
+        'mac_addr': '67:8D:9B:5E:25:6B'
+    },
+    'Dining Right Strip': {
+        'room': 'Dining',
+        'model': 'strip',
+        'mac_addr': '0D:9A:5F:FB:74:63'
     },
     'Basement Steps Bulb': {
         'room': 'Basement',
         'model': 'daybetter',
+        'mac_addr': 'a0:92:08:8d:4a:b1'
     },
     'Basement Bulb': {
         'room': 'Basement',
         'model': 'daybetter',
-    },  
+        'mac_addr': 'a0:92:08:8d:87:ed'
+    },
     # 'Basement Front Strip': {
     #     'room': 'Basement',
     #     'model': 'strip',

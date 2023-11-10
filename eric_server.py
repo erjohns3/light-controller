@@ -51,14 +51,11 @@ async def reload_configs_watcher():
 
 
 def refresh_configs(first_run=False):
-    global patterns, scenes, colors, rebroadcast_config, tuya_devs, tuya_raws
+    global patterns, scenes, colors, rebroadcast_config, tuya_snaps
     try:
         if first_run:
-            with open(this_file_directory.joinpath('devices.json'), 'r') as f:
-                tuya_devs = json.loads(f.read())
-
-            with open(this_file_directory.joinpath('tuya-raw.json'), 'r') as f:
-                tuya_raws = json.loads(f.read())
+            with open(this_file_directory.joinpath('snapshot.json'), 'r') as f:
+                tuya_snaps = json.loads(f.read())
 
         with open(this_file_directory.joinpath('patterns.json'), 'r') as f:
             new_patterns = json.loads(f.read())
@@ -236,6 +233,14 @@ async def init_client(websocket, path):
             for device_name, command in msg['commands'].items():
                 apply_command(device_name, command)
 
+
+async def poll_devices():
+    while True:
+        await asyncio.sleep(10)
+        for device_name in devices.DEVICES:
+            device_events[device_name].set()
+
+
 broadcast_device_lock = threading.Lock()
 broadcast_device_status_queue = {}    
 
@@ -273,7 +278,7 @@ async def broadcast(sockets, msg):
 
 # if event_loop is not None:
 #     asyncio.run_coroutine_threadsafe(broadcast_device_status(device_name), event_loop)
-def broadcast_device_state_threaded(device_name):
+def queue_broadcast_device_state(device_name):
     with broadcast_device_lock:
         broadcast_device_status_queue[device_name] = current_state[device_name]
 
@@ -288,6 +293,13 @@ device_events = {}
 
 def check_bulb(device_name):
     result = tuya_devices[device_name].state()
+
+    # Entryway Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Device Unreachable'}
+    # Dining Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Device Unreachable'}
+
+    # Entryway Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Unable to Connect'}
+    # Dining Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Unable to Connect'}
+
     next_state = {}
     next_state['online'] = 'is_on' in result
     if 'is_on' in result:        
@@ -304,7 +316,6 @@ def check_bulb(device_name):
                             best_error = curr_error
                             next_state['pattern'] = pattern_name
             else:
-                print(f'{device_name}: {result}')
                 hue = round(int(result['colour'][0:4], 16))
                 sat = round(int(result['colour'][4:8], 16) / 10)
                 next_state['val'] = round(int(result['colour'][8:12], 16) / 10)
@@ -315,15 +326,24 @@ def check_bulb(device_name):
                             best_error = curr_error
                             next_state['pattern'] = pattern_name
         else:
-            print_yellow(f'Mode wasn\'t in result, raw result from tuya.state(): {result}')
+            print_yellow(f'{device_name} - mode wasn\'t in result, result: {result}')
     else:
-        print_yellow(f'is_on wasn\'t avaliable, result: {result}')
+        print_yellow(f'{device_name} - is_on wasn\'t avaliable, result: {result}')
     
     changed = False
     for key, val in next_state.items():
         if current_state[device_name][key] != val:
             current_state[device_name][key] = val
             changed = True
+
+    for key in desired_state[device_name]:
+        if desired_state[device_name][key] is None and current_state[device_name][key] is not None:
+            desired_state[device_name][key] = current_state[device_name][key]
+
+    if changed:
+        print(f'{device_name}:')
+        print(f'        {result}')
+        print(f'        {current_state[device_name]}')
     return changed
 
 
@@ -338,7 +358,7 @@ def strip_handler(device_name):
     device_events[device_name] = threading.Event()
 
     current_state[device_name]['online'] = bluetooth_helpers.connect_device(device_name)
-    broadcast_device_state_threaded(device_name)
+    queue_broadcast_device_state(device_name)
 
     desired = desired_state[device_name]
     current = current_state[device_name]
@@ -349,6 +369,7 @@ def strip_handler(device_name):
         event.clear()
 
         changed = False
+        sleep = 0
         
         if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
             pattern = patterns['strip'][desired['pattern']]
@@ -376,6 +397,7 @@ def strip_handler(device_name):
                     curr_colors.append(hsv_to_rgb(h, s, total_val))
                 if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=True):
                     continue
+                sleep = 0.03
 
             current['pattern'] = desired['pattern']
             current['val'] = total_val
@@ -391,60 +413,60 @@ def strip_handler(device_name):
             changed = True
 
         if changed:
-            broadcast_device_state_threaded(device_name)
+            queue_broadcast_device_state(device_name)
+
+        if sleep > 0:
+            time.sleep(sleep)
 
 
 def bulb_handler(device_name, id, ip, key, version):
     current_state[device_name] = {
         'pattern': None,
-        'val': 100,
-        'power': True,
+        'val': None,
+        'power': None,
         'online': False
     }
-    device_events[device_name] = threading.Event()
-    
-    tuya_devices[device_name] = tinytuya.BulbDevice(
-        dev_id=id,
-        address=ip,
-        local_key=key, 
-        version=version,
-        # persist=True,
-        connection_timeout=3,
-        connection_retry_limit=1,
-        connection_retry_delay=0)
-    
-    if check_bulb(device_name):
-        print(f'bulb {device_name} - {current_state[device_name]} is online')
-        broadcast_device_state_threaded(device_name)
-
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
+    device_events[device_name] = threading.Event()
 
-    bulb = tuya_devices[device_name]
     desired = desired_state[device_name]
     current = current_state[device_name]
     event = device_events[device_name]
+
+    event.set()
     
     while True:
         event.wait()
         event.clear()
 
-        if desired['pattern'] is not None:
-            if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
-                pattern = patterns['daybetter'][desired['pattern']]
-                val = desired['val'] * global_brightness
-                print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
-                if 'temperature' in pattern:
-                    bulb.set_white(val*10, (pattern['temperature']-2500)//4)
-                else:
-                    bulb.set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+        if not current['online']:
+            tuya_devices[device_name] = tinytuya.BulbDevice(
+                dev_id=id,
+                address=ip,
+                local_key=key, 
+                version=version,
+                # persist=True,
+                connection_timeout=5,
+                connection_retry_limit=1,
+                connection_retry_delay=0)
+            print(f'Reset - {device_name}, {id}, {ip}, {key}, {version}')
+
+        if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
+            pattern = patterns['daybetter'][desired['pattern']]
+            val = desired['val'] * global_brightness
+            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+            if 'temperature' in pattern:
+                tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
+            else:
+                tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
 
         if desired['power'] and not current['power']:
-            bulb.turn_on()
+            tuya_devices[device_name].turn_on()
         elif not desired['power'] and current['power']:
-            bulb.turn_off()
+            tuya_devices[device_name].turn_off()
 
         if check_bulb(device_name):
-            broadcast_device_state_threaded(device_name)
+            queue_broadcast_device_state(device_name)
 
 
 def signal_handler(sig, frame):
@@ -469,17 +491,11 @@ if __name__ == '__main__':
     print_blue('Spawning Strip threads...')
     for device_name, device in devices.DEVICES.items():
         if device['model'] == 'strip':
-            # continue
             threading.Thread(target=strip_handler, args=[device_name], daemon=True).start()
-
-    print_blue('Spawning Tuya threads...')
-    for raw in tuya_raws['result']:
-        device_name = raw['name']
-        if device_name in devices.DEVICES:
-            tuya_id = raw['id']
-            for dev in tuya_devs:
-                if dev['id'] == tuya_id:
-                    threading.Thread(target=bulb_handler, args=[device_name, dev['id'], dev['ip'], dev['key'], dev['version']], daemon=True).start()
+        else:
+            for snap in tuya_snaps['devices']:
+                if device['mac_addr'] == snap['mac']:
+                    threading.Thread(target=bulb_handler, args=[device_name, snap['id'], snap['ip'], snap['key'], snap['ver']], daemon=True).start()
                     break
 
     ######################################################
@@ -499,5 +515,6 @@ if __name__ == '__main__':
         asyncio.create_task(reload_configs_watcher())
         asyncio.create_task(broadcast_status_periodically())
         asyncio.create_task(broadcast_brightness_periodically())
+        asyncio.create_task(poll_devices())
         await websocket_server.wait_closed()
     asyncio.run(start_async())
