@@ -109,7 +109,7 @@ def update_status(device_name):
     val = status.get(device_name, {}).get('val', 10)
     power = status.get(device_name, {}).get('power', False)
     online = status.get(device_name, {}).get('pattern', False)
-    if devices.DEVICES[device_name]['model'] == 'daybetter':
+    if devices.DEVICES[device_name]['model'] == 'tuya':
         result = tuya_devices[device_name].state()
         if 'Error' in result:
             print_red(f'update_status: error in result: {result}')
@@ -155,7 +155,7 @@ def apply_pattern(device_name, pattern_name, val, retry_infinite=False):
     model = devices.DEVICES[device_name]['model']
 
     pattern = patterns[model][pattern_name]
-    if model == 'daybetter':
+    if model == 'tuya':
         if 'temperature' in pattern:
             result = tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
             if 'dps' in result:
@@ -203,7 +203,7 @@ def apply_pattern(device_name, pattern_name, val, retry_infinite=False):
 def ensure_power(device_name, wanted_power, retry_infinite=False):
     # print(f'ensure_power: {device_name} to {wanted_power}')
     model = devices.DEVICES[device_name]['model']
-    if model == 'daybetter':
+    if model == 'tuya':
         if wanted_power and not status[device_name]['power']:
             tuya_devices[device_name].turn_on()
         elif not wanted_power and status[device_name]['power']:

@@ -1,12 +1,12 @@
 DEVICES = {
     'Living Left Bulb': {
         'room': 'Living Room',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:97:de'
     },
     'Living Right Bulb': {
         'room': 'Living Room',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:ae:99'
     },
     'Living Left Strip': {
@@ -21,7 +21,7 @@ DEVICES = {
     },
     'Anteroom Bulb': {
         'room': 'Anteroom',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:af:0f'
     },
     'Anteroom Strip': {
@@ -31,12 +31,12 @@ DEVICES = {
     },
     'Closet Bulb': {
         'room': 'Closet',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:28:51'
     },
     'Entryway Bulb': {
         'room': 'Entryway',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:ab:19'
     },
     'Entryway Strip': {
@@ -44,9 +44,14 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': '0F:38:85:75:9F:D2'
     },
+    'Porch Bulb': {
+        'room': 'Entryway',
+        'model': 'kasa',
+        'ip': '192.168.86.82'
+    },
     'Kitchen Bulb': {
         'room': 'Kitchen',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:d9:a7'
     },
     'Kitchen Left Strip': {
@@ -71,7 +76,7 @@ DEVICES = {
     },
     'Dining Bulb': {
         'room': 'Dining',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:96:80'
     },
     'Dining Left Strip': {
@@ -86,28 +91,28 @@ DEVICES = {
     },
     'Basement Steps Bulb': {
         'room': 'Basement',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:4a:b1'
     },
     'Basement Bulb': {
         'room': 'Basement',
-        'model': 'daybetter',
+        'model': 'tuya',
         'mac_addr': 'a0:92:08:8d:87:ed'
     },
-    # 'Basement Front Strip': {
-    #     'room': 'Basement',
-    #     'model': 'strip',
-    #     'mac_addr': 'DC:7F:1F:81:C1:B7',
-    # },
-    # 'Basement Back Strip': {
-    #     'room': 'Basement',
-    #     'model': 'strip',
-    #     'mac_addr': '5A:06:01:CD:CF:C8',
-    # }, 
+    'Basement Front Strip': {
+        'room': 'Basement',
+        'model': 'strip',
+        'mac_addr': 'DC:7F:1F:81:C1:B7',
+    },
+    'Basement Back Strip': {
+        'room': 'Basement',
+        'model': 'strip',
+        'mac_addr': '5A:06:01:CD:CF:C8',
+    }, 
 }
 
 STRIPS = [name for name, the_dict in DEVICES.items() if 'strip' == the_dict['model']]
-BULBS = [name for name, the_dict in DEVICES.items() if 'daybetter' == the_dict['model']]
+BULBS = [name for name, the_dict in DEVICES.items() if 'tuya' == the_dict['model']]
 
 STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in DEVICES.items() if 'strip' in name.lower()}
 MAC_TO_NAME = {mac_addr: name for name, mac_addr in STRIP_MAC_ADDRS.items()}

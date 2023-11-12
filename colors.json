@@ -1,5 +1,5 @@
 {
-    "daybetter": {
+    "tuya": {
         "white": {
             "temperature": 5500
         },
@@ -8,6 +8,49 @@
         },
         "cool": {
             "temperature": 6500
+        },
+        "red": {
+            "hue": 0,
+            "sat": 100
+        },
+        "orange": {
+            "hue": 10,
+            "sat": 100
+        },
+        "green": {
+            "hue": 120,
+            "sat": 100
+        },
+        "cyan": {
+            "hue": 130,
+            "sat": 100
+        },
+        "blue": {
+            "hue": 240,
+            "sat": 100
+        },
+        "purple": {
+            "hue": 270,
+            "sat": 100
+        },
+        "magenta": {
+            "hue": 300,
+            "sat": 100
+        },
+        "pink": {
+            "hue": 345,
+            "sat": 100
+        }
+    },
+    "kasa": {
+        "white": {
+            "temperature": 5500
+        },
+        "warm": {
+            "temperature": 2500
+        },
+        "cool": {
+            "temperature": 9000
         },
         "red": {
             "hue": 0,

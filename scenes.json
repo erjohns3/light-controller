@@ -49,7 +49,7 @@
 
     "Chill": { 
         "First Floor Strips": {"pattern": "warm", "val": 100},
-        "First Floor Bulbs": {"pattern": "warm", "val": 30}
+        "First Floor Bulbs": {"pattern": "warm", "val": 1}
     },
 
     "Projector": {
