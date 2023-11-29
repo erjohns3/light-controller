@@ -1,0 +1,1066 @@
+{
+    "192.168.86.70": {
+        "system": {
+            "get_sysinfo": {
+                "sw_ver": "1.0.8 Build 221011 Rel.195515",
+                "hw_ver": "5.0",
+                "model": "HS103(US)",
+                "deviceId": "800645A22FE571E3955B5A2B73F12B871F11A185",
+                "oemId": "211C91F3C6FA93568D818524FE170CEC",
+                "hwId": "B25CBC5351DD892EA69AB42199F59E41",
+                "rssi": -44,
+                "latitude_i": -1879048193,
+                "longitude_i": -1879048193,
+                "alias": "Mary's Fan",
+                "status": "new",
+                "obd_src": "tplink",
+                "mic_type": "IOT.SMARTPLUGSWITCH",
+                "feature": "TIM",
+                "mac": "6C:5A:B0:5B:88:9B",
+                "updating": 0,
+                "led_off": 0,
+                "relay_state": 1,
+                "on_time": 20898,
+                "icon_hash": "",
+                "dev_name": "Smart Wi-Fi Plug Mini",
+                "active_mode": "schedule",
+                "next_action": {
+                    "type": 1,
+                    "id": "085CB8F030D9B8C3325121433653E1DA",
+                    "schd_sec": 79200,
+                    "action": 0
+                },
+                "err_code": 0
+            }
+        },
+        "schedule": {
+            "get_rules": {
+                "rule_list": [
+                    {
+                        "id": "085CB8F030D9B8C3325121433653E1DA",
+                        "name": "Schedule Rule",
+                        "enable": 1,
+                        "wday": [
+                            1,
+                            1,
+                            1,
+                            1,
+                            1,
+                            1,
+                            1
+                        ],
+                        "stime_opt": 0,
+                        "smin": 1320,
+                        "sact": 0,
+                        "eact": -1,
+                        "repeat": 1
+                    },
+                    {
+                        "id": "1AA0AD2D232C56E12525B01A21A3CD7C",
+                        "name": "Schedule Rule",
+                        "enable": 1,
+                        "wday": [
+                            1,
+                            1,
+                            1,
+                            1,
+                            1,
+                            1,
+                            1
+                        ],
+                        "stime_opt": 0,
+                        "smin": 840,
+                        "sact": 1,
+                        "eact": -1,
+                        "repeat": 1
+                    }
+                ],
+                "version": 2,
+                "enable": 1,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "type": 1,
+                "id": "085CB8F030D9B8C3325121433653E1DA",
+                "schd_time": 79200,
+                "action": 0,
+                "err_code": 0
+            },
+            "get_realtime": {
+                "err_code": -2,
+                "err_msg": "member not support"
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 6,
+                        "time": 450
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 7,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 8,
+                        "time": 405
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 9,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 10,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 11,
+                        "time": 277
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 12,
+                        "time": 430
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 13,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 14,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 15,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 16,
+                        "time": 479
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 17,
+                        "time": 387
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 18,
+                        "time": 318
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 19,
+                        "time": 45
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 20,
+                        "time": 324
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 21,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 22,
+                        "time": 119
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 23,
+                        "time": 65
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 24,
+                        "time": 1
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 25,
+                        "time": 181
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 26,
+                        "time": 455
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 27,
+                        "time": 104
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 28,
+                        "time": 353
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "time": 7753
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "anti_theft": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 0,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "err_code": -2,
+                "err_msg": "member not support"
+            }
+        },
+        "time": {
+            "get_time": {
+                "year": 2023,
+                "month": 11,
+                "mday": 28,
+                "hour": 21,
+                "min": 34,
+                "sec": 3,
+                "err_code": 0
+            },
+            "get_timezone": {
+                "index": 18,
+                "err_code": 0
+            }
+        },
+        "cnCloud": {
+            "get_info": {
+                "username": "***REMOVED***",
+                "server": "n-devs.tplinkcloud.com",
+                "binded": 1,
+                "cld_connection": 1,
+                "illegalType": 0,
+                "stopConnect": 0,
+                "tcspStatus": 1,
+                "fwDlPage": "",
+                "tcspInfo": "",
+                "fwNotifyType": -1,
+                "err_code": 0
+            }
+        }
+    },
+    "192.168.86.44": {
+        "system": {
+            "get_sysinfo": {
+                "sw_ver": "1.0.9 Build 230210 Rel.135933",
+                "hw_ver": "2.0",
+                "model": "KL125(US)",
+                "deviceId": "80128FAEE24A6A656B1DDCE9984747EB1F22B5D4",
+                "oemId": "8D0E6FB5030F771CEB8EFD81303FA7EF",
+                "hwId": "2E1063761D64B0988243FB36E857430B",
+                "rssi": -55,
+                "latitude_i": -1879048193,
+                "longitude_i": -1879048193,
+                "alias": "Basement Bedroom Left",
+                "status": "new",
+                "obd_src": "tplink",
+                "description": "Smart Wi-Fi LED Bulb with Color Changing",
+                "mic_type": "IOT.SMARTBULB",
+                "mic_mac": "6C5AB0E5E328",
+                "dev_state": "normal",
+                "is_factory": false,
+                "disco_ver": "1.0",
+                "ctrl_protocols": {
+                    "name": "Linkie",
+                    "version": "1.0"
+                },
+                "active_mode": "none",
+                "is_dimmable": 1,
+                "is_color": 1,
+                "is_variable_color_temp": 1,
+                "light_state": {
+                    "on_off": 0,
+                    "dft_on_state": {
+                        "mode": "normal",
+                        "hue": 0,
+                        "saturation": 0,
+                        "color_temp": 2500,
+                        "brightness": 1
+                    }
+                },
+                "preferred_state": [
+                    {
+                        "index": 0,
+                        "hue": 0,
+                        "saturation": 0,
+                        "color_temp": 2700,
+                        "brightness": 1
+                    },
+                    {
+                        "index": 1,
+                        "hue": 0,
+                        "saturation": 100,
+                        "color_temp": 0,
+                        "brightness": 100
+                    },
+                    {
+                        "index": 2,
+                        "hue": 120,
+                        "saturation": 100,
+                        "color_temp": 0,
+                        "brightness": 100
+                    },
+                    {
+                        "index": 3,
+                        "hue": 240,
+                        "saturation": 100,
+                        "color_temp": 0,
+                        "brightness": 100
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.schedule": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 1,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "type": -1,
+                "err_code": 0
+            },
+            "get_realtime": {
+                "err_code": -2000,
+                "err_msg": "member not support"
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 8,
+                        "time": 193
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 9,
+                        "time": 11
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 10,
+                        "time": 36
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 11,
+                        "time": 407
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 12,
+                        "time": 159
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 13,
+                        "time": 325
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 17,
+                        "time": 480
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 18,
+                        "time": 862
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 28,
+                        "time": 0
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "time": 2473
+                    },
+                    {
+                        "year": 2023,
+                        "month": 4,
+                        "time": 12838
+                    },
+                    {
+                        "year": 2023,
+                        "month": 5,
+                        "time": 2188
+                    },
+                    {
+                        "year": 2023,
+                        "month": 6,
+                        "time": 191
+                    },
+                    {
+                        "year": 2023,
+                        "month": 7,
+                        "time": 998
+                    },
+                    {
+                        "year": 2023,
+                        "month": 8,
+                        "time": 764
+                    },
+                    {
+                        "year": 2023,
+                        "month": 9,
+                        "time": 98
+                    },
+                    {
+                        "year": 2023,
+                        "month": 10,
+                        "time": 700
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.anti_theft": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 0,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "err_code": -2000,
+                "err_msg": "member not support"
+            }
+        },
+        "smartlife.iot.common.timesetting": {
+            "get_time": {
+                "year": 2023,
+                "month": 11,
+                "mday": 28,
+                "hour": 21,
+                "min": 34,
+                "sec": 4,
+                "err_code": 0
+            },
+            "get_timezone": {
+                "index": 18,
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.emeter": {
+            "get_realtime": {
+                "power_mw": 0,
+                "total_wh": 0,
+                "err_code": 0
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 8,
+                        "energy_wh": 34
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 9,
+                        "energy_wh": 2
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 10,
+                        "energy_wh": 3
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 11,
+                        "energy_wh": 12
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 12,
+                        "energy_wh": 5
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 13,
+                        "energy_wh": 9
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 17,
+                        "energy_wh": 14
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 18,
+                        "energy_wh": 13
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 28,
+                        "energy_wh": 0
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "energy_wh": 92
+                    },
+                    {
+                        "year": 2023,
+                        "month": 4,
+                        "energy_wh": 2304
+                    },
+                    {
+                        "year": 2023,
+                        "month": 5,
+                        "energy_wh": 389
+                    },
+                    {
+                        "year": 2023,
+                        "month": 6,
+                        "energy_wh": 32
+                    },
+                    {
+                        "year": 2023,
+                        "month": 7,
+                        "energy_wh": 65
+                    },
+                    {
+                        "year": 2023,
+                        "month": 8,
+                        "energy_wh": 47
+                    },
+                    {
+                        "year": 2023,
+                        "month": 9,
+                        "energy_wh": 4
+                    },
+                    {
+                        "year": 2023,
+                        "month": 10,
+                        "energy_wh": 20
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "countdown": {
+            "err_code": -2001,
+            "err_msg": "module not support"
+        },
+        "smartlife.iot.common.cloud": {
+            "get_info": {
+                "username": "***REMOVED***",
+                "server": "n-devs.tplinkcloud.com",
+                "binded": 1,
+                "cld_connection": 1,
+                "illegalType": 0,
+                "stopConnect": 0,
+                "tcspStatus": 1,
+                "fwDlPage": "",
+                "tcspInfo": "",
+                "fwNotifyType": -1,
+                "err_code": 0
+            }
+        }
+    },
+    "192.168.86.30": {
+        "system": {
+            "get_sysinfo": {
+                "sw_ver": "1.8.11 Build 191113 Rel.105336",
+                "hw_ver": "1.0",
+                "model": "KL130(US)",
+                "description": "Smart Wi-Fi LED Bulb with Color Changing",
+                "alias": "Door",
+                "mic_type": "IOT.SMARTBULB",
+                "dev_state": "normal",
+                "mic_mac": "B095753C5DBE",
+                "deviceId": "801284DF9F9F8087ABF8253BBDEAA9501CC742ED",
+                "oemId": "ECEF0F3973FD44972286224ACCDA255A",
+                "hwId": "111E35908497A05512E259BB76801E10",
+                "is_factory": false,
+                "disco_ver": "1.0",
+                "ctrl_protocols": {
+                    "name": "Linkie",
+                    "version": "1.0"
+                },
+                "light_state": {
+                    "on_off": 1,
+                    "mode": "normal",
+                    "hue": 240,
+                    "saturation": 100,
+                    "color_temp": 2500,
+                    "brightness": 100
+                },
+                "is_dimmable": 1,
+                "is_color": 1,
+                "is_variable_color_temp": 1,
+                "preferred_state": [
+                    {
+                        "index": 0,
+                        "hue": 0,
+                        "saturation": 0,
+                        "color_temp": 2700,
+                        "brightness": 50
+                    },
+                    {
+                        "index": 1,
+                        "hue": 0,
+                        "saturation": 75,
+                        "color_temp": 0,
+                        "brightness": 100
+                    },
+                    {
+                        "index": 2,
+                        "hue": 118,
+                        "saturation": 100,
+                        "color_temp": 0,
+                        "brightness": 100
+                    },
+                    {
+                        "index": 3,
+                        "hue": 240,
+                        "saturation": 75,
+                        "color_temp": 0,
+                        "brightness": 100
+                    }
+                ],
+                "rssi": -64,
+                "active_mode": "none",
+                "heapsize": 304256,
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.schedule": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 1,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "type": -1,
+                "err_code": 0
+            },
+            "get_realtime": {
+                "err_code": -2000,
+                "err_msg": "Method not support"
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 23,
+                        "time": 1171
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 24,
+                        "time": 271
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 25,
+                        "time": 5
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 1,
+                        "time": 1336
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 4,
+                        "time": 235
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 5,
+                        "time": 74
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 6,
+                        "time": 147
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 7,
+                        "time": 1393
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 9,
+                        "time": 130
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 10,
+                        "time": 1356
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 11,
+                        "time": 1434
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 12,
+                        "time": 1440
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 13,
+                        "time": 246
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 14,
+                        "time": 220
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 15,
+                        "time": 1411
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 16,
+                        "time": 1398
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 18,
+                        "time": 365
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 19,
+                        "time": 247
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 22,
+                        "time": 305
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 28,
+                        "time": 284
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2023,
+                        "month": 4,
+                        "time": 694
+                    },
+                    {
+                        "year": 2023,
+                        "month": 10,
+                        "time": 8488
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "time": 13468
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.anti_theft": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 0,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "err_code": -2000,
+                "err_msg": "Method not support"
+            }
+        },
+        "smartlife.iot.common.timesetting": {
+            "get_time": {
+                "year": 2023,
+                "month": 11,
+                "mday": 28,
+                "hour": 21,
+                "min": 34,
+                "sec": 4,
+                "err_code": 0
+            },
+            "get_timezone": {
+                "index": 18,
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.emeter": {
+            "get_realtime": {
+                "power_mw": 10800,
+                "err_code": 0
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 23,
+                        "energy_wh": 211
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 24,
+                        "energy_wh": 48
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 25,
+                        "energy_wh": 1
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 1,
+                        "energy_wh": 130
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 4,
+                        "energy_wh": 22
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 5,
+                        "energy_wh": 7
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 6,
+                        "energy_wh": 15
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 7,
+                        "energy_wh": 134
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 9,
+                        "energy_wh": 12
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 10,
+                        "energy_wh": 131
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 11,
+                        "energy_wh": 142
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 12,
+                        "energy_wh": 172
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 13,
+                        "energy_wh": 43
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 14,
+                        "energy_wh": 39
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 15,
+                        "energy_wh": 254
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 16,
+                        "energy_wh": 251
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 18,
+                        "energy_wh": 65
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 19,
+                        "energy_wh": 44
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 22,
+                        "energy_wh": 54
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "day": 28,
+                        "energy_wh": 51
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2023,
+                        "month": 4,
+                        "energy_wh": 124
+                    },
+                    {
+                        "year": 2023,
+                        "month": 10,
+                        "energy_wh": 1516
+                    },
+                    {
+                        "year": 2023,
+                        "month": 11,
+                        "energy_wh": 1826
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "countdown": {
+            "err_code": -2001,
+            "err_msg": "Module not support"
+        },
+        "smartlife.iot.common.cloud": {
+            "get_info": {
+                "username": "***REMOVED***",
+                "server": "n-devs.tplinkcloud.com",
+                "binded": 1,
+                "cld_connection": 1,
+                "illegalType": 0,
+                "tcspStatus": 1,
+                "fwDlPage": "",
+                "tcspInfo": "",
+                "stopConnect": 0,
+                "fwNotifyType": 0,
+                "err_code": 0
+            }
+        }
+    }
+}

@@ -2,12 +2,12 @@ DEVICES = {
     'Living Left Bulb': {
         'room': 'Living Room',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:97:de'
+        'mac': 'a0:92:08:8d:97:de'
     },
     'Living Right Bulb': {
         'room': 'Living Room',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:ae:99'
+        'mac': 'a0:92:08:8d:ae:99'
     },
     'Living Left Strip': {
         'room': 'Living Room',
@@ -22,7 +22,7 @@ DEVICES = {
     'Anteroom Bulb': {
         'room': 'Anteroom',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:af:0f'
+        'mac': 'a0:92:08:8d:af:0f'
     },
     'Anteroom Strip': {
         'room': 'Anteroom',
@@ -32,12 +32,12 @@ DEVICES = {
     'Closet Bulb': {
         'room': 'Closet',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:28:51'
+        'mac': 'a0:92:08:8d:28:51'
     },
     'Entryway Bulb': {
         'room': 'Entryway',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:ab:19'
+        'mac': 'a0:92:08:8d:ab:19'
     },
     'Entryway Strip': {
         'room': 'Entryway',
@@ -47,12 +47,12 @@ DEVICES = {
     'Porch Bulb': {
         'room': 'Entryway',
         'model': 'kasa',
-        'ip': '192.168.86.82'
+        'mac': 'B095753C5DBE'
     },
     'Kitchen Bulb': {
         'room': 'Kitchen',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:d9:a7'
+        'mac': 'a0:92:08:8d:d9:a7'
     },
     'Kitchen Left Strip': {
         'room': 'Kitchen',
@@ -77,7 +77,7 @@ DEVICES = {
     'Dining Bulb': {
         'room': 'Dining',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:96:80'
+        'mac': 'a0:92:08:8d:96:80'
     },
     'Dining Left Strip': {
         'room': 'Dining',
@@ -92,12 +92,12 @@ DEVICES = {
     'Basement Steps Bulb': {
         'room': 'Basement',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:4a:b1'
+        'mac': 'a0:92:08:8d:4a:b1'
     },
     'Basement Bulb': {
         'room': 'Basement',
         'model': 'tuya',
-        'mac_addr': 'a0:92:08:8d:87:ed'
+        'mac': 'a0:92:08:8d:87:ed'
     },
     'Basement Front Strip': {
         'room': 'Basement',

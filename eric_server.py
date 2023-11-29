@@ -7,6 +7,7 @@ import colorsys
 import signal
 import sys
 import copy
+import socket
 
 import websockets
 import tinytuya
@@ -53,18 +54,35 @@ async def reload_configs_watcher():
 
 
 def refresh_configs(first_run=False):
-    global patterns, scenes, colors, rebroadcast_config, tuya_snaps
+    global patterns, scenes, colors, rebroadcast_config
     try:
-        if first_run:
-            with open(this_file_directory.joinpath('snapshot.json'), 'r') as f:
-                tuya_snaps = json.loads(f.read())
-
+        with open(this_file_directory.joinpath('snapshot.json'), 'r') as f:
+            tuya_info = json.loads(f.read())
+        with open(this_file_directory.joinpath('kasa_info.json'), 'r') as f:
+            kasa_info = json.loads(f.read())
         with open(this_file_directory.joinpath('patterns.json'), 'r') as f:
             new_patterns = json.loads(f.read())
         with open(this_file_directory.joinpath('scenes.json'), 'r') as f:
             new_scenes = json.loads(f.read())
         with open(this_file_directory.joinpath('colors.json'), 'r') as f:
             new_colors = json.loads(f.read())
+
+        for device_name, device in devices.DEVICES.items():
+            if device['model'] == 'tuya':
+                for info in tuya_info['devices']:
+                    if device['mac'] == info['mac']:
+                        device['id'] = info['id']
+                        device['ip'] = info['ip']
+                        device['key'] = info['key']
+                        device['ver'] = info['ver']
+            elif device['model'] == 'kasa':
+                for ip in kasa_info:
+                    if 'mic_mac' in kasa_info[ip]['system']['get_sysinfo']:
+                        if device['mac'] == kasa_info[ip]['system']['get_sysinfo']['mic_mac']:
+                            device['ip'] = ip
+                    if 'mac' in kasa_info[ip]['system']['get_sysinfo']:
+                        if device['mac'] == kasa_info[ip]['system']['get_sysinfo']['mac']:
+                            device['ip'] = ip
 
         for model_patterns in new_patterns.values():
             for pattern_name, pattern in model_patterns.items():
@@ -468,7 +486,7 @@ def strip_handler(device_name):
             time.sleep(sleep)
 
 
-def tuya_handler(device_name, id, ip, key, version):
+def tuya_handler(device_name):
     current_state[device_name] = {
         'pattern': None,
         'val': None,
@@ -483,6 +501,8 @@ def tuya_handler(device_name, id, ip, key, version):
     event = device_events[device_name]
 
     event.set()
+
+    device = devices.DEVICES[device_name]
     
     while True:
         event.wait()
@@ -490,15 +510,14 @@ def tuya_handler(device_name, id, ip, key, version):
 
         if not current['online']:
             tuya_devices[device_name] = tinytuya.BulbDevice(
-                dev_id=id,
-                address=ip,
-                local_key=key, 
-                version=version,
+                dev_id=device['id'],
+                address=device['ip'],
+                local_key=device['key'], 
+                version=device['ver'],
                 # persist=True,
                 connection_timeout=5,
                 connection_retry_limit=1,
                 connection_retry_delay=0)
-            print(f'Reset - {device_name}, {id}, {ip}, {key}, {version}')
 
         if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
             pattern = patterns['tuya'][desired['pattern']]
@@ -518,7 +537,7 @@ def tuya_handler(device_name, id, ip, key, version):
             queue_broadcast_device_state(device_name)
 
 
-async def kasa_handler(device_name, ip):
+async def kasa_handler(device_name):
     current_state[device_name] = {
         'pattern': None,
         'val': None,
@@ -539,13 +558,12 @@ async def kasa_handler(device_name, ip):
         event.clear()
 
         if not current['online']:
-            kasa_devices[device_name] = kasa.SmartBulb(ip)
-            print(f'Reset - {device_name}, {ip}')
+            kasa_devices[device_name] = kasa.SmartBulb(devices.DEVICES[device_name]['ip'])
 
         if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
             pattern = patterns['tuya'][desired['pattern']]
-            val = desired['val'] * global_brightness
-            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+            val = round(desired['val'] * global_brightness)
+            print_blue(f'changing - {device_name}: {current} -> {desired}')
             if 'temperature' in pattern:
                 await kasa_devices[device_name].set_color_temp(pattern['temperature'], brightness=val)
             else:
@@ -581,7 +599,7 @@ if __name__ == '__main__':
 
     ######################################################
 
-    local_ip = '192.168.86.84'
+    local_ip = socket.gethostbyname(socket.gethostname())
     HTTP_PORT = 6100
     WEBSOCKET_PORT = 6101
     def http_server():
@@ -601,13 +619,10 @@ if __name__ == '__main__':
                 threading.Thread(target=strip_handler, args=[device_name], daemon=True).start()
             elif device['model'] == 'tuya':
                 # continue
-                for snap in tuya_snaps['devices']:
-                    if device['mac_addr'] == snap['mac']:
-                        threading.Thread(target=tuya_handler, args=[device_name, snap['id'], snap['ip'], snap['key'], snap['ver']], daemon=True).start()
-                        break
+                threading.Thread(target=tuya_handler, args=[device_name], daemon=True).start()
             elif device['model'] == 'kasa':
                 # continue
-                asyncio.create_task(kasa_handler(device_name, device['ip']))
+                asyncio.create_task(kasa_handler(device_name))
 
         asyncio.create_task(reload_configs_watcher())
         asyncio.create_task(broadcast_status_periodically())

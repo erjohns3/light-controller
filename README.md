@@ -1,3 +1,7 @@
+# scan for bulb IP changes, might want to set static IPs
+python -m tinytuya wizard
+kasa --json > kasa_info.json
+
 # guy who reverse engineered
 https://habr.com/ru/articles/722412/
     public static void sendColor(DataManager dataManager, int i) { 

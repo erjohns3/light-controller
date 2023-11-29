@@ -4,6 +4,35 @@
         "Living Room Strips": {"pattern": "warm", "val": 16}
     },
 
+    
+
+    "Night Chill": { 
+        "First Floor Strips": {"pattern": "warm", "val": 30},
+        "First Floor Bulbs": {"power": false}
+    },
+
+    "Chill": { 
+        "First Floor Strips": {"pattern": "warm", "val": 100},
+        "First Floor Bulbs": {"pattern": "warm", "val": 1}
+    },
+
+    "Projector": {
+        "Living Room": {"power": false},
+        "Anteroom": {"power": false}
+    },
+
+    "Basement Chill": {
+        "Basement Strips": {"pattern": "warm", "val": 100},
+        "Basement Bulb": {"pattern": "warm", "val": 1},
+        "Basement Steps Bulb": {"pattern": "warm", "val": 1}
+    },
+
+    "Basement Movie": {
+        "Basement Strips": {"pattern": "warm", "val": 10},
+        "Basement Bulb": {"power": false},
+        "Basement Steps Bulb": {"pattern": "warm", "val": 1}
+    },
+
     "Halloween": {
         "Living Room Strips": {"pattern": "orange green scroll"},
         "Living Room Bulbs": {"pattern": "orange"},
@@ -40,21 +69,6 @@
 
         "Dining Strips": {"pattern": "blue green scroll"},
         "Dining Bulb": {"pattern": "green", "val": 50}
-    },
-
-    "Night Chill": { 
-        "First Floor Strips": {"pattern": "warm", "val": 30},
-        "First Floor Bulbs": {"power": false}
-    },
-
-    "Chill": { 
-        "First Floor Strips": {"pattern": "warm", "val": 100},
-        "First Floor Bulbs": {"pattern": "warm", "val": 1}
-    },
-
-    "Projector": {
-        "Living Room": {"power": false},
-        "Anteroom": {"power": false}
     },
 
     "All Max": { "All": {"pattern": "white", "val": 100} },
