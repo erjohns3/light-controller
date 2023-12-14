@@ -26,6 +26,9 @@ tuya_devices = {}
 kasa_devices = {}
 global_brightness = 1
 
+with open(this_file_directory.joinpath('state.json'), 'r') as f:
+    current_state = json.loads(f.read())
+
 class CustomWatcherHandler(FileSystemEventHandler):
     def on_modified(self, _event):
         refresh_configs()
@@ -49,8 +52,6 @@ async def reload_configs_watcher():
             rebroadcast_config = False
             await broadcast(sockets, json.dumps(message))
         await asyncio.sleep(1)
-
-
 
 
 def refresh_configs(first_run=False):
@@ -255,10 +256,11 @@ async def init_client(websocket, path):
 
 
 async def poll_devices():
+    sleep_time = 10 / len(devices.DEVICES)
     while True:
-        await asyncio.sleep(10)
         for device_name in devices.DEVICES:
             device_events[device_name].set()
+            await asyncio.sleep(sleep_time)
 
 
 broadcast_device_lock = threading.Lock()
@@ -306,8 +308,6 @@ def queue_broadcast_device_state(device_name):
 def hsv_to_rgb(h, s, v):
     return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
 
-
-current_state = {}
 desired_state = {}
 device_events = {}
 
@@ -415,12 +415,13 @@ async def check_kasa(device_name):
 
 
 def strip_handler(device_name):
-    current_state[device_name] = {
-        'pattern': None,
-        'val': 100,
-        'power': True,
-        'online': False,
-    }
+    if device_name not in current_state:
+        current_state[device_name] = {
+            'pattern': None,
+            'val': 100,
+            'power': True,
+            'online': False,
+        }
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
     device_events[device_name] = threading.Event()
 
@@ -430,10 +431,15 @@ def strip_handler(device_name):
     desired = desired_state[device_name]
     current = current_state[device_name]
     event = device_events[device_name]
+
+    num = 0
     
     while True:
         event.wait()
         event.clear()
+
+        if num % 30 == 0:
+            current['val'] = -1
 
         changed = False
         sleep = 0
@@ -484,6 +490,8 @@ def strip_handler(device_name):
 
         if sleep > 0:
             time.sleep(sleep)
+        
+        num += 1
 
 
 def tuya_handler(device_name):
@@ -580,6 +588,8 @@ async def kasa_handler(device_name):
 
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
+    with open(this_file_directory.joinpath('state.json'), 'w') as f:
+        json.dump(current_state, f, indent=4)
     bluetooth_helpers.disconnect_all()
     try:
         observer.stop()
