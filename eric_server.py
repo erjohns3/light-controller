@@ -438,8 +438,8 @@ def strip_handler(device_name):
         event.wait()
         event.clear()
 
-        if num % 30 == 0:
-            current['val'] = -1
+        # if num % 12 == 0:
+        #     current['val'] = -1
 
         changed = False
         sleep = 0
