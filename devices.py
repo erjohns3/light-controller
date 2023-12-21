@@ -89,7 +89,7 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': '0D:9A:5F:FB:74:63'
     },
-    'Basement Steps Bulb': {
+    'Basement Stairs Bulb': {
         'room': 'Basement',
         'model': 'tuya',
         'mac': 'a0:92:08:8d:4a:b1'
