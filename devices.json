@@ -1,18 +1,17 @@
 [
     {
-        "name": "Entryway",
-        "id": "ebec4c6a743d43ded5wsja",
+        "name": "Fairy Lights  2",
+        "id": "eb3fb90fc72817649etfyo",
         "key": "***REMOVED***",
-        "mac": "a0:92:08:8d:ab:19",
-        "uuid": "840605a3a3375604",
-        "sn": "ZM0731803M0235C",
+        "mac": "10:d5:61:2f:5f:4c",
+        "uuid": "8126971c1e4f22e3",
         "category": "dj",
-        "product_name": "120V A60 9W SMART BULB",
-        "product_id": "uuyc3x6l7gusczhb",
+        "product_name": "Fairy Lights ",
+        "product_id": "ycs9il26t97qdn7v",
         "biz_type": 0,
-        "model": "",
+        "model": "MSL8",
         "sub": false,
-        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
+        "icon": "https://images.tuyaus.com/smart/icon/ay1488250737181CTA8y/5468703b90fa1a8db1760eb174e21084.png",
         "mapping": {
             "20": {
                 "code": "switch_led",
@@ -24,31 +23,10 @@
                 "type": "Enum",
                 "values": {
                     "range": [
-                        "white",
                         "colour",
                         "scene",
                         "music"
                     ]
-                }
-            },
-            "22": {
-                "code": "bright_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 10,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "23": {
-                "code": "temp_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 0,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
                 }
             },
             "24": {
@@ -156,106 +134,10 @@
                     "scale": 0,
                     "step": 1
                 }
-            },
-            "27": {
-                "code": "music_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
-            },
-            "28": {
-                "code": "control_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
             }
         },
-        "ip": "192.168.86.25",
-        "version": "3.3"
+        "ip": "",
+        "version": ""
     },
     {
         "name": "Dining Bulb",
@@ -512,781 +394,7 @@
                 }
             }
         },
-        "ip": "192.168.86.78",
-        "version": "3.3"
-    },
-    {
-        "name": "Living Right Bulb",
-        "id": "eba0290f3410cdd19csl4f",
-        "key": "***REMOVED***",
-        "mac": "a0:92:08:8d:ae:99",
-        "uuid": "d58d3775674e1574",
-        "sn": "ZM0731803M02482",
-        "category": "dj",
-        "product_name": "120V A60 9W SMART BULB",
-        "product_id": "uuyc3x6l7gusczhb",
-        "biz_type": 0,
-        "model": "",
-        "sub": false,
-        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
-        "mapping": {
-            "20": {
-                "code": "switch_led",
-                "type": "Boolean",
-                "values": {}
-            },
-            "21": {
-                "code": "work_mode",
-                "type": "Enum",
-                "values": {
-                    "range": [
-                        "white",
-                        "colour",
-                        "scene",
-                        "music"
-                    ]
-                }
-            },
-            "22": {
-                "code": "bright_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 10,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "23": {
-                "code": "temp_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 0,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "24": {
-                "code": "colour_data_v2",
-                "type": "Json",
-                "raw_values": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
-                "values": {
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    }
-                }
-            },
-            "25": {
-                "code": "scene_data_v2",
-                "type": "Json",
-                "raw_values": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
-                "values": {
-                    "scene_num": {
-                        "min": 1,
-                        "scale": 0,
-                        "max": 8,
-                        "step": 1
-                    },
-                    "scene_units": {
-                        "unit_change_mode": {
-                            "range": [
-                                "static",
-                                "jump",
-                                "gradient"
-                            ]
-                        },
-                        "unit_switch_duration": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 100,
-                            "step": 1
-                        },
-                        "unit_gradient_duration": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 100,
-                            "step": 1
-                        },
-                        "bright": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "temperature": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "h": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 360,
-                            "step": 1
-                        },
-                        "s": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "v": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 1000,
-                            "step": 1
-                        }
-                    }
-                }
-            },
-            "26": {
-                "code": "countdown_1",
-                "type": "Integer",
-                "values": {
-                    "unit": "s",
-                    "min": 0,
-                    "max": 86400,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "27": {
-                "code": "music_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
-            },
-            "28": {
-                "code": "control_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
-            }
-        },
-        "ip": "192.168.86.57",
-        "version": "3.3"
-    },
-    {
-        "name": "Living Left Bulb",
-        "id": "eb69953d86f6995cc1qwif",
-        "key": "***REMOVED***",
-        "mac": "a0:92:08:8d:97:de",
-        "uuid": "a9ac33325e76866b",
-        "sn": "ZM0731803M00ADF",
-        "category": "dj",
-        "product_name": "120V A60 9W SMART BULB",
-        "product_id": "uuyc3x6l7gusczhb",
-        "biz_type": 0,
-        "model": "",
-        "sub": false,
-        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
-        "mapping": {
-            "20": {
-                "code": "switch_led",
-                "type": "Boolean",
-                "values": {}
-            },
-            "21": {
-                "code": "work_mode",
-                "type": "Enum",
-                "values": {
-                    "range": [
-                        "white",
-                        "colour",
-                        "scene",
-                        "music"
-                    ]
-                }
-            },
-            "22": {
-                "code": "bright_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 10,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "23": {
-                "code": "temp_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 0,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "24": {
-                "code": "colour_data_v2",
-                "type": "Json",
-                "raw_values": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
-                "values": {
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    }
-                }
-            },
-            "25": {
-                "code": "scene_data_v2",
-                "type": "Json",
-                "raw_values": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
-                "values": {
-                    "scene_num": {
-                        "min": 1,
-                        "scale": 0,
-                        "max": 8,
-                        "step": 1
-                    },
-                    "scene_units": {
-                        "unit_change_mode": {
-                            "range": [
-                                "static",
-                                "jump",
-                                "gradient"
-                            ]
-                        },
-                        "unit_switch_duration": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 100,
-                            "step": 1
-                        },
-                        "unit_gradient_duration": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 100,
-                            "step": 1
-                        },
-                        "bright": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "temperature": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "h": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 360,
-                            "step": 1
-                        },
-                        "s": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "v": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 1000,
-                            "step": 1
-                        }
-                    }
-                }
-            },
-            "26": {
-                "code": "countdown_1",
-                "type": "Integer",
-                "values": {
-                    "unit": "s",
-                    "min": 0,
-                    "max": 86400,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "27": {
-                "code": "music_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
-            },
-            "28": {
-                "code": "control_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
-            }
-        },
-        "ip": "192.168.86.74",
-        "version": "3.3"
-    },
-    {
-        "name": "Kitchen",
-        "id": "eb6e96e008657132d7uyyt",
-        "key": "***REMOVED***",
-        "mac": "a0:92:08:8d:d9:a7",
-        "uuid": "7e4fd493c801c564",
-        "sn": "ZM0731803M04E9F",
-        "category": "dj",
-        "product_name": "120V A60 9W SMART BULB",
-        "product_id": "uuyc3x6l7gusczhb",
-        "biz_type": 0,
-        "model": "",
-        "sub": false,
-        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
-        "mapping": {
-            "20": {
-                "code": "switch_led",
-                "type": "Boolean",
-                "values": {}
-            },
-            "21": {
-                "code": "work_mode",
-                "type": "Enum",
-                "values": {
-                    "range": [
-                        "white",
-                        "colour",
-                        "scene",
-                        "music"
-                    ]
-                }
-            },
-            "22": {
-                "code": "bright_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 10,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "23": {
-                "code": "temp_value_v2",
-                "type": "Integer",
-                "values": {
-                    "min": 0,
-                    "max": 1000,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "24": {
-                "code": "colour_data_v2",
-                "type": "Json",
-                "raw_values": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
-                "values": {
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    }
-                }
-            },
-            "25": {
-                "code": "scene_data_v2",
-                "type": "Json",
-                "raw_values": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
-                "values": {
-                    "scene_num": {
-                        "min": 1,
-                        "scale": 0,
-                        "max": 8,
-                        "step": 1
-                    },
-                    "scene_units": {
-                        "unit_change_mode": {
-                            "range": [
-                                "static",
-                                "jump",
-                                "gradient"
-                            ]
-                        },
-                        "unit_switch_duration": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 100,
-                            "step": 1
-                        },
-                        "unit_gradient_duration": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 100,
-                            "step": 1
-                        },
-                        "bright": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "temperature": {
-                            "min": 0,
-                            "scale": 0,
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "h": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 360,
-                            "step": 1
-                        },
-                        "s": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 1000,
-                            "step": 1
-                        },
-                        "v": {
-                            "min": 0,
-                            "scale": 0,
-                            "unit": "",
-                            "max": 1000,
-                            "step": 1
-                        }
-                    }
-                }
-            },
-            "26": {
-                "code": "countdown_1",
-                "type": "Integer",
-                "values": {
-                    "unit": "s",
-                    "min": 0,
-                    "max": 86400,
-                    "scale": 0,
-                    "step": 1
-                }
-            },
-            "27": {
-                "code": "music_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
-            },
-            "28": {
-                "code": "control_data",
-                "type": "Json",
-                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
-                "values": {
-                    "change_mode": {
-                        "range": [
-                            "direct",
-                            "gradient"
-                        ]
-                    },
-                    "bright": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "temperature": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 1000,
-                        "step": 1
-                    },
-                    "h": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 360,
-                        "step": 1
-                    },
-                    "s": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    },
-                    "v": {
-                        "min": 0,
-                        "scale": 0,
-                        "unit": "",
-                        "max": 255,
-                        "step": 1
-                    }
-                }
-            }
-        },
-        "ip": "192.168.86.80",
+        "ip": "192.168.86.82",
         "version": "3.3"
     },
     {
@@ -1548,12 +656,12 @@
         "version": "3.3"
     },
     {
-        "name": "Basement",
-        "id": "eb731103942fa31929paru",
+        "name": "Living Right Bulb",
+        "id": "eba0290f3410cdd19csl4f",
         "key": "***REMOVED***",
-        "mac": "a0:92:08:8d:87:ed",
-        "uuid": "f569eeef04956e69",
-        "sn": "ZM0731803M00A02",
+        "mac": "a0:92:08:8d:ae:99",
+        "uuid": "d58d3775674e1574",
+        "sn": "ZM0731803M02482",
         "category": "dj",
         "product_name": "120V A60 9W SMART BULB",
         "product_id": "uuyc3x6l7gusczhb",
@@ -1802,7 +910,781 @@
                 }
             }
         },
-        "ip": "192.168.86.32",
+        "ip": "192.168.86.57",
+        "version": "3.3"
+    },
+    {
+        "name": "Kitchen",
+        "id": "eb6e96e008657132d7uyyt",
+        "key": "***REMOVED***",
+        "mac": "a0:92:08:8d:d9:a7",
+        "uuid": "7e4fd493c801c564",
+        "sn": "ZM0731803M04E9F",
+        "category": "dj",
+        "product_name": "120V A60 9W SMART BULB",
+        "product_id": "uuyc3x6l7gusczhb",
+        "biz_type": 0,
+        "model": "",
+        "sub": false,
+        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
+        "mapping": {
+            "20": {
+                "code": "switch_led",
+                "type": "Boolean",
+                "values": {}
+            },
+            "21": {
+                "code": "work_mode",
+                "type": "Enum",
+                "values": {
+                    "range": [
+                        "white",
+                        "colour",
+                        "scene",
+                        "music"
+                    ]
+                }
+            },
+            "22": {
+                "code": "bright_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 10,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "23": {
+                "code": "temp_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 0,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "24": {
+                "code": "colour_data_v2",
+                "type": "Json",
+                "raw_values": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+                "values": {
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    }
+                }
+            },
+            "25": {
+                "code": "scene_data_v2",
+                "type": "Json",
+                "raw_values": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
+                "values": {
+                    "scene_num": {
+                        "min": 1,
+                        "scale": 0,
+                        "max": 8,
+                        "step": 1
+                    },
+                    "scene_units": {
+                        "unit_change_mode": {
+                            "range": [
+                                "static",
+                                "jump",
+                                "gradient"
+                            ]
+                        },
+                        "unit_switch_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "unit_gradient_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "bright": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "temperature": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "h": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 360,
+                            "step": 1
+                        },
+                        "s": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "v": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        }
+                    }
+                }
+            },
+            "26": {
+                "code": "countdown_1",
+                "type": "Integer",
+                "values": {
+                    "unit": "s",
+                    "min": 0,
+                    "max": 86400,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "27": {
+                "code": "music_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            },
+            "28": {
+                "code": "control_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            }
+        },
+        "ip": "192.168.86.80",
+        "version": "3.3"
+    },
+    {
+        "name": "Living Left Bulb",
+        "id": "eb69953d86f6995cc1qwif",
+        "key": "***REMOVED***",
+        "mac": "a0:92:08:8d:97:de",
+        "uuid": "a9ac33325e76866b",
+        "sn": "ZM0731803M00ADF",
+        "category": "dj",
+        "product_name": "120V A60 9W SMART BULB",
+        "product_id": "uuyc3x6l7gusczhb",
+        "biz_type": 0,
+        "model": "",
+        "sub": false,
+        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
+        "mapping": {
+            "20": {
+                "code": "switch_led",
+                "type": "Boolean",
+                "values": {}
+            },
+            "21": {
+                "code": "work_mode",
+                "type": "Enum",
+                "values": {
+                    "range": [
+                        "white",
+                        "colour",
+                        "scene",
+                        "music"
+                    ]
+                }
+            },
+            "22": {
+                "code": "bright_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 10,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "23": {
+                "code": "temp_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 0,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "24": {
+                "code": "colour_data_v2",
+                "type": "Json",
+                "raw_values": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+                "values": {
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    }
+                }
+            },
+            "25": {
+                "code": "scene_data_v2",
+                "type": "Json",
+                "raw_values": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
+                "values": {
+                    "scene_num": {
+                        "min": 1,
+                        "scale": 0,
+                        "max": 8,
+                        "step": 1
+                    },
+                    "scene_units": {
+                        "unit_change_mode": {
+                            "range": [
+                                "static",
+                                "jump",
+                                "gradient"
+                            ]
+                        },
+                        "unit_switch_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "unit_gradient_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "bright": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "temperature": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "h": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 360,
+                            "step": 1
+                        },
+                        "s": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "v": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        }
+                    }
+                }
+            },
+            "26": {
+                "code": "countdown_1",
+                "type": "Integer",
+                "values": {
+                    "unit": "s",
+                    "min": 0,
+                    "max": 86400,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "27": {
+                "code": "music_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            },
+            "28": {
+                "code": "control_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            }
+        },
+        "ip": "192.168.86.74",
+        "version": "3.3"
+    },
+    {
+        "name": "Closet",
+        "id": "ebf0263b9b89ab1c20o8ji",
+        "key": "***REMOVED***",
+        "mac": "a0:92:08:8d:28:51",
+        "uuid": "c65f2be0b95e656b",
+        "sn": "ZM0731802M006CE",
+        "category": "dj",
+        "product_name": "120V A60 9W SMART BULB",
+        "product_id": "uuyc3x6l7gusczhb",
+        "biz_type": 0,
+        "model": "",
+        "sub": false,
+        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
+        "mapping": {
+            "20": {
+                "code": "switch_led",
+                "type": "Boolean",
+                "values": {}
+            },
+            "21": {
+                "code": "work_mode",
+                "type": "Enum",
+                "values": {
+                    "range": [
+                        "white",
+                        "colour",
+                        "scene",
+                        "music"
+                    ]
+                }
+            },
+            "22": {
+                "code": "bright_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 10,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "23": {
+                "code": "temp_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 0,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "24": {
+                "code": "colour_data_v2",
+                "type": "Json",
+                "raw_values": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+                "values": {
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    }
+                }
+            },
+            "25": {
+                "code": "scene_data_v2",
+                "type": "Json",
+                "raw_values": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
+                "values": {
+                    "scene_num": {
+                        "min": 1,
+                        "scale": 0,
+                        "max": 8,
+                        "step": 1
+                    },
+                    "scene_units": {
+                        "unit_change_mode": {
+                            "range": [
+                                "static",
+                                "jump",
+                                "gradient"
+                            ]
+                        },
+                        "unit_switch_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "unit_gradient_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "bright": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "temperature": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "h": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 360,
+                            "step": 1
+                        },
+                        "s": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "v": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        }
+                    }
+                }
+            },
+            "26": {
+                "code": "countdown_1",
+                "type": "Integer",
+                "values": {
+                    "unit": "s",
+                    "min": 0,
+                    "max": 86400,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "27": {
+                "code": "music_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            },
+            "28": {
+                "code": "control_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            }
+        },
+        "ip": "192.168.86.88",
         "version": "3.3"
     },
     {
@@ -2064,12 +1946,12 @@
         "version": "3.3"
     },
     {
-        "name": "Closet",
-        "id": "ebf0263b9b89ab1c20o8ji",
+        "name": "Basement",
+        "id": "eb731103942fa31929paru",
         "key": "***REMOVED***",
-        "mac": "a0:92:08:8d:28:51",
-        "uuid": "c65f2be0b95e656b",
-        "sn": "ZM0731802M006CE",
+        "mac": "a0:92:08:8d:87:ed",
+        "uuid": "f569eeef04956e69",
+        "sn": "ZM0731803M00A02",
         "category": "dj",
         "product_name": "120V A60 9W SMART BULB",
         "product_id": "uuyc3x6l7gusczhb",
@@ -2318,7 +2200,265 @@
                 }
             }
         },
-        "ip": "192.168.86.88",
+        "ip": "192.168.86.32",
+        "version": "3.3"
+    },
+    {
+        "name": "Entryway",
+        "id": "ebec4c6a743d43ded5wsja",
+        "key": "***REMOVED***",
+        "mac": "a0:92:08:8d:ab:19",
+        "uuid": "840605a3a3375604",
+        "sn": "ZM0731803M0235C",
+        "category": "dj",
+        "product_name": "120V A60 9W SMART BULB",
+        "product_id": "uuyc3x6l7gusczhb",
+        "biz_type": 0,
+        "model": "",
+        "sub": false,
+        "icon": "https://images.tuyaus.com/smart/solution/143006/37e69c2be34b7642_cover.png",
+        "mapping": {
+            "20": {
+                "code": "switch_led",
+                "type": "Boolean",
+                "values": {}
+            },
+            "21": {
+                "code": "work_mode",
+                "type": "Enum",
+                "values": {
+                    "range": [
+                        "white",
+                        "colour",
+                        "scene",
+                        "music"
+                    ]
+                }
+            },
+            "22": {
+                "code": "bright_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 10,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "23": {
+                "code": "temp_value_v2",
+                "type": "Integer",
+                "values": {
+                    "min": 0,
+                    "max": 1000,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "24": {
+                "code": "colour_data_v2",
+                "type": "Json",
+                "raw_values": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+                "values": {
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    }
+                }
+            },
+            "25": {
+                "code": "scene_data_v2",
+                "type": "Json",
+                "raw_values": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
+                "values": {
+                    "scene_num": {
+                        "min": 1,
+                        "scale": 0,
+                        "max": 8,
+                        "step": 1
+                    },
+                    "scene_units": {
+                        "unit_change_mode": {
+                            "range": [
+                                "static",
+                                "jump",
+                                "gradient"
+                            ]
+                        },
+                        "unit_switch_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "unit_gradient_duration": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 100,
+                            "step": 1
+                        },
+                        "bright": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "temperature": {
+                            "min": 0,
+                            "scale": 0,
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "h": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 360,
+                            "step": 1
+                        },
+                        "s": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        },
+                        "v": {
+                            "min": 0,
+                            "scale": 0,
+                            "unit": "",
+                            "max": 1000,
+                            "step": 1
+                        }
+                    }
+                }
+            },
+            "26": {
+                "code": "countdown_1",
+                "type": "Integer",
+                "values": {
+                    "unit": "s",
+                    "min": 0,
+                    "max": 86400,
+                    "scale": 0,
+                    "step": 1
+                }
+            },
+            "27": {
+                "code": "music_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            },
+            "28": {
+                "code": "control_data",
+                "type": "Json",
+                "raw_values": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+                "values": {
+                    "change_mode": {
+                        "range": [
+                            "direct",
+                            "gradient"
+                        ]
+                    },
+                    "bright": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "temperature": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 1000,
+                        "step": 1
+                    },
+                    "h": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 360,
+                        "step": 1
+                    },
+                    "s": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    },
+                    "v": {
+                        "min": 0,
+                        "scale": 0,
+                        "unit": "",
+                        "max": 255,
+                        "step": 1
+                    }
+                }
+            }
+        },
+        "ip": "192.168.86.25",
         "version": "3.3"
     }
 ]

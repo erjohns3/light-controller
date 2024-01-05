@@ -50,7 +50,7 @@
             "sat": 100
         }
     },
-    "kasa": {
+    "kasa bulb": {
         "white": {
             "temperature": 5500
         },
@@ -66,6 +66,10 @@
         },
         "orange": {
             "hue": 10,
+            "sat": 100
+        },
+        "yellow": {
+            "hue": 35,
             "sat": 100
         },
         "green": {

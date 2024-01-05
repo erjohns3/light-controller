@@ -1,9 +1,38 @@
 {
-    "timestamp": 1701212649.5728464,
+    "timestamp": 1704255436.549129,
     "devices": [
         {
+            "id": "eb731103942fa31929paru",
+            "ip": "192.168.86.32",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Basement",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:87:ed",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": false,
+                    "21": "white",
+                    "22": 100,
+                    "23": 0,
+                    "24": "001403e803e8",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
             "id": "eb0929d74ca40c3ca0wz5v",
-            "ip": "192.168.86.78",
+            "ip": "192.168.86.82",
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
@@ -20,67 +49,38 @@
                 "dps": {
                     "20": true,
                     "21": "white",
+                    "22": 300,
+                    "23": 0,
+                    "24": "007803e801f4",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eba0290f3410cdd19csl4f",
+            "ip": "192.168.86.57",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Living Right Bulb",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:ae:99",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "colour",
                     "22": 1000,
                     "23": 0,
-                    "24": "007803e801f4",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "ebf0263b9b89ab1c20o8ji",
-            "ip": "192.168.86.88",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Closet",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:28:51",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 10,
-                    "23": 0,
-                    "24": "007803e801f4",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eb6e96e008657132d7uyyt",
-            "ip": "192.168.86.80",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Kitchen",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:d9:a7",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 10,
-                    "23": 0,
-                    "24": "010e03e801f4",
+                    "24": "001403e803e8",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -107,9 +107,67 @@
                 "dps": {
                     "20": true,
                     "21": "white",
-                    "22": 200,
+                    "22": 100,
                     "23": 0,
                     "24": "000003e803e8",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "ebf0263b9b89ab1c20o8ji",
+            "ip": "192.168.86.88",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Closet",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:28:51",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": false,
+                    "21": "white",
+                    "22": 500,
+                    "23": 0,
+                    "24": "007803e801f4",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb69953d86f6995cc1qwif",
+            "ip": "192.168.86.74",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Living Left Bulb",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:97:de",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": false,
+                    "21": "colour",
+                    "22": 1000,
+                    "23": 0,
+                    "24": "001403e803e8",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -135,10 +193,10 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "white",
-                    "22": 500,
-                    "23": 0,
-                    "24": "007803e801f4",
+                    "21": "colour",
+                    "22": 1000,
+                    "23": 1000,
+                    "24": "001403e803e8",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -163,9 +221,9 @@
             "type": "default",
             "dps": {
                 "dps": {
-                    "20": true,
+                    "20": false,
                     "21": "white",
-                    "22": 1000,
+                    "22": 10,
                     "23": 0,
                     "24": "000003e803e8",
                     "25": "000e0d0000000000000000c80000",
@@ -176,14 +234,14 @@
             "ver": "3.3"
         },
         {
-            "id": "eba0290f3410cdd19csl4f",
-            "ip": "192.168.86.57",
+            "id": "eb6e96e008657132d7uyyt",
+            "ip": "192.168.86.80",
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
-            "name": "Living Right Bulb",
+            "name": "Kitchen",
             "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:ae:99",
+            "mac": "a0:92:08:8d:d9:a7",
             "ability": 0,
             "token": "",
             "wf_cfg": "",
@@ -194,67 +252,9 @@
                 "dps": {
                     "20": true,
                     "21": "white",
-                    "22": 160,
+                    "22": 500,
                     "23": 0,
-                    "24": "000903e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eb69953d86f6995cc1qwif",
-            "ip": "192.168.86.74",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Living Left Bulb",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:97:de",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 160,
-                    "23": 0,
-                    "24": "000903e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eb731103942fa31929paru",
-            "ip": "192.168.86.32",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Basement",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:87:ed",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 10,
-                    "23": 0,
-                    "24": "00f003e803e8",
+                    "24": "001403e803e8",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }

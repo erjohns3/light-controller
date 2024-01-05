@@ -24,7 +24,6 @@ this_file_directory = pathlib.Path(__file__).parent.absolute()
 sockets = []
 tuya_devices = {}
 kasa_devices = {}
-global_brightness = 1
 
 with open(this_file_directory.joinpath('state.json'), 'r') as f:
     current_state = json.loads(f.read())
@@ -76,11 +75,13 @@ def refresh_configs(first_run=False):
                         device['ip'] = info['ip']
                         device['key'] = info['key']
                         device['ver'] = info['ver']
-            elif device['model'] == 'kasa':
+            elif device['model'] == 'kasa bulb':
                 for ip in kasa_info:
                     if 'mic_mac' in kasa_info[ip]['system']['get_sysinfo']:
                         if device['mac'] == kasa_info[ip]['system']['get_sysinfo']['mic_mac']:
                             device['ip'] = ip
+            elif device['model'] == 'kasa plug':
+                for ip in kasa_info:
                     if 'mac' in kasa_info[ip]['system']['get_sysinfo']:
                         if device['mac'] == kasa_info[ip]['system']['get_sysinfo']['mac']:
                             device['ip'] = ip
@@ -149,24 +150,30 @@ def refresh_configs(first_run=False):
                     wanted_new_scenes[pattern_name] = 0
                 wanted_new_scenes[pattern_name] += 1
         
-        for pattern_name, num in wanted_new_scenes.items():
-            if num == 2:
-                built_scene = {}
-                for device_name in devices.DEVICES:
-                    built_scene[device_name] = {"pattern": pattern_name}
-                new_scenes[f'All {pattern_name}'] = built_scene
+        # for pattern_name, num in wanted_new_scenes.items():
+        #     if num == 2:
+        #         built_scene = {}
+        #         for device_name in devices.DEVICES:
+        #             built_scene[device_name] = {"pattern": pattern_name}
+        #         new_scenes[f'All {pattern_name}'] = built_scene
 
-        for pattern_name, val_dict in new_colors['strip'].items():
-            built_scene = {}
-            for device_name in devices.STRIPS:
-                built_scene[device_name] = {"pattern": pattern_name}
-            new_scenes[f'All Strips {pattern_name}'] = built_scene
+        # for pattern_name, val_dict in new_colors['strip'].items():
+        #     built_scene = {}
+        #     for device_name in devices.STRIPS:
+        #         built_scene[device_name] = {"pattern": pattern_name}
+        #     new_scenes[f'All Strips {pattern_name}'] = built_scene
 
-        for pattern_name, val_dict in new_colors['tuya'].items():
-            built_scene = {}
-            for device_name in devices.BULBS:
-                built_scene[device_name] = {"pattern": pattern_name}
-            new_scenes[f'All Bulbs {pattern_name}'] = built_scene
+        # for pattern_name, val_dict in new_colors['tuya'].items():
+        #     built_scene = {}
+        #     for device_name in devices.BULBS:
+        #         built_scene[device_name] = {"pattern": pattern_name}
+        #     new_scenes[f'All Bulbs {pattern_name}'] = built_scene
+
+        # for pattern_name, val_dict in new_colors['kasa bulb'].items():
+        #     built_scene = {}
+        #     for device_name in devices.BULBS:
+        #         built_scene[device_name] = {"pattern": pattern_name}
+        #     new_scenes[f'All Bulbs {pattern_name}'] = built_scene
 
         # set all vals in scene to 100
         for _scene_name, scene in new_scenes.items():
@@ -209,7 +216,6 @@ def apply_scene(scene_name):
 
 
 async def init_client(websocket, path):
-    global global_brightness
     sockets.append(websocket)
 
     message = {
@@ -219,7 +225,6 @@ async def init_client(websocket, path):
             'scenes': scenes,
         },
         'status': current_state,
-        'brightness': round(global_brightness * 100)
     }
     try:
         await websocket.send(json.dumps(message))
@@ -242,7 +247,6 @@ async def init_client(websocket, path):
 
         print(f'message recieved: {msg}')
         if 'brightness' in msg:
-            global_brightness = msg['brightness'] / 100
             for device_name in devices.DEVICES:
                 device_events[device_name].set()
             # event_loop.call_soon(broadcast, sockets, json.dumps({'brightness': brightness}))
@@ -265,16 +269,6 @@ async def poll_devices():
 
 broadcast_device_lock = threading.Lock()
 broadcast_device_status_queue = {}    
-
-async def broadcast_brightness_periodically():
-    sent_brightness = None
-    while True:
-        current_brightness = global_brightness
-        if current_brightness != sent_brightness:
-            sent_brightness = current_brightness
-            await broadcast(sockets, json.dumps({'brightness': round(sent_brightness * 100)}))
-
-        await asyncio.sleep(0.5)
 
 
 async def broadcast_status_periodically():
@@ -377,26 +371,27 @@ async def check_kasa(device_name):
 
     if next_state['online']:        
         next_state['power'] = kasa_devices[device_name].is_on
-        best_error = 10000
-        temperature = kasa_devices[device_name].color_temp
-        if temperature > 0:
-            next_state['val'] = kasa_devices[device_name].brightness
-            for pattern_name in patterns['kasa']:
-                if 'temperature' in patterns['kasa'][pattern_name]:
-                    curr_error = abs(temperature - patterns['kasa'][pattern_name]['temperature'])
-                    if curr_error < best_error:
-                        best_error = curr_error
-                        next_state['pattern'] = pattern_name
-        else:
-            hue = kasa_devices[device_name].hsv.hue
-            sat = kasa_devices[device_name].hsv.saturation
-            next_state['val'] = kasa_devices[device_name].hsv.value
-            for pattern_name in patterns['kasa']:
-                if 'hue' in patterns['kasa'][pattern_name]:
-                    curr_error = abs(hue - patterns['kasa'][pattern_name]['hue']) + abs(sat - patterns['kasa'][pattern_name]['sat'])
-                    if curr_error < best_error:
-                        best_error = curr_error
-                        next_state['pattern'] = pattern_name
+        if kasa_devices[device_name].is_bulb:
+            best_error = 10000
+            temperature = kasa_devices[device_name].color_temp
+            if temperature > 0:
+                next_state['val'] = kasa_devices[device_name].brightness
+                for pattern_name in patterns['kasa bulb']:
+                    if 'temperature' in patterns['kasa bulb'][pattern_name]:
+                        curr_error = abs(temperature - patterns['kasa bulb'][pattern_name]['temperature'])
+                        if curr_error < best_error:
+                            best_error = curr_error
+                            next_state['pattern'] = pattern_name
+            else:
+                hue = kasa_devices[device_name].hsv.hue
+                sat = kasa_devices[device_name].hsv.saturation
+                next_state['val'] = kasa_devices[device_name].hsv.value
+                for pattern_name in patterns['kasa bulb']:
+                    if 'hue' in patterns['kasa bulb'][pattern_name]:
+                        curr_error = abs(hue - patterns['kasa bulb'][pattern_name]['hue']) + abs(sat - patterns['kasa bulb'][pattern_name]['sat'])
+                        if curr_error < best_error:
+                            best_error = curr_error
+                            next_state['pattern'] = pattern_name
     
     changed = False
     for key, val in next_state.items():
@@ -444,12 +439,12 @@ def strip_handler(device_name):
         changed = False
         sleep = 0
         
-        if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
+        if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
             pattern = patterns['strip'][desired['pattern']]
             print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
 
             # !TODO need to somehow set the state object if becomes disconnected...
-            total_val = desired['val'] * global_brightness
+            total_val = desired['val']
             if pattern['mode'] == 'static':
                 h, s = pattern['hue'], pattern['sat']
                 r, g, b = hsv_to_rgb(h, s, total_val)
@@ -527,9 +522,9 @@ def tuya_handler(device_name):
                 connection_retry_limit=1,
                 connection_retry_delay=0)
 
-        if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
+        if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
             pattern = patterns['tuya'][desired['pattern']]
-            val = desired['val'] * global_brightness
+            val = desired['val']
             print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
             if 'temperature' in pattern:
                 tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
@@ -545,7 +540,7 @@ def tuya_handler(device_name):
             queue_broadcast_device_state(device_name)
 
 
-async def kasa_handler(device_name):
+async def kasa_bulb_handler(device_name):
     current_state[device_name] = {
         'pattern': None,
         'val': None,
@@ -568,14 +563,44 @@ async def kasa_handler(device_name):
         if not current['online']:
             kasa_devices[device_name] = kasa.SmartBulb(devices.DEVICES[device_name]['ip'])
 
-        if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] * global_brightness != current['val']):
+        if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
             pattern = patterns['tuya'][desired['pattern']]
-            val = round(desired['val'] * global_brightness)
+            val = round(desired['val'])
             print_blue(f'changing - {device_name}: {current} -> {desired}')
             if 'temperature' in pattern:
                 await kasa_devices[device_name].set_color_temp(pattern['temperature'], brightness=val)
             else:
                 await kasa_devices[device_name].set_hsv(pattern['hue'], pattern['sat'], val)
+
+        if desired['power'] and not current['power']:
+            await kasa_devices[device_name].turn_on()
+        elif not desired['power'] and current['power']:
+            await kasa_devices[device_name].turn_off()
+
+        if await check_kasa(device_name):
+            queue_broadcast_device_state(device_name)
+
+
+async def kasa_plug_handler(device_name):
+    current_state[device_name] = {
+        'power': None,
+        'online': False
+    }
+    desired_state[device_name] = copy.deepcopy(current_state[device_name])
+    device_events[device_name] = asyncio.Event()
+
+    desired = desired_state[device_name]
+    current = current_state[device_name]
+    event = device_events[device_name]
+
+    event.set()
+    
+    while True:
+        await event.wait()
+        event.clear()
+
+        if not current['online']:
+            kasa_devices[device_name] = kasa.SmartPlug(devices.DEVICES[device_name]['ip'])
 
         if desired['power'] and not current['power']:
             await kasa_devices[device_name].turn_on()
@@ -630,13 +655,15 @@ if __name__ == '__main__':
             elif device['model'] == 'tuya':
                 # continue
                 threading.Thread(target=tuya_handler, args=[device_name], daemon=True).start()
-            elif device['model'] == 'kasa':
+            elif device['model'] == 'kasa bulb':
                 # continue
-                asyncio.create_task(kasa_handler(device_name))
+                asyncio.create_task(kasa_bulb_handler(device_name))
+            elif device['model'] == 'kasa plug':
+                # continue
+                asyncio.create_task(kasa_plug_handler(device_name))
 
         asyncio.create_task(reload_configs_watcher())
         asyncio.create_task(broadcast_status_periodically())
-        asyncio.create_task(broadcast_brightness_periodically())
         asyncio.create_task(poll_devices())
         await websocket_server.wait_closed()
         

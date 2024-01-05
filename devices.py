@@ -19,6 +19,7 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': 'BE:2D:BE:87:93:52'
     },
+    
     'Anteroom Bulb': {
         'room': 'Anteroom',
         'model': 'tuya',
@@ -30,25 +31,11 @@ DEVICES = {
         'mac_addr': 'D7:E4:A9:41:8F:75'
     },
     'Closet Bulb': {
-        'room': 'Closet',
+        'room': 'Anteroom',
         'model': 'tuya',
         'mac': 'a0:92:08:8d:28:51'
     },
-    'Entryway Bulb': {
-        'room': 'Entryway',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:ab:19'
-    },
-    'Entryway Strip': {
-        'room': 'Entryway',
-        'model': 'strip',
-        'mac_addr': '0F:38:85:75:9F:D2'
-    },
-    'Porch Bulb': {
-        'room': 'Entryway',
-        'model': 'kasa',
-        'mac': 'B095753C5DBE'
-    },
+
     'Kitchen Bulb': {
         'room': 'Kitchen',
         'model': 'tuya',
@@ -74,6 +61,23 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': 'B9:11:BC:D2:78:E1'
     },
+
+    'Entryway Bulb': {
+        'room': 'Entryway',
+        'model': 'tuya',
+        'mac': 'a0:92:08:8d:ab:19'
+    },
+    'Entryway Strip': {
+        'room': 'Entryway',
+        'model': 'strip',
+        'mac_addr': '0F:38:85:75:9F:D2'
+    },
+    'Porch Bulb': {
+        'room': 'Entryway',
+        'model': 'kasa bulb',
+        'mac': 'B095753C5DBE'
+    },
+
     'Dining Bulb': {
         'room': 'Dining',
         'model': 'tuya',
@@ -89,6 +93,7 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': '0D:9A:5F:FB:74:63'
     },
+
     'Basement Stairs Bulb': {
         'room': 'Basement',
         'model': 'tuya',
@@ -109,16 +114,21 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': '5A:06:01:CD:CF:C8',
     }, 
+    'Basement Sign': {
+        'room': 'Basement',
+        'model': 'kasa plug',
+        'mac': '00:31:92:D8:43:07'
+    },
 }
 
-STRIPS = [name for name, the_dict in DEVICES.items() if 'strip' == the_dict['model']]
-BULBS = [name for name, the_dict in DEVICES.items() if 'tuya' == the_dict['model']]
+STRIPS = [name for name, the_dict in DEVICES.items() if the_dict['model'] == 'strip']
+BULBS = [name for name, the_dict in DEVICES.items() if the_dict['model'] == 'tuya' or the_dict['model'] == 'kasa bulb']
 
 STRIP_MAC_ADDRS = {name: the_dict['mac_addr'].upper() for name, the_dict in DEVICES.items() if 'strip' in name.lower()}
 MAC_TO_NAME = {mac_addr: name for name, mac_addr in STRIP_MAC_ADDRS.items()}
 ALL_ROOMS = set([the_dict['room'] for the_dict in DEVICES.values()])
 ROOMS_TO_DEVICES = {room: [name for name, the_dict in DEVICES.items() if the_dict['room'] == room] for room in ALL_ROOMS}
 ROOM_GROUPS = {
-    'First Floor': ['Living Room', 'Anteroom', 'Closet', 'Entryway', 'Kitchen', 'Dining'],
+    'First Floor': ['Living Room', 'Anteroom', 'Entryway', 'Kitchen', 'Dining'],
     'Basement': ['Basement'],
 }
