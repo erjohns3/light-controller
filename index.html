@@ -455,6 +455,7 @@ class SceneItem extends HTMLElement {
 
         this.appendChild(templateSceneItem.content.cloneNode(true));
 
+        let count = 0;
         this.name = name;
         let colors = {};
         let brightness = 0;
@@ -469,6 +470,8 @@ class SceneItem extends HTMLElement {
             if(val == null){
                 val = 100;
             }
+            count += 0.4 + (power * 0.6)
+            // count += 1
             brightness += power * val / 100;
             if(pattern_name != null && model != 'kasa plug'){
                 let pattern = patterns[model][pattern_name];
@@ -489,9 +492,9 @@ class SceneItem extends HTMLElement {
                 }
             }
         }
-        brightness /= Object.keys(devices).length;
+        brightness /= count;
 
-        let count = Object.keys(colors).length;
+        count = Object.keys(colors).length;
         let background = '';
         if (count > 1){
             background = 'linear-gradient(to right';
