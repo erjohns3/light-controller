@@ -52,7 +52,7 @@ antenna_bt_lights = [
 
 tp_link_bt_lights = [
     'Entryway Strip',
-    'Dining Right Strip',
+    # 'Dining Right Strip',
     'Dining Left Strip',
 ]
 
