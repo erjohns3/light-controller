@@ -14,9 +14,9 @@ def encrypt(text):
     encryptor = Cipher(algorithms.AES(encryption_key), modes.ECB(), backend=backend).encryptor()
     return encryptor.update(text) + encryptor.finalize()
 
-def unencrypt(ciphertext):
+def decrypt(cipher_text):
     decryptor = Cipher(algorithms.AES(encryption_key), modes.ECB(), backend=backend).decryptor()
-    return decryptor.update(ciphertext) + decryptor.finalize()
+    return decryptor.update(cipher_text) + decryptor.finalize()
 
 
 
@@ -56,7 +56,7 @@ if __name__ == '__main__':
         # '10840002ae',
     ]
     for hex_version in to_decrypt:
-        decrypted_data = unencrypt(bytes.fromhex(hex_version))
+        decrypted_data = decrypt(bytes.fromhex(hex_version))
         print(f'{decrypted_data.hex()}, used key: {encryption_key.hex()}')
 
     # encrypted_cmds = {

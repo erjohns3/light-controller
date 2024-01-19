@@ -41,6 +41,15 @@ def single_color(r, g, b):
                   100 # no idea
     ])
 
+
+def enter_diy_command():
+    return bytes([6, 83, 77, 86, 69, 87, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+def exit_diy_command():
+    return bytes([6, 83, 77, 86, 69, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+
 ideal_mode = {
     'blurred_scroll': 9,
     'idk1': 8,
