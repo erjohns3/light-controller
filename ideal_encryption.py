@@ -38,6 +38,13 @@ def print_hex_nicely(the_hex):
 
 
 if __name__ == '__main__':
+    just_print = [
+        '0270617373',
+    ]
+    for hex_version in just_print:
+        print(f'    ', end='')
+        print_hex_nicely(hex_version)
+
     to_decrypt = [
         '5b729b0e60c9bebe56a0b88a405078b6', # 0d444f4f440100290264800020320000
         '935e4c46b2e4852bd5491c656959996d', # 0d444f4f4401002a0264800020320000
