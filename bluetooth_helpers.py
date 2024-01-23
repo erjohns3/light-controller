@@ -368,6 +368,9 @@ if __name__ == '__main__':
 
 # and yet blupy says handle: 5??
 
+
+
+# these are handle numbers, i think by asking the device, and the UUIDs are from "BleManager.java"
 # CHARACTERISTICS??
 # Handle: 3, UUID: 00002a00-0000-1000-8000-00805f9b34fb
 # Handle: 6, UUID: d44bc439-abfd-45a2-b575-925416129600 # this is whats worked so far

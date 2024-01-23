@@ -1,5 +1,7 @@
 temp/
+*bluetooth_attempt/
 .vscode/
 *.temp
 __pycache__/
 .pytest_cache/
+*.zip

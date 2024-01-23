@@ -49,6 +49,97 @@ def exit_diy_command():
     return bytes([6, 83, 77, 86, 69, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 
+# from "agreement.java" -> called by "BleProtocol.java" in sendLedColor
+# public static byte[] getLedColor(int i) {
+#     LogUtil.e("color:" + ((int) ((byte) i)));
+#     return new byte[]{7, 67, 79, 76, 79, (byte) Color.green(i), (byte) Color.red(i), (byte) Color.blue(i), 0, 0, 0, 0, 0, 0, 0, 0};
+# }
+
+
+def int_to_hex_string(i):
+    return hex(i)[2:].upper() # no leading 0x
+
+def hex2byte(str):
+    print(f'hex2byte: {str}')
+    if (len(str) % 2 != 0):
+        raise Exception("str len must be even")
+    bArr = bytes()
+    i = 0
+    i2 = 0
+    while (i < len(str) // 2):
+        s = ''
+        i3 = i + 1
+        s += str[i]
+        s += str[i3]
+        bArr += int.to_bytes(int(s, 16) & 255)
+        i = i3 + 1
+        i2 += 1
+    return bArr
+
+
+# ok i think the pixel by pixel is from DrawActivity.java
+
+# maybe public static void graffiti(final int i, final RGB rgb, final int i2) {
+
+# Sending doodle data: ByteUtils.BinaryToHexString(bArr)
+# Sending doodle data, light position: i2
+# i = light position
+# def graffiti_first_pass(i, i2, r, g, b):
+#     val = hex2byte(int_to_hex_string(i2))
+#     if (len(val) < 2):
+#         print(f'graffiti: len(val) < 2, val: {val}')
+#         val = bytes([0, val[0]])
+#     # alpha = .5 # 0 - 1 transparency
+#     # rgb.getA() == 255 && rgb.getR() == 16 && rgb.getG() == 16 && rgb.getB() == 16) 
+#     diy_lights = 1
+#     b_arr = bytes([
+#         13, 68, 79, 79, 68, 
+#         i, 
+#         val[0], 
+#         val[1], 
+#         ideal_mode['walkers'], # getmode
+#         50, # speed 
+#         r, # rgb.getR() * alpha
+#         g, # rgb.getG() * alpha
+#         b, # rgb.getB() * alpha
+#         diy_lights, # DataManager.getInstance().getDiyLight()
+#         0, 0,
+#     ])
+#     return b_arr
+
+
+def graffiti_adapted_to_theirs(i, i2, r, g, b):
+    val = hex2byte(int_to_hex_string(i2))
+    if (len(val) < 2):
+        print(f'graffiti: len(val) < 2, val: {val}')
+        val = bytes([0, val[0]])
+    # alpha = .5 # 0 - 1 transparency
+    # rgb.getA() == 255 && rgb.getR() == 16 && rgb.getG() == 16 && rgb.getB() == 16) 
+    diy_lights = 1
+    b_arr = bytes([
+        13, 68, 79, 79, 68, 
+        i, 
+        val[0], 
+        val[1], 
+        ideal_mode['walkers'], # getmode
+        50, # speed 
+        r, # rgb.getR() * alpha
+        g, # rgb.getG() * alpha
+        b, # rgb.getB() * alpha
+        diy_lights, # DataManager.getInstance().getDiyLight()
+        0, 0,
+    ])
+    return b_arr
+
+
+    mine: 13, 68, 79, 79, 68, 0, 0, 25, 4, 50, 100, 100, 100, 1, 0, 0, 
+    theirs: 13, 68, 79, 79, 68, 1, 0, 42, 2, 100, 128, 0, 32, 50, 0, 0, 
+
+
+def graffiti_static():
+    return bytes([
+        13, 68, 79, 79, 68, 1, 0, 42, 2, 100, 128, 0, 32, 50, 0, 0
+    ])
 
 ideal_mode = {
     'blurred_scroll': 9,

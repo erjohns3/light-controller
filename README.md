@@ -21,10 +21,18 @@ https://habr.com/ru/articles/722412/
     # C:\Users\veryt\Desktop\adb stuff\puller\FS\data\misc\bluetooth\logs
 
 
-
 doesnt work:
     hcitool rssi "mac address"
     hcitool -i hci0 rssi "0D:9A:5F:FB:74:63"
+
+# snoop log attempt (jan 23 2024)
+    * developer options, enable HCI snoop log
+    * disable bluetooth, enable
+    * restart android
+    * do actions, turn off bluetooth
+    * connect phone and "adb bugreport"
+    * unzip and the relevant file will be in: "/FS/data/misc/bluetooth/logs"
+
 
 
 #### tools to reverse engineer

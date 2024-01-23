@@ -18,46 +18,38 @@ def decrypt(cipher_text):
     decryptor = Cipher(algorithms.AES(encryption_key), modes.ECB(), backend=backend).decryptor()
     return decryptor.update(cipher_text) + decryptor.finalize()
 
+# 0d444f4f4401002
+# 90
+# 264800020320000
+
+
+# 0d 44 4f 4f 44 01 002
+# a0
+# 264800020320000
+
+
+def print_hex_nicely(the_hex):
+    if isinstance(the_hex, bytes):
+        the_hex = the_hex.hex()
+    for index in range(0, len(the_hex) // 2):
+        two = int(the_hex[index*2:(index*2)+2], 16)
+        print(f'{two}, ', end='')
+    print()
 
 
 if __name__ == '__main__':
     to_decrypt = [
-        '7fcd6c7074690e4474ef7d83af74363e',
-        '126896eebcf99aa6385769457d0df8cb',
-        
-        'e3042902634339d76a26a229432bea32',
-        # '1600ff0000ff0000ff0000ff0000ff0000ff00004000ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
-
-
-        'e3042902634339d76a26a229432bea32',
-
-        # '16000000ff0000ff0000ff0000ff0000ff0000ff00ff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-
-        '46e92f832b905433f547bc6cd3e920aa',
-        # '0700140a00140a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-
-        # '020300002a',
-        # '0c060000961216549275b5a245fdab39c44bd4',
-        # '0c09000a961216549275b5a245fdab39c44bd4',
-        # '0c0b000b961216549275b5a245fdab39c44bd4',
-        # '100d0001961216549275b5a245fdab39c44bd4',
-        # '08110001fd',
-        # '18130002fd',
-        # '04820001ae',
-        # '10840002ae',
-        # '020300002a',
-        # '0c060000961216549275b5a245fdab39c44bd4',
-        # '0c09000a961216549275b5a245fdab39c44bd4',
-        # '0c0b000b961216549275b5a245fdab39c44bd4',
-        # '100d0001961216549275b5a245fdab39c44bd4',
-        # '08110001fd',
-        # '18130002fd',
-        # '04820001ae',
-        # '10840002ae',
+        '5b729b0e60c9bebe56a0b88a405078b6', # 0d444f4f440100290264800020320000
+        '935e4c46b2e4852bd5491c656959996d', # 0d444f4f4401002a0264800020320000
     ]
     for hex_version in to_decrypt:
         decrypted_data = decrypt(bytes.fromhex(hex_version))
-        print(f'{decrypted_data.hex()}, used key: {encryption_key.hex()}')
+        
+        hex_stuff = decrypted_data.hex()
+        
+        print(f'{hex_stuff}, used key: {encryption_key.hex()}')
+        print(f'    ', end='')
+        print_hex_nicely(hex_stuff)
 
     # encrypted_cmds = {
     #     'green': '7fcd6c7074690e4474ef7d83af74363e',

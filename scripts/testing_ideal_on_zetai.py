@@ -1,5 +1,6 @@
 import pathlib
 import sys
+import argparse
 
 from bluepy.btle import Peripheral, BTLEException
 
@@ -113,6 +114,7 @@ def send_data(data, device_name, handle=6, encrypt=True, retry_infinite=False):
             if times_retried > 2:
                 time.sleep(4)
 
+
 saved_data = {}
 def send_single_color(device_name, r, g, b, retry_infinite=False):
     data = ideal_protocol.single_color(r=r, g=g, b=b)
@@ -150,7 +152,40 @@ def send_multi_color(device_name, colors, mode, speed, reverse, retry_infinite=F
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Connect to a strip and send it data')
+    parser.add_argument('my_arg')
+    args = parser.parse_args()
+
     connected_devices = try_connect_all()
+
+    if args.my_arg:
+        print_green(f'Got arg {args.my_arg}')
+        for device_name in connected_devices:
+            # send_single_color(device_name, 6, 0, 1, retry_infinite=False)
+            # send_single_color(device_name, 0, 0, 10, retry_infinite=False)
+
+            # data = ideal_protocol.enter_diy_command()
+            # send_data(data=data, device_name=device_name, retry_infinite=False)
+
+            # data = ideal_protocol.graffiti(i=0, i2=25, r=100, g=100, b=100)
+            # send_data(data=data, device_name=device_name, retry_infinite=False)
+            
+            data = ideal_protocol.graffiti_static()
+            data_mine = ideal_protocol.graffiti_adapted_to_theirs(i=0, i2=25, r=100, g=100, b=100)
+            print('    mine: ', end="")
+            ideal_encryption.print_hex_nicely(data_mine)
+            print('    theirs: ', end="")
+            ideal_encryption.print_hex_nicely(data)
+
+            send_data(data=data, device_name=device_name, retry_infinite=False)
+
+
+            # data = ideal_protocol.exit_diy_command()
+            # send_data(data=data, device_name=device_name, retry_infinite=False)
+
+
+        disconnect_all()
+        exit()
     try:
         while True:
             cmd_to_run = input(blue(f'Enter "red green blue red2=red green2=green blue2=blue" values 0 - 255\n'))
@@ -179,6 +214,4 @@ if __name__ == '__main__':
         print_stacktrace()
         print_red('NORMAL Exception, stacktrace above')
     finally:
-        for device_name, (iface_index, mac_addr, perph, _) in perphs.items():
-            print_yellow(f'Disconnecting {mac_addr}')
-            perph.disconnect()
+        disconnect_all()
