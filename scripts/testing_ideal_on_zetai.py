@@ -162,13 +162,12 @@ if __name__ == '__main__':
         print_green(f'Got arg {args.my_arg}')
         for device_name in connected_devices:
             # send_single_color(device_name, 6, 0, 1, retry_infinite=False)
-            # send_single_color(device_name, 0, 0, 10, retry_infinite=False)
+            send_single_color(device_name, 0, 0, 10, retry_infinite=False)
+            time.sleep(1)
 
             # data = ideal_protocol.enter_diy_command()
             # send_data(data=data, device_name=device_name, retry_infinite=False)
 
-            # data = ideal_protocol.graffiti(i=0, i2=25, r=100, g=100, b=100)
-            # send_data(data=data, device_name=device_name, retry_infinite=False)
             
             data = ideal_protocol.graffiti_static()
             data_mine = ideal_protocol.graffiti_adapted_to_theirs(i=0, i2=25, r=100, g=100, b=100)
@@ -177,7 +176,7 @@ if __name__ == '__main__':
             print('    theirs: ', end="")
             ideal_encryption.print_hex_nicely(data)
 
-            send_data(data=data, device_name=device_name, retry_infinite=False)
+            send_data(data=data_mine, device_name=device_name, retry_infinite=False)
 
 
             # data = ideal_protocol.exit_diy_command()

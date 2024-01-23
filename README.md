@@ -32,6 +32,7 @@ doesnt work:
     * do actions, turn off bluetooth
     * connect phone and "adb bugreport"
     * unzip and the relevant file will be in: "/FS/data/misc/bluetooth/logs"
+    * filter to "bluetooth.dst == 0d:9a:5f:fb:74:63"
 
 
 

@@ -118,22 +118,22 @@ def graffiti_adapted_to_theirs(i, i2, r, g, b):
     diy_lights = 1
     b_arr = bytes([
         13, 68, 79, 79, 68, 
-        i, 
-        val[0], 
-        val[1], 
-        ideal_mode['walkers'], # getmode
-        50, # speed 
-        r, # rgb.getR() * alpha
-        g, # rgb.getG() * alpha
-        b, # rgb.getB() * alpha
-        diy_lights, # DataManager.getInstance().getDiyLight()
+        1, 
+        0, # val[0], 
+        42, # val[1], 
+        2, # ideal_mode['walkers'], # getmode
+        100, # speed 
+        0, # rgb.getR() * alpha
+        0, # rgb.getG() * alpha
+        0, # rgb.getB() * alpha
+        50, # DataManager.getInstance().getDiyLight()
         0, 0,
     ])
     return b_arr
 
 
-    mine: 13, 68, 79, 79, 68, 0, 0, 25, 4, 50, 100, 100, 100, 1, 0, 0, 
-    theirs: 13, 68, 79, 79, 68, 1, 0, 42, 2, 100, 128, 0, 32, 50, 0, 0, 
+    # mine:   13, 68, 79, 79, 68, 0, 0, 25, 4, 50, 100, 100, 100, 1, 0, 0, 
+    # theirs: 13, 68, 79, 79, 68, 1, 0, 42, 2, 100, 128, 0, 32, 50, 0, 0, 
 
 
 def graffiti_static():
