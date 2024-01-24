@@ -161,26 +161,27 @@ if __name__ == '__main__':
     if args.my_arg:
         print_green(f'Got arg {args.my_arg}')
         for device_name in connected_devices:
-            # send_single_color(device_name, 6, 0, 1, retry_infinite=False)
-            send_single_color(device_name, 0, 0, 10, retry_infinite=False)
+            # send_single_color(device_name, 6, 0, 1)
+            send_single_color(device_name, 0, 0, 10)
             time.sleep(1)
 
-            # data = ideal_protocol.enter_diy_command()
-            # send_data(data=data, device_name=device_name, retry_infinite=False)
+            # send_data(ideal_protocol.enter_diy_command(), device_name)
+
+            send_data(ideal_protocol.out_mode(1), device_name)
 
             
-            data = ideal_protocol.graffiti_static()
-            data_mine = ideal_protocol.graffiti_adapted_to_theirs(i=0, i2=25, r=100, g=100, b=100)
-            print('    mine: ', end="")
-            ideal_encryption.print_hex_nicely(data_mine)
-            print('    theirs: ', end="")
-            ideal_encryption.print_hex_nicely(data)
+            
+            # data = ideal_protocol.graffiti_static()
+            # data_mine = ideal_protocol.graffiti_adapted_to_theirs(i=0, i2=25, r=100, g=100, b=100)
+            # print('    mine: ', end="")
+            # ideal_encryption.print_hex_nicely(data_mine)
+            # print('    theirs: ', end="")
+            # ideal_encryption.print_hex_nicely(data)
 
-            send_data(data=data_mine, device_name=device_name, retry_infinite=False)
+            # send_data(data_mine, device_name)
 
 
-            # data = ideal_protocol.exit_diy_command()
-            # send_data(data=data, device_name=device_name, retry_infinite=False)
+            # send_data(ideal_protocol.exit_diy_command(), device_name)
 
 
         disconnect_all()

@@ -45,8 +45,13 @@ def single_color(r, g, b):
 def enter_diy_command():
     return bytes([6, 83, 77, 86, 69, 87, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
+
 def exit_diy_command():
     return bytes([6, 83, 77, 86, 69, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+def out_mode(flag=1):
+    return bytes([5, 68, 83, 84, 79, 80, flag, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 
 # from "agreement.java" -> called by "BleProtocol.java" in sendLedColor
