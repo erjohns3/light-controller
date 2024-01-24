@@ -161,18 +161,13 @@ if __name__ == '__main__':
     if args.my_arg:
         print_green(f'Got arg {args.my_arg}')
         for device_name in connected_devices:
-            # send_single_color(device_name, 6, 0, 1)
             send_single_color(device_name, 0, 0, 10)
             time.sleep(1)
 
-            send_data(ideal_protocol.enter_diy_mode_try_again(), device_name)
-
-            # send_data(ideal_protocol.enter_diy_command(), device_name)
-
-            # send_data(ideal_protocol.out_mode(0), device_name)
-            send_data(ideal_protocol.working(), device_name)
-
+            send_data(ideal_protocol.enter_diy_mode(), device_name)
+            send_data(ideal_protocol.working_diy_command_pink(), device_name)
             
+
             
             # data = ideal_protocol.graffiti_static()
             # data_mine = ideal_protocol.graffiti_adapted_to_theirs(i=0, i2=25, r=100, g=100, b=100)

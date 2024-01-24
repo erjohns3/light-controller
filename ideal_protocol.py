@@ -42,36 +42,23 @@ def single_color(r, g, b):
     ])
 
 
-def enter_diy_command():
-    return bytes([6, 83, 77, 86, 69, 87, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
-
-def exit_diy_command():
-    return bytes([6, 83, 77, 86, 69, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-
-
-def enter_diy_mode_try_again():
+def enter_diy_mode():
     return bytes([4, 68, 69, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+def working_diy_command_pink():
+    return bytes([
+        13, 68, 79, 79, 68, 1, 0, 49, 2, 100, 128, 0, 32, 50, 0, 0
+    ])
 
 
 def out_mode(flag=1):
     return bytes([5, 68, 83, 84, 79, 80, flag, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 
-def working():
-    return bytes([
-        13, 68, 79, 79, 68, 1, 0, 49, 2, 100, 128, 0, 32, 50, 0, 0
-    ])
 
-
-
-# from "agreement.java" -> called by "BleProtocol.java" in sendLedColor
-# public static byte[] getLedColor(int i) {
-#     LogUtil.e("color:" + ((int) ((byte) i)));
-#     return new byte[]{7, 67, 79, 76, 79, (byte) Color.green(i), (byte) Color.red(i), (byte) Color.blue(i), 0, 0, 0, 0, 0, 0, 0, 0};
-# }
-
-
+# weird helpers
 def int_to_hex_string(i):
     return hex(i)[2:].upper() # no leading 0x
 
@@ -92,38 +79,6 @@ def hex2byte(str):
         i2 += 1
     return bArr
 
-
-# ok i think the pixel by pixel is from DrawActivity.java
-
-# maybe public static void graffiti(final int i, final RGB rgb, final int i2) {
-
-# Sending doodle data: ByteUtils.BinaryToHexString(bArr)
-# Sending doodle data, light position: i2
-# i = light position
-# def graffiti_first_pass(i, i2, r, g, b):
-#     val = hex2byte(int_to_hex_string(i2))
-#     if (len(val) < 2):
-#         print(f'graffiti: len(val) < 2, val: {val}')
-#         val = bytes([0, val[0]])
-#     # alpha = .5 # 0 - 1 transparency
-#     # rgb.getA() == 255 && rgb.getR() == 16 && rgb.getG() == 16 && rgb.getB() == 16) 
-#     diy_lights = 1
-#     b_arr = bytes([
-#         13, 68, 79, 79, 68, 
-#         i, 
-#         val[0], 
-#         val[1], 
-#         ideal_mode['walkers'], # getmode
-#         50, # speed 
-#         r, # rgb.getR() * alpha
-#         g, # rgb.getG() * alpha
-#         b, # rgb.getB() * alpha
-#         diy_lights, # DataManager.getInstance().getDiyLight()
-#         0, 0,
-#     ])
-#     return b_arr
-
-
 def graffiti_adapted_to_theirs(i, i2, r, g, b):
     val = hex2byte(int_to_hex_string(i2))
     if (len(val) < 2):
@@ -134,7 +89,7 @@ def graffiti_adapted_to_theirs(i, i2, r, g, b):
     diy_lights = 1
     b_arr = bytes([
         13, 68, 79, 79, 68, 
-        1, 
+        i, # but i think this is just 1? 
         0, # val[0], 
         42, # val[1], 
         2, # ideal_mode['walkers'], # getmode
@@ -200,7 +155,59 @@ ideal_mode = {
 
 
 
+
+
+
 ########### havent found use yet but maybe useful #############
+
+
+# first pass of graffiti
+# ok i think the pixel by pixel is from DrawActivity.java
+# Sending doodle data: ByteUtils.BinaryToHexString(bArr)
+# Sending doodle data, light position: i2
+# i = light position
+# def graffiti_first_pass(i, i2, r, g, b):
+#     val = hex2byte(int_to_hex_string(i2))
+#     if (len(val) < 2):
+#         print(f'graffiti: len(val) < 2, val: {val}')
+#         val = bytes([0, val[0]])
+#     # alpha = .5 # 0 - 1 transparency
+#     # rgb.getA() == 255 && rgb.getR() == 16 && rgb.getG() == 16 && rgb.getB() == 16) 
+#     diy_lights = 1
+#     b_arr = bytes([
+#         13, 68, 79, 79, 68, 
+#         i, 
+#         val[0], 
+#         val[1], 
+#         ideal_mode['walkers'], # getmode
+#         50, # speed 
+#         r, # rgb.getR() * alpha
+#         g, # rgb.getG() * alpha
+#         b, # rgb.getB() * alpha
+#         diy_lights, # DataManager.getInstance().getDiyLight()
+#         0, 0,
+#     ])
+#     return b_arr
+
+
+
+# old musings
+# from "agreement.java" -> called by "BleProtocol.java" in sendLedColor
+# public static byte[] getLedColor(int i) {
+#     LogUtil.e("color:" + ((int) ((byte) i)));
+#     return new byte[]{7, 67, 79, 76, 79, (byte) Color.green(i), (byte) Color.red(i), (byte) Color.blue(i), 0, 0, 0, 0, 0, 0, 0, 0};
+# }
+
+# old diy commands that don't match the working one above
+# def enter_diy_command():
+#     return bytes([6, 83, 77, 86, 69, 87, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+# def exit_diy_command():
+#     return bytes([6, 83, 77, 86, 69, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+
 
 
 # def single_color_old(r, g, b, r2=None, g2=None, b2=None, speed=80, saturation=100):
