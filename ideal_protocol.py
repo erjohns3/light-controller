@@ -50,8 +50,19 @@ def exit_diy_command():
     return bytes([6, 83, 77, 86, 69, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 
+def enter_diy_mode_try_again():
+    return bytes([4, 68, 69, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
 def out_mode(flag=1):
     return bytes([5, 68, 83, 84, 79, 80, flag, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+def working():
+    return bytes([
+        13, 68, 79, 79, 68, 1, 0, 49, 2, 100, 128, 0, 32, 50, 0, 0
+    ])
+
 
 
 # from "agreement.java" -> called by "BleProtocol.java" in sendLedColor

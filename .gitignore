@@ -10,3 +10,4 @@ exported_dyi.pcap
 more_dump.csv
 more_dump_last_16_bytes.csv
 diy2.pcapng
+*.log

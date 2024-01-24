@@ -31,9 +31,14 @@ def decrypt(cipher_text):
 def print_hex_nicely(the_hex):
     if isinstance(the_hex, bytes):
         the_hex = the_hex.hex()
-    for index in range(0, len(the_hex) // 2):
+
+    last = (len(the_hex) // 2) - 1
+    for index in range(0, last + 1):
+        comma = ', '
+        if index == last:
+            comma = ''
         two = int(the_hex[index*2:(index*2)+2], 16)
-        print(f'{two}, ', end='')
+        print(f'{two}{comma}', end='')
     print()
 
 

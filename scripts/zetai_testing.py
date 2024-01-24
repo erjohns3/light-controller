@@ -165,9 +165,12 @@ if __name__ == '__main__':
             send_single_color(device_name, 0, 0, 10)
             time.sleep(1)
 
+            send_data(ideal_protocol.enter_diy_mode_try_again(), device_name)
+
             # send_data(ideal_protocol.enter_diy_command(), device_name)
 
-            send_data(ideal_protocol.out_mode(1), device_name)
+            # send_data(ideal_protocol.out_mode(0), device_name)
+            send_data(ideal_protocol.working(), device_name)
 
             
             
