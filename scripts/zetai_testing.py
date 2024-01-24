@@ -151,6 +151,7 @@ def send_multi_color(device_name, colors, mode, speed, reverse, retry_infinite=F
     return True
 
 
+# sending a DIY command without a DIY mode set will cause the strip to go back INTO the DIY position it was before? maybe useful...
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Connect to a strip and send it data')
     parser.add_argument('my_arg', nargs='?')
@@ -162,24 +163,16 @@ if __name__ == '__main__':
         print_green(f'Got arg {args.my_arg}')
         for device_name in connected_devices:
             send_single_color(device_name, 0, 0, 10)
-            time.sleep(1)
+            time.sleep(3)
 
             send_data(ideal_protocol.enter_diy_mode(), device_name)
-            send_data(ideal_protocol.working_diy_command_pink(), device_name)
+            # send_data(ideal_protocol.working_diy_command_pink(), device_name)
             
-
-            
-            # data = ideal_protocol.graffiti_static()
-            # data_mine = ideal_protocol.graffiti_adapted_to_theirs(i=0, i2=25, r=100, g=100, b=100)
-            # print('    mine: ', end="")
-            # ideal_encryption.print_hex_nicely(data_mine)
-            # print('    theirs: ', end="")
-            # ideal_encryption.print_hex_nicely(data)
-
-            # send_data(data_mine, device_name)
-
-
-            # send_data(ideal_protocol.exit_diy_command(), device_name)
+            for led_index in range(0, 100):
+                print(f'{led_index=}')
+                data = ideal_protocol.graffiti_adapted_to_theirs(led_index, r=255, g=0, b=0)
+                send_data(data, device_name)
+                # time.sleep(.1)
 
 
         disconnect_all()

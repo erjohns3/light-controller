@@ -1,3 +1,6 @@
+# the decompiled bluetooth code is in /home/andrew/programming/random/bluetooth
+
+
 import pathlib
 import sys
 
@@ -42,6 +45,9 @@ def single_color(r, g, b):
     ])
 
 
+# def out_mode(flag=1):
+#     return bytes([5, 68, 83, 84, 79, 80, flag, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
 
 def enter_diy_mode():
     return bytes([4, 68, 69, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
@@ -53,20 +59,15 @@ def working_diy_command_pink():
     ])
 
 
-def out_mode(flag=1):
-    return bytes([5, 68, 83, 84, 79, 80, flag, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-
-
-
 # weird helpers
 def int_to_hex_string(i):
-    return hex(i)[2:].upper() # no leading 0x
+    return hex(i)[2:].upper().zfill(2) # no leading 0x
 
 def hex2byte(str):
     print(f'hex2byte: {str}')
     if (len(str) % 2 != 0):
         raise Exception("str len must be even")
-    bArr = bytes()
+    arr = bytes()
     i = 0
     i2 = 0
     while (i < len(str) // 2):
@@ -74,33 +75,34 @@ def hex2byte(str):
         i3 = i + 1
         s += str[i]
         s += str[i3]
-        bArr += int.to_bytes(int(s, 16) & 255)
+        arr += int.to_bytes(int(s, 16) & 255)
         i = i3 + 1
         i2 += 1
-    return bArr
+    return arr
 
-def graffiti_adapted_to_theirs(i, i2, r, g, b):
-    val = hex2byte(int_to_hex_string(i2))
+
+# this was the OG name in the code, inside of smartlights/BleProtocol.java
+def graffiti(led_index, r, g, b):
+    assert 0 <= led_index <= 99
+    val = hex2byte(int_to_hex_string(led_index))
     if (len(val) < 2):
         print(f'graffiti: len(val) < 2, val: {val}')
         val = bytes([0, val[0]])
-    # alpha = .5 # 0 - 1 transparency
     # rgb.getA() == 255 && rgb.getR() == 16 && rgb.getG() == 16 && rgb.getB() == 16) 
     diy_lights = 1
-    b_arr = bytes([
-        13, 68, 79, 79, 68, 
-        i, # but i think this is just 1? 
-        0, # val[0], 
-        42, # val[1], 
+    return bytes([
+        13, 68, 79, 79, 68,
+        1, # originally i, but i think this might just always be 1? check. 
+        val[0], # val[0],
+        val[1], # val[1], 
         2, # ideal_mode['walkers'], # getmode
         100, # speed 
-        0, # rgb.getR() * alpha
-        0, # rgb.getG() * alpha
-        0, # rgb.getB() * alpha
+        r, # rgb.getR() * alpha
+        g, # rgb.getG() * alpha
+        b, # rgb.getB() * alpha
         50, # DataManager.getInstance().getDiyLight()
         0, 0,
     ])
-    return b_arr
 
 
     # mine:   13, 68, 79, 79, 68, 0, 0, 25, 4, 50, 100, 100, 100, 1, 0, 0, 

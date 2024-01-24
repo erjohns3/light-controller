@@ -1,31 +1,13 @@
-# scan for bulb IP changes, might want to set static IPs
-python -m tinytuya wizard
-kasa --json > kasa_info.json
-
-# guy who reverse engineered
-https://habr.com/ru/articles/722412/
-    public static void sendColor(DataManager dataManager, int i) { 
-        from smartlights/ folder
-
-    JoinGroupRequest = 1
-    Rgb = 2
-    Rhythm = 3
-    Timer = 4
-    RgbLineSequence = 5
-    Speed = 6
-    Light = 7
-
-# wireshark trace
-    # .\adb.exe bugreport LOL
-    # unzip
-    # C:\Users\veryt\Desktop\adb stuff\puller\FS\data\misc\bluetooth\logs
+# notes
+* how to scan for bulb IP changes, might want to set static IPs
+    * `python -m tinytuya wizard`
+    * `kasa --json > kasa_info.json`
+* the decompiled bluetooth code is in /home/andrew/programming/random/bluetooth
+* [guy who reverse engineered](https://habr.com/ru/articles/722412/)
 
 
-doesnt work:
-    hcitool rssi "mac address"
-    hcitool -i hci0 rssi "0D:9A:5F:FB:74:63"
 
-# snoop log attempt (jan 23 2024)
+# snoop log on android to wireshark
     * developer options, enable HCI snoop log
     * disable bluetooth, enable
     * restart android
@@ -36,41 +18,27 @@ doesnt work:
 
 
 
-#### tools to reverse engineer
-jadx (34k stars)
-apktool (17k stars)
-
-
-#### pulling from android
-adb shell pm list packages
-    adb shell pm list packages -f -3
-adb shell pm path com.tech.idealled
-
-
-FAILED:
-    adb backup -f myAndroidBackup.ab com.tech.idealled
-
-
-adb backup -f my_backup.ab -all
-abe unpack my_backup.ab new.tar ok
-
-
-#### to root
-https://github.com/topjohnwu/Magisk
-
-
-#### using jadx
+#### using jadx to decompile the apk (worked)
 sudo archlinux-java status
 sudo archlinux-java set java-17-openjdk
 jadx base.apk
 jadx-gui base.apk
 
 
-#### relevent files
-sources/com/tech/smartlights
+#### to root android (didn't use, but looks right)
+https://github.com/topjohnwu/Magisk
+
 
 
 #### old
+
+doesnt work:
+    hcitool rssi "mac address"
+    hcitool -i hci0 rssi "0D:9A:5F:FB:74:63"
+
+
+
+
 
 # sudo hcitool lescan > scan.temp
 # sort scan.temp | uniq
