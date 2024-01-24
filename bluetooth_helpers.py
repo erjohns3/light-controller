@@ -249,8 +249,31 @@ def turn_on(device_name, retry_infinite=False):
 def turn_off(device_name, retry_infinite=False):
     return send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name, retry_infinite=retry_infinite)
 
-
+import random
 if __name__ == '__main__':
+    to_do_devices = ['Living Left Strip', 'Living Right Strip']
+    for device_name in to_do_devices:
+        connect_device(device_name)
+        send_single_color(device_name, 0, 0, 0)
+
+    while True:
+        for color in range(0, 3):
+            colors = [0, 0, 0]
+            colors[color] = 255
+
+            lights = []
+            for device_name in to_do_devices:
+                for index in range(0, 100):
+                    lights.append((device_name, index))
+            random.shuffle(lights)
+
+            for device_name, led_index in lights:
+                send_individual_led_color(device_name, led_index, *colors)
+                time.sleep(.03)
+    disconnect_all()
+
+    exit()
+
     try_connect_all()
     try:
         while True:
