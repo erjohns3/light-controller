@@ -153,7 +153,7 @@ def send_multi_color(device_name, colors, mode, speed, reverse, retry_infinite=F
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Connect to a strip and send it data')
-    parser.add_argument('my_arg')
+    parser.add_argument('my_arg', nargs='?')
     args = parser.parse_args()
 
     connected_devices = try_connect_all()

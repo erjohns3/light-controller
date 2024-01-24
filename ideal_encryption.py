@@ -40,6 +40,7 @@ def print_hex_nicely(the_hex):
 if __name__ == '__main__':
     just_print = [
         '0270617373',
+        '5eb9c3c21f0457240f0c39e0d0953039',
     ]
     for hex_version in just_print:
         print(f'    ', end='')
