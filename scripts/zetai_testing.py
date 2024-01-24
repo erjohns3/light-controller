@@ -1,6 +1,7 @@
 import pathlib
 import sys
 import argparse
+import random
 
 from bluepy.btle import Peripheral, BTLEException
 
@@ -151,6 +152,21 @@ def send_multi_color(device_name, colors, mode, speed, reverse, retry_infinite=F
     return True
 
 
+diy_state = False
+# !TODO persist state in saved_data somehow. first test if it remembers state in diy mode after a disconnect
+def send_individual_led_color(device_name, led_index, r, g, b, retry_infinite=False):
+    global diy_state
+    if not diy_state:
+        if not send_data(data=ideal_protocol.enter_diy_mode(), device_name=device_name, retry_infinite=retry_infinite):
+            return False
+        diy_state = True
+
+    data = ideal_protocol.graffiti(led_index, r, g, b)
+    send_data(data, device_name, retry_infinite=retry_infinite)
+    return True
+
+
+
 # sending a DIY command without a DIY mode set will cause the strip to go back INTO the DIY position it was before? maybe useful...
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Connect to a strip and send it data')
@@ -162,20 +178,18 @@ if __name__ == '__main__':
     if args.my_arg:
         print_green(f'Got arg {args.my_arg}')
         for device_name in connected_devices:
-            send_single_color(device_name, 0, 0, 10)
+            send_single_color(device_name, 1, 0, 0)
             time.sleep(3)
-
-            send_data(ideal_protocol.enter_diy_mode(), device_name)
-            # send_data(ideal_protocol.working_diy_command_pink(), device_name)
-            
-            for led_index in range(0, 100):
-                print(f'{led_index=}')
-                data = ideal_protocol.graffiti_adapted_to_theirs(led_index, r=255, g=0, b=0)
-                send_data(data, device_name)
-                # time.sleep(.1)
-
-
-        disconnect_all()
+            while True:
+                for color in range(3):
+                    color_arr = [0, 0, 0]
+                    color_arr[color] = 1
+                    for led_index in range(0, 100):
+                        r, g, b = color_arr
+                        # b = random.randint(0, 255)
+                        send_individual_led_color(device_name, led_index, r, g, b)
+                    time.sleep(1)
+            disconnect_all()
         exit()
     try:
         while True:

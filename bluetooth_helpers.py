@@ -219,6 +219,20 @@ def send_multi_color(device_name, colors, mode, speed, reverse, retry_infinite=F
     return True
 
 
+diy_state = False
+# !TODO persist state in saved_data somehow. first test if it remembers state in diy mode after a disconnect
+def send_individual_led_color(device_name, led_index, r, g, b, retry_infinite=False):
+    global diy_state
+    if not diy_state:
+        if not send_data(data=ideal_protocol.enter_diy_mode(), device_name=device_name, retry_infinite=retry_infinite):
+            return False
+        diy_state = True
+
+    data = ideal_protocol.graffiti(led_index, r, g, b)
+    send_data(data, device_name, retry_infinite=retry_infinite)
+    return True
+
+
 def turn_on(device_name, retry_infinite=False):
     if device_name not in saved_data:
         print_yellow(f'Warning, turning on to normal "warm" because havent sent anything to this {device_name} yet')

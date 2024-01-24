@@ -64,7 +64,6 @@ def int_to_hex_string(i):
     return hex(i)[2:].upper().zfill(2) # no leading 0x
 
 def hex2byte(str):
-    print(f'hex2byte: {str}')
     if (len(str) % 2 != 0):
         raise Exception("str len must be even")
     arr = bytes()
@@ -86,10 +85,7 @@ def graffiti(led_index, r, g, b):
     assert 0 <= led_index <= 99
     val = hex2byte(int_to_hex_string(led_index))
     if (len(val) < 2):
-        print(f'graffiti: len(val) < 2, val: {val}')
         val = bytes([0, val[0]])
-    # rgb.getA() == 255 && rgb.getR() == 16 && rgb.getG() == 16 && rgb.getB() == 16) 
-    diy_lights = 1
     return bytes([
         13, 68, 79, 79, 68,
         1, # originally i, but i think this might just always be 1? check. 
@@ -101,7 +97,7 @@ def graffiti(led_index, r, g, b):
         g, # rgb.getG() * alpha
         b, # rgb.getB() * alpha
         50, # DataManager.getInstance().getDiyLight()
-        0, 0,
+        0, 0 # idk
     ])
 
 
