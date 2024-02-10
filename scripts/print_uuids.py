@@ -12,12 +12,45 @@ import ideal_encryption
 import ideal_protocol
 import devices
 
-interested_lights = ['Dining Right Strip']
-interested_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in interested_lights}
 
+
+
+antenna_bt_lights = [
+    'Anteroom Strip',
+    'Living Right Strip',
+    'Living Left Strip',
+
+    'Kitchen Left Strip',
+    'Kitchen Right Strip',
+
+    'Kitchen Sink Strip',
+    'Kitchen Stove Strip',
+]
+
+tp_link_bt_lights = [
+    'Entryway Strip',
+    'Dining Right Strip',
+    'Dining Left Strip',
+]
+
+basement_bt_lights = [
+    'Basement Front Strip',
+    'Basement Back Strip',
+]
+
+antenna_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in antenna_bt_lights}
+tp_link_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in tp_link_bt_lights}
+basement_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in basement_bt_lights}
+
+# hciconfig -a -> hci0    FOR DETAILED INFO
 bd_addr_to_bt = {
-    '38:DE:AD:35:7B:30': interested_lights,
+    '00:E0:03:00:03:20': antenna_bt_lights,
+    '00:1A:7D:DA:71:15': tp_link_bt_lights,
+    '00:E0:4C:6E:8C:03': basement_bt_lights,
+    # 'D8:3A:DD:49:62:B0': built_in_rasp_pi_bt, # have this rfkilled right now
 }
+
+
 def get_iface_index_to_mac():
     building = {}
     retcode, stdout, stderr = run_command_blocking([
