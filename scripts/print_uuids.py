@@ -16,26 +16,26 @@ import devices
 
 
 antenna_bt_lights = [
-    'Anteroom Strip',
+    # 'Anteroom Strip',
     'Living Right Strip',
-    'Living Left Strip',
+    # 'Living Left Strip',
 
-    'Kitchen Left Strip',
-    'Kitchen Right Strip',
+    # 'Kitchen Left Strip',
+    # 'Kitchen Right Strip',
 
-    'Kitchen Sink Strip',
-    'Kitchen Stove Strip',
+    # 'Kitchen Sink Strip',
+    # 'Kitchen Stove Strip',
 ]
 
 tp_link_bt_lights = [
-    'Entryway Strip',
+    # 'Entryway Strip',
     'Dining Right Strip',
-    'Dining Left Strip',
+    # 'Dining Left Strip',
 ]
 
 basement_bt_lights = [
-    'Basement Front Strip',
-    'Basement Back Strip',
+    # 'Basement Front Strip',
+    # 'Basement Back Strip',
 ]
 
 antenna_bt_lights = {name:mac for name, mac in devices.STRIP_MAC_ADDRS.items() if name in antenna_bt_lights}
@@ -95,6 +95,12 @@ def try_connect_all():
         characteristic = try_connect(iface_index, device_name, mac_addr, perph)
         if characteristic:
             print_green(f'Connected to {device_name}')        
+            print(f'    {perph=}')
+            print(f'    {perph.getServices()}')
+            print(f'    {perph.getCharacteristics()}')
+            print(f'    {perph.getDescriptors()}')
+
+
             perphs[device_name] = [iface_index, mac_addr, perph, characteristic]
             devices_connected_to.append(device_name)
         else:
@@ -126,13 +132,7 @@ def try_connect(iface_index, device_name, mac_addr, perph):
 if __name__ == '__main__':
     connected_devices = try_connect_all()
     try:
-        for device_name, (iface_index, mac_addr, perph, _) in list(perphs.items()):
-            print(f'Connected to {device_name}')
-            print(f'    {perph=}')
-            print(f'    {perph.getServices()}')
-            print(f'    {perph.getCharacteristics()}')
-            print(f'    {perph.getDescriptors()}')
-
+        pass
 
     except BTLEException as e:
         print_stacktrace()
