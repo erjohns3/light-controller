@@ -46,7 +46,7 @@ async def scan():
     for device in devices:
         print_blue(f'Found: {device}, {type(device)}, {device.rssi}, {device.address}, {device.name}, {device.details}')
         # get mac address, not device.address which is the UUID, and not the name which is the name of the device
-        m
+        
 
 asyncio.run(scan())
 exit()
