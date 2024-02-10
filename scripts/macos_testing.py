@@ -46,7 +46,7 @@ async def scan():
     for device in devices:
         if is_linux():
             print_yellow(f'Found: {device.address}')
-            details = device.details
+            details = device.details.get('props', {})
             print(details)
             # print(f'    {thing["props"].get(["UUIDs"], None)}')
         else:
