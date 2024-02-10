@@ -17,10 +17,10 @@ import devices
 
 antenna_bt_lights = [
     # 'Anteroom Strip',
-    'Living Right Strip',
+    # 'Living Right Strip',
     # 'Living Left Strip',
 
-    # 'Kitchen Left Strip',
+    'Kitchen Left Strip',
     # 'Kitchen Right Strip',
 
     # 'Kitchen Sink Strip',
