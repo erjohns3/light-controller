@@ -44,7 +44,7 @@ MODEL_NBR_UUID = '2A24'
 async def scan():
     devices = await BleakScanner.discover()
     for device in devices:
-        print_blue(f'Found: {device}, {type(device)}, {device.rssi}, {device.address}, {device.name}, {device.details}')
+        print_blue(f'Found: {device}, {type(device)}, {device.rssi}, {device.address}, {device.name}, {device.details=}')
         # get mac address, not device.address which is the UUID, and not the name which is the name of the device
         
 
