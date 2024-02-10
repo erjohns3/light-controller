@@ -48,7 +48,7 @@ async def scan():
             print_yellow(f'Found: {device.address}')
             for thing in device.details:
                 print(thing)
-                print(f'    {thing["props"].get(["UUIDs"], None)}')
+                # print(f'    {thing["props"].get(["UUIDs"], None)}')
         else:
             print_blue(f'Found: {device}, {type(device)}, {device.rssi}, {device.address}, {device.name}, {device.details=}')
 
