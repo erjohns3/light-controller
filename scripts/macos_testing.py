@@ -19,24 +19,7 @@ bd_addr_to_bt = {
     '38:DE:AD:35:7B:30': interested_lights,
 }
 
-address = '24:71:89:cc:09:05'
-MODEL_NBR_UUID = '2A24'
-
-
-# async with BleakClient(myDevice) as client:
-#     if (not client.is_connected):
-#         raise "client not connected"
-#     # char_bytes = await client.read_gatt_char(character_uuid) 
-#     # name = bytearray.decode(char_bytes)
-#     # print('hex', char_bytes.hex(' '))
-
-
-#     await client.start_notify(character_uuid, data_callback)
-#     await asyncio.sleep(10)
-#     await client.stop_notify(character_uuid)
-
-# def data_callback(handle, data):
-#     print(handle, data.hex(' '))
+relevant_char = 'd44bc439-abfd-45a2-b575-925416129600'
 
 
 
@@ -50,8 +33,21 @@ async def scan():
             print(details)
             # print(f'    {thing["props"].get(["UUIDs"], None)}')
         else:
-            print_blue(f'Found: {device}, {type(device)}, {device.rssi}, {device.address}, {device.name}, {device.details=}')
+            # print_blue(f'Found: {device}, {type(device)}, {device.rssi}, {device.address}, {device.name}, {device.details=}')
+            input(f'Try {device.address}?')
+            try:
+                async with BleakClient(device) as client:
+                    if (not client.is_connected):
+                        raise "client not connected"
+                    char_bytes = await client.read_gatt_char(relevant_char)
+                    data = ideal_protocol.single_color(255, 0, 0)
+                    await client.write_gatt_descriptor(6, data)
+                    # name = bytearray.decode(char_bytes)
+                    print(f'{device.address} - {name}')
+            except:
+                print_red(f'{device.address} - Error reading char')
 
+            
         # get mac address, not device.address which is the UUID, and not the name which is the name of the device
         
 
