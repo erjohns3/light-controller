@@ -101,7 +101,7 @@ def refresh_configs(first_run=False):
                 elif pattern_target == 'All':
                     device_names = list(devices.DEVICES.keys())
                 elif pattern_target == 'All Bulbs':
-                    device_names = [name for name, device in devices.DEVICES.items() if device['model'] == 'tuya']
+                    device_names = [name for name, device in devices.DEVICES.items() if (device['model'] == 'tuya' or device['model'] == 'kasa bulb')]
                 elif pattern_target == 'All Strips':
                     device_names = [name for name, device in devices.DEVICES.items() if device['model'] == 'strip']
                 else:
@@ -109,7 +109,7 @@ def refresh_configs(first_run=False):
                     for device_name, device in devices.DEVICES.items():
                         if 'bulbs' not in pattern_target.lower() and device['model'] == 'strip':
                             potential_devices.add(device_name)
-                        if 'strips' not in pattern_target.lower() and device['model'] == 'tuya':
+                        if 'strips' not in pattern_target.lower() and (device['model'] == 'tuya' or device['model'] == 'kasa bulb'):
                             potential_devices.add(device_name)
     
                     for group_name, rooms in devices.ROOM_GROUPS.items():
@@ -420,21 +420,25 @@ def strip_handler(device_name):
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
     device_events[device_name] = threading.Event()
 
-    current_state[device_name]['online'] = bluetooth_helpers.connect_device(device_name)
+    # current_state[device_name]['online'] = bluetooth_helpers.connect_device(device_name)
     queue_broadcast_device_state(device_name)
 
     desired = desired_state[device_name]
     current = current_state[device_name]
     event = device_events[device_name]
 
-    num = 0
+
+    event.set()
+    resend = 0
     
     while True:
         event.wait()
         event.clear()
 
-        # if num % 12 == 0:
-        #     current['val'] = -1
+        if not current['online']:
+            current['pattern'] = None
+            current['online'] = bluetooth_helpers.connect_device(device_name)
+                
 
         changed = False
         sleep = 0
@@ -448,8 +452,15 @@ def strip_handler(device_name):
             if pattern['mode'] == 'static':
                 h, s = pattern['hue'], pattern['sat']
                 r, g, b = hsv_to_rgb(h, s, total_val)
-                if not bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=True):
-                    continue
+                if bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=False):
+                    current['online'] = True
+                    current['pattern'] = desired['pattern']
+                    current['val'] = total_val
+                    changed = True
+                elif current['online']:
+                    current['online'] = False
+                    changed = True
+                    resend = 3
             else:
                 speed, mode = pattern['speed'], pattern['mode']                
                 curr_colors = []
@@ -463,22 +474,36 @@ def strip_handler(device_name):
                     h, s = color_dict['hue'], color_dict['sat']
                     total_val *= val_mult
                     curr_colors.append(hsv_to_rgb(h, s, total_val))
-                if not bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=True):
-                    continue
+                if bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=False):
+                    current['online'] = True
+                    current['pattern'] = desired['pattern']
+                    current['val'] = total_val
+                    changed = True
+                elif current['online']:
+                    current['online'] = False
+                    changed = True
+                    resend = 3
                 sleep = 0.03
 
-            current['pattern'] = desired['pattern']
-            current['val'] = total_val
-            changed = True
-
         if desired['power'] and not current['power']:
-            bluetooth_helpers.turn_on(device_name, retry_infinite=True)
-            current['power'] = True
-            changed = True
+            if bluetooth_helpers.turn_on(device_name, retry_infinite=False):
+                current['online'] = True
+                current['power'] = True
+                changed = True
+            elif current['online']:
+                current['online'] = False
+                changed = True
+                resend = 3
+
         elif not desired['power'] and current['power']:
-            bluetooth_helpers.turn_off(device_name, retry_infinite=True)
-            current['power'] = False
-            changed = True
+            if bluetooth_helpers.turn_off(device_name, retry_infinite=False):
+                current['online'] = True
+                current['power'] = False
+                changed = True
+            elif current['online']:
+                current['online'] = False
+                changed = True
+                resend = 3
 
         if changed:
             queue_broadcast_device_state(device_name)
@@ -486,7 +511,10 @@ def strip_handler(device_name):
         if sleep > 0:
             time.sleep(sleep)
         
-        num += 1
+        if resend > 0:
+            event.set()
+        
+        resend -= 1
 
 
 def tuya_handler(device_name):

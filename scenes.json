@@ -4,19 +4,33 @@
         "Living Room Strips": {"pattern": "warm", "val": 100}
     },
 
-    "Night Chill": { 
-        "First Floor Strips": {"pattern": "warm", "val": 30},
-        "First Floor Bulbs": {"power": false}
-    },
-
     "Day Chill": {
         "First Floor Strips": {"pattern": "warm", "val": 100},
-        "First Floor Bulbs": {"power": false}
+        "Living Left Bulb": {"power": false},
+        "Living Right Bulb": {"power": false},
+        "Living Plant Bulb": {"pattern": "warm", "val": 50},
+        "Entryway Bulb": {"power": false},
+        "Anteroom Bulb": {"pattern": "warm", "val": 50},
+        "Closet Bulb": {"pattern": "warm", "val": 5},
+        "Kitchen Bulb": {"pattern": "warm", "val": 50},
+        "Dining Bulb": {"pattern": "warm", "val": 100},
+        "Basement Stairs Bulb": {"pattern": "warm", "val": 10}
     },
 
     "Projector": {
         "Living Room": {"power": false},
-        "Anteroom": {"power": false}
+        "Anteroom": {"power": false},
+        "Closet Bulb": {"pattern": "warm", "val": 1},
+        "Entryway Strips": {"pattern": "warm", "val": 30},
+        "Entryway Bulb": {"power": false},
+        "Kitchen Strips": {"pattern": "warm", "val": 30},
+        "Kitchen Bulb": {"pattern": "warm", "val": 5}
+    },
+
+    "Night Chill": { 
+        "First Floor Strips": {"pattern": "warm", "val": 30},
+        "First Floor Bulbs": {"power": false},
+        "Basement Stairs Bulb": {"power": false}
     },
 
     "Midnight Chill": { 
@@ -33,29 +47,51 @@
     "Basement Chill": {
         "Basement Strips": {"pattern": "warm", "val": 100},
         "Basement Bulb": {"power": false},
-        "Basement Stairs Bulb": {"power": false},
+        "Basement Stairs Bulb": {"pattern": "warm", "val": 1},
         "Basement Sign": {"power": true}
     },
 
     "Basement Movie": {
         "Basement Strips": {"pattern": "warm", "val": 10},
         "Basement Bulb": {"power": false},
-        "Basement Stairs Bulb": {"power": false},
+        "Basement Stairs Bulb": {"pattern": "warm", "val": 1},
         "Basement Sign": {"power": false}
+    },
+
+    "Vapor Wave": {
+        "Living Room Strips": {"pattern": "blue pink scroll"},
+        "Living Room Bulbs": {"pattern": "cyan", "val": 30},
+
+        "Anteroom Strip": {"pattern": "cyan seafoam scroll"},
+        "Anteroom Bulb": {"pattern": "pink", "val": 30},
+
+        "Closet Bulb": {"pattern": "cyan", "val": 30},
+        
+        "Basement Stairs Bulb": {"pattern": "cyan", "val": 30},
+
+        "Entryway Strip": {"pattern": "cyan seafoam scroll"},
+        "Entryway Bulb": {"pattern": "pink", "val": 30},
+
+        "Kitchen Strips": {"pattern": "blue pink scroll"},
+        "Kitchen Bulb": {"pattern": "cyan", "val": 30},
+
+        "Dining Strips": {"pattern": "blue pink scroll"},
+        "Dining Bulb": {"pattern": "cyan", "val": 30}
     },
 
     "Halloween": {
         "Living Room Strips": {"pattern": "orange green scroll"},
-        "Living Room Bulbs": {"pattern": "orange"},
+        "Living Room Bulbs": {"pattern": "orange", "val": 30},
 
         "Anteroom Strip": {"pattern": "red purple scroll"},
         "Anteroom Bulb": {"pattern": "green", "val": 50},
         "Closet Bulb": {"pattern": "green", "val": 50},
-        "Basement Stairs Bulb": {"pattern": "red"},
+        "Basement Stairs Bulb": {"pattern": "red", "val": 30},
         "Basement Bulb": {"power": false},
 
         "Entryway Strip": {"pattern": "warm", "val": 2},
         "Entryway Bulb": {"power": false},
+        "Porch Bulb": {"pattern": "red", "val": 10},
 
         "Kitchen Strips": {"pattern": "red purple scroll"},
         "Kitchen Bulb": {"pattern": "purple", "val": 50},
@@ -66,12 +102,12 @@
 
     "Halloween 2": {
         "Living Room Strips": {"pattern": "orange green scroll"},
-        "Living Room Bulbs": {"pattern": "orange"},
+        "Living Room Bulbs": {"pattern": "orange", "val": 30},
 
         "Anteroom Strip": {"pattern": "red purple scroll"},
         "Anteroom Bulb": {"pattern": "green", "val": 50},
         "Closet Bulb": {"pattern": "green", "val": 50},
-        "Basement Stairs Bulb": {"pattern": "red"},
+        "Basement Stairs Bulb": {"pattern": "red", "val": 30},
 
         "Entryway": {"pattern": "red"},
 
@@ -82,10 +118,17 @@
         "Dining Bulb": {"pattern": "green", "val": 50}
     },
 
-    "blue pink scroll": { "First Floor Strips": {"pattern": "blue pink scroll"} },
-    "cyan seafoam scroll": { "First Floor Strips": {"pattern": "cyan seafoam scroll"} },
-    "let them go": { "First Floor Strips": {"pattern": "let them go"} },
-    "Rainbow Strip": { "First Floor Strips": {"pattern": "rainbow"} },
+    "let them go": { 
+        "First Floor Strips": {"pattern": "let them go"},
+        "First Floor Bulbs": {"power": false},
+        "Basement Stairs Bulb": {"power": false}
+
+    },
+    "Rainbow Strip": { 
+        "First Floor Strips": {"pattern": "rainbow"},
+        "First Floor Bulbs": {"power": false},
+        "Basement Stairs Bulb": {"power": false}
+    },
 
     "All Max": { "All": {"pattern": "white", "val": 100} },
 

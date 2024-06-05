@@ -39,21 +39,23 @@ import ideal_protocol
 import devices
 
 antenna_bt_lights = [
-    'Anteroom Strip',
-    'Living Right Strip',
     'Living Left Strip',
+    'Living Right Strip',
+
+    'Anteroom Strip',
 
     'Kitchen Left Strip',
     'Kitchen Right Strip',
-
     'Kitchen Sink Strip',
     'Kitchen Stove Strip',
+
+    'Hot Tub Strip',
 ]
 
 tp_link_bt_lights = [
     'Entryway Strip',
+    # 'Dining Left Strip',
     # 'Dining Right Strip',
-    'Dining Left Strip',
 ]
 
 basement_bt_lights = [
@@ -99,11 +101,15 @@ def ensure_perph(device_name):
             if device_name in name_mac:
                 perphs[device_name] = [iface_index, name_mac[device_name], Peripheral(iface=iface_index), None]
                 return perphs[device_name]
-            else:
-                print_yellow(f'Warning, {device_name} not in {name_mac}, cant build perph')
+            # else:
+            #     print_yellow(f'Warning, {device_name} not in {name_mac}, cant build perph')
+    else:
+        return perphs[device_name]
+    #     print_yellow(f'Warning ensure_perph, {device_name} cant build perph')
 
 
 def connect_device(device_name):
+    print(f'{device_name}: connect device')
     iface_index, mac_addr, perph, _characteristic = ensure_perph(device_name)
     return try_connect(iface_index, device_name, mac_addr, perph)
 
@@ -249,27 +255,53 @@ def turn_on(device_name, retry_infinite=False):
 def turn_off(device_name, retry_infinite=False):
     return send_data(data=ideal_protocol.single_color(r=0, g=0, b=0), device_name=device_name, retry_infinite=retry_infinite)
 
+import colorsys
+def hsv_to_rgb(h, s, v):
+    return tuple(max(0, min(255, round(i * 255))) for i in colorsys.hsv_to_rgb(h/360.0, s/100.0, v/100.0))
+
 import random
+import math
 if __name__ == '__main__':
     to_do_devices = ['Living Left Strip', 'Living Right Strip']
     for device_name in to_do_devices:
         connect_device(device_name)
         send_single_color(device_name, 0, 0, 0)
 
+    colors = [0, 120, 8, 355, 240]
+    for i in range(len(colors)):
+        colors[i] = hsv_to_rgb(colors[i], 100, 100)
+
+    # for device_name in to_do_devices:
+    #     for led_index in range(0, 100):
+    #         send_individual_led_color(device_name, led_index, *colors[led_index % len(colors)])
+
+    hue = 18
+    bright = hsv_to_rgb(hue, 100, 100)
+    dim = hsv_to_rgb(hue, 100, 10)
+
+    offsets = []
+    for index in range(0, 100):
+        offsets.append(random.uniform(0, 2*math.pi))
+    # random.shuffle(lights)
+
+    # for device_name in to_do_devices:
+    #     for led_index in range(0, 100):
+    #         send_individual_led_color(device_name, led_index, *bright)
+
+    # while True:
+    #     for device_name in to_do_devices:
+    #         led_index = random.randint(0, 99)
+    #         send_individual_led_color(device_name, led_index, *dim)
+    #         time.sleep(0.1)
+    #         send_individual_led_color(device_name, led_index, *bright)
+
+    color_index = 0
     while True:
-        for color in range(0, 3):
-            colors = [0, 0, 0]
-            colors[color] = 255
+        for device_name in to_do_devices:
+            for led_index in range(0, 100):
+                send_individual_led_color(device_name, led_index, *colors[color_index % len(colors)])
+        color_index += 1
 
-            lights = []
-            for device_name in to_do_devices:
-                for index in range(0, 100):
-                    lights.append((device_name, index))
-            random.shuffle(lights)
-
-            for device_name, led_index in lights:
-                send_individual_led_color(device_name, led_index, *colors)
-                time.sleep(.03)
     disconnect_all()
 
     exit()

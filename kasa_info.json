@@ -1,25 +1,230 @@
 {
-    "192.168.86.40": {
+    "192.168.86.29": {
+        "system": {
+            "get_sysinfo": {
+                "sw_ver": "1.0.8 Build 220216 Rel.121520",
+                "hw_ver": "2.0",
+                "model": "KL125(US)",
+                "deviceId": "8012A6D993E9FE42501D7F927EE69C4C1F126D6A",
+                "oemId": "8D0E6FB5030F771CEB8EFD81303FA7EF",
+                "hwId": "2E1063761D64B0988243FB36E857430B",
+                "rssi": -31,
+                "latitude_i": 423681,
+                "longitude_i": -714950,
+                "alias": "Living Room Plant",
+                "status": "new",
+                "description": "Smart Wi-Fi LED Bulb with Color Changing",
+                "mic_type": "IOT.SMARTBULB",
+                "mic_mac": "6C5AB071ECC0",
+                "dev_state": "normal",
+                "is_factory": false,
+                "disco_ver": "1.0",
+                "ctrl_protocols": {
+                    "name": "Linkie",
+                    "version": "1.0"
+                },
+                "active_mode": "none",
+                "is_dimmable": 1,
+                "is_color": 1,
+                "is_variable_color_temp": 1,
+                "light_state": {
+                    "on_off": 1,
+                    "mode": "normal",
+                    "hue": 0,
+                    "saturation": 0,
+                    "color_temp": 2500,
+                    "brightness": 100
+                },
+                "preferred_state": [
+                    {
+                        "index": 0,
+                        "hue": 0,
+                        "saturation": 0,
+                        "color_temp": 2700,
+                        "brightness": 100
+                    },
+                    {
+                        "index": 1,
+                        "hue": 179,
+                        "saturation": 100,
+                        "color_temp": 0,
+                        "brightness": 100
+                    },
+                    {
+                        "index": 2,
+                        "hue": 299,
+                        "saturation": 97,
+                        "color_temp": 0,
+                        "brightness": 100
+                    },
+                    {
+                        "index": 3,
+                        "hue": 240,
+                        "saturation": 100,
+                        "color_temp": 0,
+                        "brightness": 100
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.schedule": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 1,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "type": -1,
+                "err_code": 0
+            },
+            "get_realtime": {
+                "err_code": -2000,
+                "err_msg": "member not support"
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 3,
+                        "time": 221
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 2,
+                        "time": 220
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 4,
+                        "time": 298
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "time": 739
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.anti_theft": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 0,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "err_code": -2000,
+                "err_msg": "member not support"
+            }
+        },
+        "smartlife.iot.common.timesetting": {
+            "get_time": {
+                "year": 2024,
+                "month": 6,
+                "mday": 4,
+                "hour": 11,
+                "min": 3,
+                "sec": 1,
+                "err_code": 0
+            },
+            "get_timezone": {
+                "index": 18,
+                "err_code": 0
+            }
+        },
+        "smartlife.iot.common.emeter": {
+            "get_realtime": {
+                "power_mw": 10800,
+                "total_wh": 132,
+                "err_code": 0
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 3,
+                        "energy_wh": 39
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 4,
+                        "energy_wh": 54
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 2,
+                        "energy_wh": 39
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "energy_wh": 132
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "countdown": {
+            "err_code": -2001,
+            "err_msg": "module not support"
+        },
+        "smartlife.iot.common.cloud": {
+            "get_info": {
+                "username": "***REMOVED***",
+                "server": "n-devs.tplinkcloud.com",
+                "binded": 1,
+                "cld_connection": 1,
+                "illegalType": 0,
+                "stopConnect": 0,
+                "tcspStatus": 1,
+                "fwDlPage": "",
+                "tcspInfo": "",
+                "fwNotifyType": -1,
+                "err_code": 0
+            }
+        }
+    },
+    "192.168.86.43": {
         "system": {
             "get_sysinfo": {
                 "sw_ver": "1.0.3 Build 201015 Rel.142523",
                 "hw_ver": "5.0",
                 "model": "HS103(US)",
-                "deviceId": "8006D1E96F1CA058155E7E1C83EC261E1E567DA6",
+                "deviceId": "800625A22DFAB3E2A7E5F8E035E7F17A1EE32F95",
                 "oemId": "211C91F3C6FA93568D818524FE170CEC",
                 "hwId": "B25CBC5351DD892EA69AB42199F59E41",
-                "rssi": -61,
-                "latitude_i": 423681,
-                "longitude_i": -714950,
-                "alias": "Bar Light",
+                "rssi": -57,
+                "latitude_i": 423680,
+                "longitude_i": -714949,
+                "alias": "plug_1",
                 "status": "new",
                 "mic_type": "IOT.SMARTPLUGSWITCH",
                 "feature": "TIM",
-                "mac": "00:31:92:D8:43:07",
+                "mac": "10:27:F5:AA:28:DC",
                 "updating": 0,
                 "led_off": 0,
-                "relay_state": 1,
-                "on_time": 517,
+                "relay_state": 0,
+                "on_time": 0,
                 "icon_hash": "",
                 "dev_name": "Smart Wi-Fi Plug Mini",
                 "active_mode": "none",
@@ -48,15 +253,9 @@
                 "day_list": [
                     {
                         "year": 2024,
-                        "month": 1,
-                        "day": 1,
-                        "time": 1252
-                    },
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "day": 2,
-                        "time": 381
+                        "month": 6,
+                        "day": 4,
+                        "time": 0
                     }
                 ],
                 "err_code": 0
@@ -66,7 +265,17 @@
                     {
                         "year": 2024,
                         "month": 1,
-                        "time": 1633
+                        "time": 15060
+                    },
+                    {
+                        "year": 2024,
+                        "month": 2,
+                        "time": 7382
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "time": 0
                     }
                 ],
                 "err_code": 0
@@ -87,11 +296,11 @@
         "time": {
             "get_time": {
                 "year": 2024,
-                "month": 1,
-                "mday": 2,
-                "hour": 23,
-                "min": 22,
-                "sec": 48,
+                "month": 6,
+                "mday": 4,
+                "hour": 11,
+                "min": 3,
+                "sec": 0,
                 "err_code": 0
             },
             "get_timezone": {
@@ -118,13 +327,13 @@
     "192.168.86.70": {
         "system": {
             "get_sysinfo": {
-                "sw_ver": "1.0.8 Build 221011 Rel.195515",
+                "sw_ver": "1.0.13 Build 240117 Rel.162355",
                 "hw_ver": "5.0",
                 "model": "HS103(US)",
                 "deviceId": "800645A22FE571E3955B5A2B73F12B871F11A185",
                 "oemId": "211C91F3C6FA93568D818524FE170CEC",
                 "hwId": "B25CBC5351DD892EA69AB42199F59E41",
-                "rssi": -47,
+                "rssi": -46,
                 "latitude_i": -1879048193,
                 "longitude_i": -1879048193,
                 "alias": "Mary's Fan",
@@ -141,7 +350,10 @@
                 "dev_name": "Smart Wi-Fi Plug Mini",
                 "active_mode": "schedule",
                 "next_action": {
-                    "type": -1
+                    "type": 1,
+                    "id": "1AA0AD2D232C56E12525B01A21A3CD7C",
+                    "schd_sec": 50400,
+                    "action": 1
                 },
                 "err_code": 0
             }
@@ -193,7 +405,10 @@
                 "err_code": 0
             },
             "get_next_action": {
-                "type": -1,
+                "type": 1,
+                "id": "1AA0AD2D232C56E12525B01A21A3CD7C",
+                "schd_time": 50400,
+                "action": 1,
                 "err_code": 0
             },
             "get_realtime": {
@@ -204,15 +419,27 @@
                 "day_list": [
                     {
                         "year": 2024,
-                        "month": 1,
+                        "month": 6,
                         "day": 1,
                         "time": 480
                     },
                     {
                         "year": 2024,
-                        "month": 1,
+                        "month": 6,
                         "day": 2,
-                        "time": 316
+                        "time": 480
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 3,
+                        "time": 486
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 4,
+                        "time": 0
                     }
                 ],
                 "err_code": 0
@@ -222,7 +449,32 @@
                     {
                         "year": 2024,
                         "month": 1,
-                        "time": 796
+                        "time": 11776
+                    },
+                    {
+                        "year": 2024,
+                        "month": 2,
+                        "time": 6897
+                    },
+                    {
+                        "year": 2024,
+                        "month": 3,
+                        "time": 10058
+                    },
+                    {
+                        "year": 2024,
+                        "month": 4,
+                        "time": 6821
+                    },
+                    {
+                        "year": 2024,
+                        "month": 5,
+                        "time": 8776
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "time": 1446
                     }
                 ],
                 "err_code": 0
@@ -243,11 +495,11 @@
         "time": {
             "get_time": {
                 "year": 2024,
-                "month": 1,
-                "mday": 2,
-                "hour": 23,
-                "min": 22,
-                "sec": 48,
+                "month": 6,
+                "mday": 4,
+                "hour": 11,
+                "min": 3,
+                "sec": 0,
                 "err_code": 0
             },
             "get_timezone": {
@@ -271,24 +523,343 @@
             }
         }
     },
-    "192.168.86.51": {
+    "192.168.86.30": {
+        "system": {
+            "get_sysinfo": {
+                "sw_ver": "1.0.13 Build 240117 Rel.162355",
+                "hw_ver": "5.0",
+                "model": "HS103(US)",
+                "deviceId": "8006212BA22182A1191439A94DC76FA21F11C42B",
+                "oemId": "211C91F3C6FA93568D818524FE170CEC",
+                "hwId": "B25CBC5351DD892EA69AB42199F59E41",
+                "rssi": -50,
+                "latitude_i": -1879048193,
+                "longitude_i": -1879048193,
+                "alias": "Mary's Lamp",
+                "status": "new",
+                "obd_src": "tplink",
+                "mic_type": "IOT.SMARTPLUGSWITCH",
+                "feature": "TIM",
+                "mac": "6C:5A:B0:5B:9C:E4",
+                "updating": 0,
+                "led_off": 0,
+                "relay_state": 0,
+                "on_time": 0,
+                "icon_hash": "",
+                "dev_name": "Smart Wi-Fi Plug Mini",
+                "active_mode": "schedule",
+                "next_action": {
+                    "type": 1,
+                    "id": "7C1C7D914096C9C7459A6273439F38D8",
+                    "schd_sec": 75600,
+                    "action": 1
+                },
+                "err_code": 0
+            }
+        },
+        "schedule": {
+            "get_rules": {
+                "rule_list": [
+                    {
+                        "id": "7C1C7D914096C9C7459A6273439F38D8",
+                        "name": "Schedule Rule",
+                        "enable": 1,
+                        "wday": [
+                            1,
+                            1,
+                            1,
+                            1,
+                            1,
+                            1,
+                            1
+                        ],
+                        "stime_opt": 0,
+                        "smin": 1260,
+                        "sact": 1,
+                        "eact": -1,
+                        "repeat": 1
+                    }
+                ],
+                "version": 2,
+                "enable": 1,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "type": 1,
+                "id": "7C1C7D914096C9C7459A6273439F38D8",
+                "schd_time": 75600,
+                "action": 1,
+                "err_code": 0
+            },
+            "get_realtime": {
+                "err_code": -2,
+                "err_msg": "member not support"
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 1,
+                        "time": 319
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 2,
+                        "time": 293
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 3,
+                        "time": 254
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 4,
+                        "time": 0
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2024,
+                        "month": 4,
+                        "time": 6297
+                    },
+                    {
+                        "year": 2024,
+                        "month": 5,
+                        "time": 10699
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "time": 866
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "anti_theft": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 0,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "err_code": -2,
+                "err_msg": "member not support"
+            }
+        },
+        "time": {
+            "get_time": {
+                "year": 2024,
+                "month": 6,
+                "mday": 4,
+                "hour": 11,
+                "min": 3,
+                "sec": 1,
+                "err_code": 0
+            },
+            "get_timezone": {
+                "index": 18,
+                "err_code": 0
+            }
+        },
+        "cnCloud": {
+            "get_info": {
+                "username": "***REMOVED***",
+                "server": "n-devs.tplinkcloud.com",
+                "binded": 1,
+                "cld_connection": 1,
+                "illegalType": 0,
+                "stopConnect": 0,
+                "tcspStatus": 1,
+                "fwDlPage": "",
+                "tcspInfo": "",
+                "fwNotifyType": -1,
+                "err_code": 0
+            }
+        }
+    },
+    "192.168.86.40": {
+        "system": {
+            "get_sysinfo": {
+                "sw_ver": "1.0.13 Build 240117 Rel.162355",
+                "hw_ver": "5.0",
+                "model": "HS103(US)",
+                "deviceId": "8006D1E96F1CA058155E7E1C83EC261E1E567DA6",
+                "oemId": "211C91F3C6FA93568D818524FE170CEC",
+                "hwId": "B25CBC5351DD892EA69AB42199F59E41",
+                "rssi": -56,
+                "latitude_i": -1879048193,
+                "longitude_i": -1879048193,
+                "alias": "Bar Light",
+                "status": "new",
+                "obd_src": "tplink",
+                "mic_type": "IOT.SMARTPLUGSWITCH",
+                "feature": "TIM",
+                "mac": "00:31:92:D8:43:07",
+                "updating": 0,
+                "led_off": 0,
+                "relay_state": 1,
+                "on_time": 49469,
+                "icon_hash": "",
+                "dev_name": "Smart Wi-Fi Plug Mini",
+                "active_mode": "none",
+                "next_action": {
+                    "type": -1
+                },
+                "err_code": 0
+            }
+        },
+        "schedule": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 1,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "type": -1,
+                "err_code": 0
+            },
+            "get_realtime": {
+                "err_code": -2,
+                "err_msg": "member not support"
+            },
+            "get_daystat": {
+                "day_list": [
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 1,
+                        "time": 1440
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 2,
+                        "time": 1440
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 3,
+                        "time": 186
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "day": 4,
+                        "time": 663
+                    }
+                ],
+                "err_code": 0
+            },
+            "get_monthstat": {
+                "month_list": [
+                    {
+                        "year": 2024,
+                        "month": 1,
+                        "time": 42741
+                    },
+                    {
+                        "year": 2024,
+                        "month": 2,
+                        "time": 39227
+                    },
+                    {
+                        "year": 2024,
+                        "month": 3,
+                        "time": 43515
+                    },
+                    {
+                        "year": 2024,
+                        "month": 4,
+                        "time": 42884
+                    },
+                    {
+                        "year": 2024,
+                        "month": 5,
+                        "time": 44111
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "time": 3729
+                    }
+                ],
+                "err_code": 0
+            }
+        },
+        "anti_theft": {
+            "get_rules": {
+                "rule_list": [],
+                "version": 2,
+                "enable": 0,
+                "err_code": 0
+            },
+            "get_next_action": {
+                "err_code": -2,
+                "err_msg": "member not support"
+            }
+        },
+        "time": {
+            "get_time": {
+                "year": 2024,
+                "month": 6,
+                "mday": 4,
+                "hour": 11,
+                "min": 3,
+                "sec": 0,
+                "err_code": 0
+            },
+            "get_timezone": {
+                "index": 18,
+                "err_code": 0
+            }
+        },
+        "cnCloud": {
+            "get_info": {
+                "username": "***REMOVED***",
+                "server": "n-devs.tplinkcloud.com",
+                "binded": 1,
+                "cld_connection": 1,
+                "illegalType": 0,
+                "stopConnect": 0,
+                "tcspStatus": 1,
+                "fwDlPage": "",
+                "tcspInfo": "",
+                "fwNotifyType": -1,
+                "err_code": 0
+            }
+        }
+    },
+    "192.168.86.44": {
         "system": {
             "get_sysinfo": {
                 "sw_ver": "1.0.9 Build 230210 Rel.135933",
                 "hw_ver": "2.0",
                 "model": "KL125(US)",
-                "deviceId": "80125D40E13047751A9B8B0D4F162A471F13DE82",
+                "deviceId": "80128FAEE24A6A656B1DDCE9984747EB1F22B5D4",
                 "oemId": "8D0E6FB5030F771CEB8EFD81303FA7EF",
                 "hwId": "2E1063761D64B0988243FB36E857430B",
-                "rssi": -60,
+                "rssi": -61,
                 "latitude_i": -1879048193,
                 "longitude_i": -1879048193,
-                "alias": "Basement Bedroom Right",
+                "alias": "Basement Bedroom Left",
                 "status": "new",
                 "obd_src": "tplink",
                 "description": "Smart Wi-Fi LED Bulb with Color Changing",
                 "mic_type": "IOT.SMARTBULB",
-                "mic_mac": "6C5AB071E519",
+                "mic_mac": "6C5AB0E5E328",
                 "dev_state": "normal",
                 "is_factory": false,
                 "disco_ver": "1.0",
@@ -301,12 +872,14 @@
                 "is_color": 1,
                 "is_variable_color_temp": 1,
                 "light_state": {
-                    "on_off": 1,
-                    "mode": "normal",
-                    "hue": 0,
-                    "saturation": 0,
-                    "color_temp": 2500,
-                    "brightness": 100
+                    "on_off": 0,
+                    "dft_on_state": {
+                        "mode": "normal",
+                        "hue": 0,
+                        "saturation": 0,
+                        "color_temp": 2500,
+                        "brightness": 5
+                    }
                 },
                 "preferred_state": [
                     {
@@ -360,15 +933,9 @@
                 "day_list": [
                     {
                         "year": 2024,
-                        "month": 1,
-                        "day": 1,
-                        "time": 173
-                    },
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "day": 2,
-                        "time": 13
+                        "month": 6,
+                        "day": 4,
+                        "time": 2
                     }
                 ],
                 "err_code": 0
@@ -378,7 +945,27 @@
                     {
                         "year": 2024,
                         "month": 1,
-                        "time": 186
+                        "time": 255
+                    },
+                    {
+                        "year": 2024,
+                        "month": 2,
+                        "time": 73
+                    },
+                    {
+                        "year": 2024,
+                        "month": 3,
+                        "time": 7110
+                    },
+                    {
+                        "year": 2024,
+                        "month": 4,
+                        "time": 367
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "time": 2
                     }
                 ],
                 "err_code": 0
@@ -399,11 +986,11 @@
         "smartlife.iot.common.timesetting": {
             "get_time": {
                 "year": 2024,
-                "month": 1,
-                "mday": 2,
-                "hour": 23,
-                "min": 22,
-                "sec": 48,
+                "month": 6,
+                "mday": 4,
+                "hour": 11,
+                "min": 3,
+                "sec": 1,
                 "err_code": 0
             },
             "get_timezone": {
@@ -413,23 +1000,17 @@
         },
         "smartlife.iot.common.emeter": {
             "get_realtime": {
-                "power_mw": 10800,
-                "total_wh": 2,
+                "power_mw": 0,
+                "total_wh": 0,
                 "err_code": 0
             },
             "get_daystat": {
                 "day_list": [
                     {
                         "year": 2024,
-                        "month": 1,
-                        "day": 1,
-                        "energy_wh": 31
-                    },
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "day": 2,
-                        "energy_wh": 2
+                        "month": 6,
+                        "day": 4,
+                        "energy_wh": 0
                     }
                 ],
                 "err_code": 0
@@ -439,7 +1020,27 @@
                     {
                         "year": 2024,
                         "month": 1,
-                        "energy_wh": 33
+                        "energy_wh": 3
+                    },
+                    {
+                        "year": 2024,
+                        "month": 2,
+                        "energy_wh": 3
+                    },
+                    {
+                        "year": 2024,
+                        "month": 3,
+                        "energy_wh": 331
+                    },
+                    {
+                        "year": 2024,
+                        "month": 4,
+                        "energy_wh": 56
+                    },
+                    {
+                        "year": 2024,
+                        "month": 6,
+                        "energy_wh": 0
                     }
                 ],
                 "err_code": 0
@@ -461,196 +1062,6 @@
                 "fwDlPage": "",
                 "tcspInfo": "",
                 "fwNotifyType": -1,
-                "err_code": 0
-            }
-        }
-    },
-    "192.168.86.76": {
-        "system": {
-            "get_sysinfo": {
-                "sw_ver": "1.8.11 Build 191113 Rel.105336",
-                "hw_ver": "1.0",
-                "model": "KL130(US)",
-                "description": "Smart Wi-Fi LED Bulb with Color Changing",
-                "alias": "Door",
-                "mic_type": "IOT.SMARTBULB",
-                "dev_state": "normal",
-                "mic_mac": "B095753C5DBE",
-                "deviceId": "801284DF9F9F8087ABF8253BBDEAA9501CC742ED",
-                "oemId": "ECEF0F3973FD44972286224ACCDA255A",
-                "hwId": "111E35908497A05512E259BB76801E10",
-                "is_factory": false,
-                "disco_ver": "1.0",
-                "ctrl_protocols": {
-                    "name": "Linkie",
-                    "version": "1.0"
-                },
-                "light_state": {
-                    "on_off": 1,
-                    "mode": "normal",
-                    "hue": 118,
-                    "saturation": 100,
-                    "color_temp": 0,
-                    "brightness": 100
-                },
-                "is_dimmable": 1,
-                "is_color": 1,
-                "is_variable_color_temp": 1,
-                "preferred_state": [
-                    {
-                        "index": 0,
-                        "hue": 0,
-                        "saturation": 0,
-                        "color_temp": 2700,
-                        "brightness": 50
-                    },
-                    {
-                        "index": 1,
-                        "hue": 0,
-                        "saturation": 75,
-                        "color_temp": 0,
-                        "brightness": 100
-                    },
-                    {
-                        "index": 2,
-                        "hue": 118,
-                        "saturation": 100,
-                        "color_temp": 0,
-                        "brightness": 100
-                    },
-                    {
-                        "index": 3,
-                        "hue": 240,
-                        "saturation": 75,
-                        "color_temp": 0,
-                        "brightness": 100
-                    }
-                ],
-                "rssi": -60,
-                "active_mode": "none",
-                "heapsize": 305808,
-                "err_code": 0
-            }
-        },
-        "smartlife.iot.common.schedule": {
-            "get_rules": {
-                "rule_list": [],
-                "version": 2,
-                "enable": 1,
-                "err_code": 0
-            },
-            "get_next_action": {
-                "type": -1,
-                "err_code": 0
-            },
-            "get_realtime": {
-                "err_code": -2000,
-                "err_msg": "Method not support"
-            },
-            "get_daystat": {
-                "day_list": [
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "day": 1,
-                        "time": 1438
-                    },
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "day": 2,
-                        "time": 1
-                    }
-                ],
-                "err_code": 0
-            },
-            "get_monthstat": {
-                "month_list": [
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "time": 1439
-                    }
-                ],
-                "err_code": 0
-            }
-        },
-        "smartlife.iot.common.anti_theft": {
-            "get_rules": {
-                "rule_list": [],
-                "version": 2,
-                "enable": 0,
-                "err_code": 0
-            },
-            "get_next_action": {
-                "err_code": -2000,
-                "err_msg": "Method not support"
-            }
-        },
-        "smartlife.iot.common.timesetting": {
-            "get_time": {
-                "year": 2024,
-                "month": 1,
-                "mday": 2,
-                "hour": 23,
-                "min": 22,
-                "sec": 49,
-                "err_code": 0
-            },
-            "get_timezone": {
-                "index": 18,
-                "err_code": 0
-            }
-        },
-        "smartlife.iot.common.emeter": {
-            "get_realtime": {
-                "power_mw": 10800,
-                "err_code": 0
-            },
-            "get_daystat": {
-                "day_list": [
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "day": 1,
-                        "energy_wh": 258
-                    },
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "day": 2,
-                        "energy_wh": 0
-                    }
-                ],
-                "err_code": 0
-            },
-            "get_monthstat": {
-                "month_list": [
-                    {
-                        "year": 2024,
-                        "month": 1,
-                        "energy_wh": 258
-                    }
-                ],
-                "err_code": 0
-            }
-        },
-        "countdown": {
-            "err_code": -2001,
-            "err_msg": "Module not support"
-        },
-        "smartlife.iot.common.cloud": {
-            "get_info": {
-                "username": "***REMOVED***",
-                "server": "n-devs.tplinkcloud.com",
-                "binded": 1,
-                "cld_connection": 1,
-                "illegalType": 0,
-                "tcspStatus": 1,
-                "fwDlPage": "",
-                "tcspInfo": "",
-                "stopConnect": 0,
-                "fwNotifyType": 0,
                 "err_code": 0
             }
         }

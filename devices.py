@@ -9,6 +9,11 @@ DEVICES = {
         'model': 'tuya',
         'mac': 'a0:92:08:8d:ae:99'
     },
+    'Living Plant Bulb': {
+        'room': 'Living Room',
+        'model': 'kasa bulb',
+        'mac': '6C5AB071ECC0'
+    },
     'Living Left Strip': {
         'room': 'Living Room',
         'model': 'strip',
@@ -86,12 +91,12 @@ DEVICES = {
     'Dining Left Strip': {
         'room': 'Dining',
         'model': 'strip',
-        'mac_addr': '67:8D:9B:5E:25:6B'
+        'mac_addr': '67:8D:9B:5E:25:00'
     },
     'Dining Right Strip': {
         'room': 'Dining',
         'model': 'strip',
-        'mac_addr': '0D:9A:5F:FB:74:63'
+        'mac_addr': '0D:9A:5F:FB:74:00'
     },
 
     'Basement Stairs Bulb': {
@@ -118,6 +123,12 @@ DEVICES = {
         'room': 'Basement',
         'model': 'kasa plug',
         'mac': '00:31:92:D8:43:07'
+    },
+
+    'Hot Tub Strip': {
+        'room': 'Backyard',
+        'model': 'strip',
+        'mac_addr': '67:8D:9B:5E:25:6B'
     },
 }
 

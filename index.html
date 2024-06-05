@@ -209,13 +209,13 @@ class DeviceItem extends HTMLElement {
 
         this.onclick = () => {
             event.stopPropagation();
-            if(this.online){
-                if(selection.length == 0){
-                    deviceOptionElem.show([this.name]);
-                }else{
-                    this.selection();
-                }
+            // if(this.online){
+            if(selection.length == 0){
+                deviceOptionElem.show([this.name]);
+            }else{
+                this.selection();
             }
+            // }
         };
 
         this.oncontextmenu = function(event) {
@@ -248,7 +248,7 @@ class DeviceItem extends HTMLElement {
             this[key] = next[key];
         }
         let description = '';
-        if(this.pattern != null){
+        if(this.pattern){
             description += `${this.pattern} `;
         }
         if(this.val != null){
@@ -304,7 +304,7 @@ class DeviceOption extends HTMLElement {
         this.titleElem = this.querySelector('.device-option-title');
 
         this.patternListElem = this.querySelector('.pattern-list');
-        this.pattern = '';
+        this.pattern = false;
         this.patternElems = {};
 
         this.brightnessLabelElem = this.querySelector('.brightness-label');
