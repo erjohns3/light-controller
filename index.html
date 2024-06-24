@@ -88,8 +88,7 @@ function socketInit() {
 
         if (!socketConnected) {
             socketConnected = true;
-            connection.textContent = 'Connected';
-            connection.style.color = 'green';
+            connection.style.backgroundColor = 'hsl(120, 100%, 50%)';
         }
     }
 
@@ -97,8 +96,7 @@ function socketInit() {
         console.log('socket close');
         if (socketConnected) {
             socketConnected = false;
-            connection.textContent = 'Disconnected';
-            connection.style.color = 'red';
+            connection.style.backgroundColor = 'hsl(0, 100%, 50%)';
         }
         let delay = 3000;
         if (socketAttempts == 0) {
@@ -1165,6 +1163,16 @@ plug-option {
     will-change: transform, filter;
     position: absolute;
     will-change: scale;
+}
+
+#connection {
+    position: absolute;
+    right: 2vmin;
+    top: 2vmin;
+    height: 2vmin;
+    width: 2vmin;
+    border-radius: 50%;
+    background-color: hsl(0, 100%, 50%);
 }
 
 .slider::-webkit-slider-thumb {
