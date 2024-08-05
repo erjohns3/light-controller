@@ -8,7 +8,6 @@
         "First Floor Strips": {"pattern": "warm"},
         "Living Left Bulb": {"power": false},
         "Living Right Bulb": {"power": false},
-        "Living Plant Bulb": {"pattern": "warm", "val": 50},
         "Entryway Bulb": {"power": false},
         "Anteroom Bulb": {"pattern": "warm", "val": 50},
         "Closet Bulb": {"pattern": "warm", "val": 5},

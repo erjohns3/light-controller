@@ -8,6 +8,7 @@ import signal
 import sys
 import copy
 import socket
+import requests
 
 import websockets
 import tinytuya
@@ -54,7 +55,7 @@ async def reload_configs_watcher():
 
 
 def refresh_configs(first_run=False):
-    global patterns, scenes, colors, rebroadcast_config
+    global patterns, scenes, colors, rebroadcast_config, wled_effects
     try:
         with open(this_file_directory.joinpath('snapshot.json'), 'r') as f:
             tuya_info = json.loads(f.read())
@@ -66,6 +67,8 @@ def refresh_configs(first_run=False):
             new_scenes = json.loads(f.read())
         with open(this_file_directory.joinpath('colors.json'), 'r') as f:
             new_colors = json.loads(f.read())
+        with open(this_file_directory.joinpath('wled_effects.json'), 'r') as f:
+            wled_effects = json.loads(f.read())
 
         for device_name, device in devices.DEVICES.items():
             if device['model'] == 'tuya':
@@ -85,6 +88,7 @@ def refresh_configs(first_run=False):
                     if 'mac' in kasa_info[ip]['system']['get_sysinfo']:
                         if device['mac'] == kasa_info[ip]['system']['get_sysinfo']['mac']:
                             device['ip'] = ip
+
 
         for model_patterns in new_patterns.values():
             for pattern_name, pattern in model_patterns.items():
@@ -132,17 +136,20 @@ def refresh_configs(first_run=False):
 
         wanted_new_scenes = {}
         for device_model, actual_colors in new_colors.items():
+            static = 'static'
+            if device_model == 'wled':
+                static = 'solid'
             for pattern_name, val_dict in actual_colors.items():
                 if 'temperature' in val_dict:
                     temperature = val_dict['temperature']
                     new_patterns[device_model][pattern_name] = {
-                        'mode': 'static',
+                        'mode': static,
                         'temperature': temperature
                     }
                 else:
                     hue, sat = val_dict['hue'], val_dict['sat']
                     new_patterns[device_model][pattern_name] = {
-                        'mode': 'static',
+                        'mode': static,
                         'hue': hue,
                         'sat': sat,
                     }
@@ -427,7 +434,6 @@ def strip_handler(device_name):
     current = current_state[device_name]
     event = device_events[device_name]
 
-
     event.set()
     resend = 0
     
@@ -639,6 +645,106 @@ async def kasa_plug_handler(device_name):
             queue_broadcast_device_state(device_name)
 
 
+def wled_handler(device_name):
+    current_state[device_name] = {
+        'pattern': None,
+        'val': None,
+        'power': None,
+        'online': False
+    }
+    desired_state[device_name] = copy.deepcopy(current_state[device_name])
+    device_events[device_name] = asyncio.Event()
+
+    desired = desired_state[device_name]
+    current = current_state[device_name]
+    event = device_events[device_name]
+
+    event.set()
+    resend = 0
+
+    url = f'http://{devices.DEVICES[device_name]["ip"]}'
+    
+    while True:
+        event.wait()
+        event.clear()
+
+        response = False
+
+        if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
+            print_blue(f'changing - {device_name}: {current} -> {desired}')
+            pattern = patterns['wled'][desired['pattern']]
+            bri = desired['val']
+            fx = 0
+            for num in range(len(wled_effects)):
+                if wled_effects[num] == pattern['mode']:
+                    fx = num
+            sx = 0
+            
+            if 'speed' in pattern:
+                sx = round(pattern['speed'] * 2.55)
+            curr_colors = []
+            for item in pattern['colors']:
+                color_name = item[0]
+                v = item[1]
+                color_dict = colors['wled'][color_name]
+                h, s = color_dict['hue'], color_dict['sat']
+                curr_colors.append(hsv_to_rgb(h, s, v))
+            response = requests.post(url + '/json/state', json={"on": True, "bri": bri, "seg":[{"col":curr_colors, "fx": fx, "sx": sx}], "v": True})
+            
+
+        if desired['power'] and not current['power']:
+            response = requests.post(url + '/json/state', json={"on": True, "v": True})
+        elif not desired['power'] and current['power']:
+            response = requests.post(url + '/json/state', json={"on": False, "v": True})
+
+        if not response:
+            response = requests.post(url + '/json/state', json={"v": True})
+
+        diff = False
+        if response.status_code == 200:
+            r = response.json()
+            power = r['on']
+            mode = wled_effects[r['seg'][0]['fx']]
+            speed = round(r['seg'][0]['sx'] / 2.55)
+            val = round(r['bri'] / 2.55)
+            online = True
+            pattern = None
+            for name in patterns['wled']:
+                if patterns['wled'][name]['mode'] == mode and patterns['wled'][name]['speed'] == speed:
+                    num = 0
+                    for item in patterns['wled'][name]['colors']:
+                        color_name = item[0]
+                        v = item[1]
+                        color_dict = colors['wled'][color_name]
+                        h, s = color_dict['hue'], color_dict['sat']
+                        red, green, blue = hsv_to_rgb(h, s, v)
+                        if red != r['seg'][0]['col'][num][0] and green != r['seg'][0]['col'][num][1] and blue != r['seg'][0]['col'][num][2]:
+                            break
+                        num += 1
+                        if num >= len(r['seg'][0]['col']):
+                            pattern = name
+            if online != current['online']:
+                current['online'] = online
+                diff = True
+            if power != current['power']:
+                current['power'] = power
+                diff = True
+            if val != current['val']:
+                current['val'] = val
+                diff = True
+            if pattern != current['pattern']:
+                current['pattern'] = pattern
+                diff = True
+        else:
+            online = False
+            if online != current['online']:
+                current['online'] = online
+                diff = True
+
+        if diff:
+            queue_broadcast_device_state(device_name)
+
+
 def signal_handler(sig, frame):
     print('SIG Handler inside light_server.py: ' + str(sig), flush=True)
     with open(this_file_directory.joinpath('state.json'), 'w') as f:
@@ -678,17 +784,20 @@ if __name__ == '__main__':
         print_blue('Spawning Device threads...')
         for device_name, device in devices.DEVICES.items():
             if device['model'] == 'strip':
-                # continue
+                continue
                 threading.Thread(target=strip_handler, args=[device_name], daemon=True).start()
             elif device['model'] == 'tuya':
-                # continue
+                continue
                 threading.Thread(target=tuya_handler, args=[device_name], daemon=True).start()
             elif device['model'] == 'kasa bulb':
-                # continue
+                continue
                 asyncio.create_task(kasa_bulb_handler(device_name))
             elif device['model'] == 'kasa plug':
-                # continue
+                continue
                 asyncio.create_task(kasa_plug_handler(device_name))
+            elif device['model'] == 'wled':
+                # continue
+                threading.Thread(target=wled_handler, args=[device_name], daemon=True).start()
 
         asyncio.create_task(reload_configs_watcher())
         asyncio.create_task(broadcast_status_periodically())

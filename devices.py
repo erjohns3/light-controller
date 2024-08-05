@@ -9,10 +9,10 @@ DEVICES = {
         'model': 'tuya',
         'mac': 'a0:92:08:8d:ae:99'
     },
-    'Living Plant Bulb': {
+    'Living Plant': {
         'room': 'Living Room',
-        'model': 'kasa bulb',
-        'mac': '6C5AB071ECC0'
+        'model': 'wled',
+        'ip': '192.168.86.41'
     },
     'Living Left Strip': {
         'room': 'Living Room',

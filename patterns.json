@@ -5,6 +5,55 @@
     },
     "kasa plug": {
     },
+    "wled": {
+        "fire": {
+            "mode": "Flow",
+            "speed": 10,
+            "colors": ["red", "orange"]
+        },
+
+        "cyan seafoam scroll": {
+            "mode": "Palette",
+            "speed": 1,
+            "colors": ["cyan", "cyan", "cyan", "cyan", "cyan", "seafoam"]
+        },
+
+        "blue pink scroll": {
+            "mode": "Palette",
+            "speed": 1,
+            "colors": ["blue", "pink"]
+        },
+
+        "orange green scroll": {
+            "mode": "Palette",
+            "speed": 1,
+            "colors": ["orange", "orange", "orange", "orange", "orange", "green"]
+        },
+
+        "red purple scroll": {
+            "mode": "Palette",
+            "speed": 1,
+            "colors": ["red", "red", "red", "red", "red", "purple"]
+        },
+
+        "blue green scroll": {
+            "mode": "Palette",
+            "speed": 1,
+            "colors": ["blue", "blue", "blue", "blue", "blue", "green"]
+        },
+
+        "green purple scroll": {
+            "mode": "Palette",
+            "speed": 1,
+            "colors": ["green", "green", "green", "green", "green", "purple"]
+        },
+
+        "rainbow": {
+            "mode": "Palette",
+            "speed": 100,
+            "colors": ["red", "yellow", "green", "cyan", "blue", "magenta"]
+        }
+    },
     "strip":{
         "let them go": {
             "mode": "walkers",
