@@ -1,13 +1,15 @@
 {
     "Randy Mode": {
         "Living Room Bulbs": {"pattern": "warm", "val": 15},
-        "Living Room Strips": {"pattern": "warm"}
+        "Living Room Strips": {"pattern": "warm"},
+        "Living Plant": {"pattern": "fire"}
     },
 
     "Day Chill": {
         "First Floor Strips": {"pattern": "warm"},
         "Living Left Bulb": {"power": false},
         "Living Right Bulb": {"power": false},
+        "Living Plant": {"pattern": "fire"},
         "Entryway Bulb": {"power": false},
         "Anteroom Bulb": {"pattern": "warm", "val": 50},
         "Closet Bulb": {"pattern": "warm", "val": 5},
@@ -18,6 +20,7 @@
 
     "Projector": {
         "Living Room": {"power": false},
+        "Living Plant": {"power": false},
         "Anteroom": {"power": false},
         "Closet Bulb": {"power": false},
         "Entryway Strips": {"pattern": "warm", "val": 30},
@@ -28,17 +31,20 @@
 
     "Night Chill": { 
         "First Floor Strips": {"pattern": "warm", "val": 30},
+        "Living Plant": {"pattern": "fire"},
         "First Floor Bulbs": {"power": false},
         "Basement Stairs Bulb": {"power": false}
     },
 
     "Midnight Chill": { 
         "First Floor Strips": {"pattern": "warm", "val": 10},
+        "Living Plant": {"pattern": "fire"},
         "First Floor Bulbs": {"power": false}
     },
 
     "Starry Night": { 
         "First Floor Strips": {"pattern": "warm", "val": 2},
+        "Living Plant": {"power": false},
         "First Floor Bulbs": {"power": false},
         "Basement Stairs Bulb": {"power": false}
     },

@@ -47,6 +47,7 @@ async def reload_configs_watcher():
                     'devices': devices.DEVICES,
                     'patterns': patterns,
                     'scenes': scenes,
+                    'colors': colors,
                 },
             }
             rebroadcast_config = False
@@ -82,6 +83,8 @@ def refresh_configs(first_run=False):
                 for ip in kasa_info:
                     if 'mic_mac' in kasa_info[ip]['system']['get_sysinfo']:
                         if device['mac'] == kasa_info[ip]['system']['get_sysinfo']['mic_mac']:
+                            print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+                            print(device_name)
                             device['ip'] = ip
             elif device['model'] == 'kasa plug':
                 for ip in kasa_info:
@@ -136,26 +139,15 @@ def refresh_configs(first_run=False):
 
         wanted_new_scenes = {}
         for device_model, actual_colors in new_colors.items():
-            static = 'static'
-            if device_model == 'wled':
-                static = 'solid'
-            for pattern_name, val_dict in actual_colors.items():
-                if 'temperature' in val_dict:
-                    temperature = val_dict['temperature']
-                    new_patterns[device_model][pattern_name] = {
-                        'mode': static,
-                        'temperature': temperature
-                    }
-                else:
-                    hue, sat = val_dict['hue'], val_dict['sat']
-                    new_patterns[device_model][pattern_name] = {
-                        'mode': static,
-                        'hue': hue,
-                        'sat': sat,
-                    }
-                if pattern_name not in wanted_new_scenes:
-                    wanted_new_scenes[pattern_name] = 0
-                wanted_new_scenes[pattern_name] += 1
+            for color_name, val_dict in actual_colors.items():
+                new_patterns[device_model][color_name] = {
+                    'mode': 'static',
+                    'speed': 0,
+                    'colors': [[color_name, 1]]
+                }
+                if color_name not in wanted_new_scenes:
+                    wanted_new_scenes[color_name] = 0
+                wanted_new_scenes[color_name] += 1
         
         # for pattern_name, num in wanted_new_scenes.items():
         #     if num == 2:
@@ -230,6 +222,7 @@ async def init_client(websocket, path):
             'devices': devices.DEVICES,
             'patterns': patterns,
             'scenes': scenes,
+            'colors': colors
         },
         'status': current_state,
     }
@@ -331,8 +324,11 @@ def check_tuya(device_name):
                 next_state['val'] = result['brightness'] / 10
                 temperature = result['colourtemp']*4 + 2500
                 for pattern_name in patterns['tuya']:
-                    if 'temperature' in patterns['tuya'][pattern_name]:
-                        curr_error = abs(temperature - patterns['tuya'][pattern_name]['temperature'])
+                    color_name = patterns['tuya'][pattern_name]['colors'][0][0]
+                    val_mult = patterns['tuya'][pattern_name]['colors'][0][1]
+                    color_dict = colors['tuya'][color_name]
+                    if 'temperature' in color_dict:
+                        curr_error = abs(temperature - color_dict['temperature'])
                         if curr_error < best_error:
                             best_error = curr_error
                             next_state['pattern'] = pattern_name
@@ -341,8 +337,11 @@ def check_tuya(device_name):
                 sat = round(int(result['colour'][4:8], 16) / 10)
                 next_state['val'] = round(int(result['colour'][8:12], 16) / 10)
                 for pattern_name in patterns['tuya']:
-                    if 'hue' in patterns['tuya'][pattern_name]:
-                        curr_error = abs(hue - patterns['tuya'][pattern_name]['hue']) + abs(sat - patterns['tuya'][pattern_name]['sat'])
+                    color_name = patterns['tuya'][pattern_name]['colors'][0][0]
+                    val_mult = patterns['tuya'][pattern_name]['colors'][0][1]
+                    color_dict = colors['tuya'][color_name]
+                    if 'hue' in color_dict:
+                        curr_error = abs(hue - color_dict['hue']) + abs(sat - color_dict['sat'])
                         if curr_error < best_error:
                             best_error = curr_error
                             next_state['pattern'] = pattern_name
@@ -384,8 +383,11 @@ async def check_kasa(device_name):
             if temperature > 0:
                 next_state['val'] = kasa_devices[device_name].brightness
                 for pattern_name in patterns['kasa bulb']:
-                    if 'temperature' in patterns['kasa bulb'][pattern_name]:
-                        curr_error = abs(temperature - patterns['kasa bulb'][pattern_name]['temperature'])
+                    color_name = patterns['tuya'][pattern_name]['colors'][0][0]
+                    val_mult = patterns['tuya'][pattern_name]['colors'][0][1]
+                    color_dict = colors['tuya'][color_name]
+                    if 'temperature' in color_dict:
+                        curr_error = abs(temperature - color_dict['temperature'])
                         if curr_error < best_error:
                             best_error = curr_error
                             next_state['pattern'] = pattern_name
@@ -394,8 +396,11 @@ async def check_kasa(device_name):
                 sat = kasa_devices[device_name].hsv.saturation
                 next_state['val'] = kasa_devices[device_name].hsv.value
                 for pattern_name in patterns['kasa bulb']:
-                    if 'hue' in patterns['kasa bulb'][pattern_name]:
-                        curr_error = abs(hue - patterns['kasa bulb'][pattern_name]['hue']) + abs(sat - patterns['kasa bulb'][pattern_name]['sat'])
+                    color_name = patterns['kasa bulb'][pattern_name]['colors'][0][0]
+                    val_mult = patterns['kasa bulb'][pattern_name]['colors'][0][1]
+                    color_dict = colors['kasa bulb'][color_name]
+                    if 'hue' in color_dict:
+                        curr_error = abs(hue - color_dict['hue']) + abs(sat - color_dict['sat'])
                         if curr_error < best_error:
                             best_error = curr_error
                             next_state['pattern'] = pattern_name
@@ -456,7 +461,11 @@ def strip_handler(device_name):
             # !TODO need to somehow set the state object if becomes disconnected...
             total_val = desired['val']
             if pattern['mode'] == 'static':
-                h, s = pattern['hue'], pattern['sat']
+                color_name = pattern['colors'][0][0]
+                val_mult = pattern['colors'][0][1]
+                color_dict = colors['strip'][color_name]
+                h, s = color_dict['hue'], color_dict['sat']
+                total_val *= val_mult
                 r, g, b = hsv_to_rgb(h, s, total_val)
                 if bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=False):
                     current['online'] = True
@@ -473,9 +482,6 @@ def strip_handler(device_name):
                 for item in pattern['colors']:
                     color_name = item[0]
                     val_mult = item[1]
-                    
-                    # print(f'colors - color_name: {color_name}, colors["strip"]: {colors["strip"]}')
-                    
                     color_dict = colors['strip'][color_name]
                     h, s = color_dict['hue'], color_dict['sat']
                     total_val *= val_mult
@@ -558,12 +564,16 @@ def tuya_handler(device_name):
 
         if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
             pattern = patterns['tuya'][desired['pattern']]
-            val = desired['val']
+            total_val = desired['val']
             print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
-            if 'temperature' in pattern:
-                tuya_devices[device_name].set_white(val*10, (pattern['temperature']-2500)//4)
+            color_name = pattern['colors'][0][0]
+            val_mult = pattern['colors'][0][1]
+            color_dict = colors['tuya'][color_name]
+            total_val *= val_mult
+            if 'temperature' in color_dict:
+                tuya_devices[device_name].set_white(total_val*10, (color_dict['temperature']-2500)//4)
             else:
-                tuya_devices[device_name].set_hsv(pattern['hue']/360, pattern['sat']/100, val/100)
+                tuya_devices[device_name].set_hsv(color_dict['hue']/360, color_dict['sat']/100, total_val/100)
 
         if desired['power'] and not current['power']:
             tuya_devices[device_name].turn_on()
@@ -598,13 +608,17 @@ async def kasa_bulb_handler(device_name):
             kasa_devices[device_name] = kasa.SmartBulb(devices.DEVICES[device_name]['ip'])
 
         if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
-            pattern = patterns['tuya'][desired['pattern']]
-            val = round(desired['val'])
+            pattern = patterns['kasa bulb'][desired['pattern']]
+            total_val = round(desired['val'])
             print_blue(f'changing - {device_name}: {current} -> {desired}')
-            if 'temperature' in pattern:
-                await kasa_devices[device_name].set_color_temp(pattern['temperature'], brightness=val)
+            color_name = pattern['colors'][0][0]
+            val_mult = pattern['colors'][0][1]
+            color_dict = colors['kasa bulb'][color_name]
+            total_val *= val_mult
+            if 'temperature' in color_dict:
+                await kasa_devices[device_name].set_color_temp(color_dict['temperature'], brightness=total_val)
             else:
-                await kasa_devices[device_name].set_hsv(pattern['hue'], pattern['sat'], val)
+                await kasa_devices[device_name].set_hsv(color_dict['hue'], color_dict['sat'], total_val)
 
         if desired['power'] and not current['power']:
             await kasa_devices[device_name].turn_on()
@@ -653,7 +667,7 @@ def wled_handler(device_name):
         'online': False
     }
     desired_state[device_name] = copy.deepcopy(current_state[device_name])
-    device_events[device_name] = asyncio.Event()
+    device_events[device_name] = threading.Event()
 
     desired = desired_state[device_name]
     current = current_state[device_name]
@@ -673,22 +687,28 @@ def wled_handler(device_name):
         if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
             print_blue(f'changing - {device_name}: {current} -> {desired}')
             pattern = patterns['wled'][desired['pattern']]
-            bri = desired['val']
+            
+            if desired['val']:
+                bri = round(desired['val'] * 2.55)
+            elif current['val']:
+                bri = round(current['val'] * 2.55)
+            else:
+                bri = 127
             fx = 0
             for num in range(len(wled_effects)):
                 if wled_effects[num] == pattern['mode']:
                     fx = num
-            sx = 0
-            
-            if 'speed' in pattern:
-                sx = round(pattern['speed'] * 2.55)
+            sx = round(pattern['speed'] * 2.55)
             curr_colors = []
             for item in pattern['colors']:
                 color_name = item[0]
-                v = item[1]
+                v = item[1] * 100
                 color_dict = colors['wled'][color_name]
                 h, s = color_dict['hue'], color_dict['sat']
-                curr_colors.append(hsv_to_rgb(h, s, v))
+                curr_colors.append(list(hsv_to_rgb(h, s, v)))
+                print(curr_colors)
+                print(color_dict['hue'])
+                print(color_dict['sat'])
             response = requests.post(url + '/json/state', json={"on": True, "bri": bri, "seg":[{"col":curr_colors, "fx": fx, "sx": sx}], "v": True})
             
 
@@ -712,17 +732,22 @@ def wled_handler(device_name):
             for name in patterns['wled']:
                 if patterns['wled'][name]['mode'] == mode and patterns['wled'][name]['speed'] == speed:
                     num = 0
+                    good = True
                     for item in patterns['wled'][name]['colors']:
                         color_name = item[0]
-                        v = item[1]
+                        v = item[1] * 100
                         color_dict = colors['wled'][color_name]
                         h, s = color_dict['hue'], color_dict['sat']
                         red, green, blue = hsv_to_rgb(h, s, v)
-                        if red != r['seg'][0]['col'][num][0] and green != r['seg'][0]['col'][num][1] and blue != r['seg'][0]['col'][num][2]:
+                        if red != r['seg'][0]['col'][num][0] or green != r['seg'][0]['col'][num][1] or blue != r['seg'][0]['col'][num][2]:
+                            good = False
                             break
                         num += 1
                         if num >= len(r['seg'][0]['col']):
                             pattern = name
+                            break
+                    if good:
+                        pattern = name
             if online != current['online']:
                 current['online'] = online
                 diff = True
@@ -735,6 +760,13 @@ def wled_handler(device_name):
             if pattern != current['pattern']:
                 current['pattern'] = pattern
                 diff = True
+
+            if desired['power'] == None:
+                desired['power'] = power
+            if desired['pattern'] == None:
+                desired['pattern'] = pattern
+            if desired['val'] == None:
+                desired['val'] = val
         else:
             online = False
             if online != current['online']:
@@ -784,16 +816,16 @@ if __name__ == '__main__':
         print_blue('Spawning Device threads...')
         for device_name, device in devices.DEVICES.items():
             if device['model'] == 'strip':
-                continue
+                # continue
                 threading.Thread(target=strip_handler, args=[device_name], daemon=True).start()
             elif device['model'] == 'tuya':
-                continue
+                # continue
                 threading.Thread(target=tuya_handler, args=[device_name], daemon=True).start()
             elif device['model'] == 'kasa bulb':
-                continue
+                # continue
                 asyncio.create_task(kasa_bulb_handler(device_name))
             elif device['model'] == 'kasa plug':
-                continue
+                # continue
                 asyncio.create_task(kasa_plug_handler(device_name))
             elif device['model'] == 'wled':
                 # continue

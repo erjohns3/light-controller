@@ -7,51 +7,51 @@
     },
     "wled": {
         "fire": {
-            "mode": "Flow",
-            "speed": 10,
-            "colors": ["red", "orange"]
+            "mode": "Twinklefox",
+            "speed": 70,
+            "colors": ["red", "yellow", "red"]
         },
 
         "cyan seafoam scroll": {
             "mode": "Palette",
-            "speed": 1,
-            "colors": ["cyan", "cyan", "cyan", "cyan", "cyan", "seafoam"]
+            "speed": 20,
+            "colors": ["cyan", "cyan", "seafoam"]
         },
 
         "blue pink scroll": {
             "mode": "Palette",
-            "speed": 1,
-            "colors": ["blue", "pink"]
+            "speed": 20,
+            "colors": ["blue", "blue", "pink"]
         },
 
         "orange green scroll": {
             "mode": "Palette",
-            "speed": 1,
-            "colors": ["orange", "orange", "orange", "orange", "orange", "green"]
+            "speed": 20,
+            "colors": ["orange", "orange", "green"]
         },
 
         "red purple scroll": {
             "mode": "Palette",
-            "speed": 1,
-            "colors": ["red", "red", "red", "red", "red", "purple"]
+            "speed": 20,
+            "colors": ["red", "red", "purple"]
         },
 
         "blue green scroll": {
             "mode": "Palette",
-            "speed": 1,
-            "colors": ["blue", "blue", "blue", "blue", "blue", "green"]
+            "speed": 20,
+            "colors": ["blue", "blue", "green"]
         },
 
         "green purple scroll": {
             "mode": "Palette",
-            "speed": 1,
-            "colors": ["green", "green", "green", "green", "green", "purple"]
+            "speed": 20,
+            "colors": ["green", "green", "purple"]
         },
 
         "rainbow": {
             "mode": "Palette",
             "speed": 100,
-            "colors": ["red", "yellow", "green", "cyan", "blue", "magenta"]
+            "colors": ["red", "green", "blue"]
         }
     },
     "strip":{

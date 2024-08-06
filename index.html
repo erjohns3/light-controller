@@ -122,6 +122,8 @@ function socketInit() {
         console.log(msg);
 
         if (msg.config) {
+            colors = msg.config.colors;
+
             for(var name in msg.config.patterns){
                 if(!patterns[name]){
                     patterns[name] = {};
@@ -135,6 +137,7 @@ function socketInit() {
                     deviceOptionElem.addPattern(name, color);
                 }
             }
+            
             for(var name in msg.config.devices){
                 if(!deviceElems[name]){
                     let device = msg.config.devices[name];
@@ -455,8 +458,9 @@ class SceneItem extends HTMLElement {
 
         let count = 0;
         this.name = name;
-        let colors = {};
+        let sceneColors = {};
         let brightness = 0;
+        console.log(devices);
         for(let device_name in devices){
             let model = deviceElems[device_name].model;
             let pattern_name = devices[device_name].pattern;
@@ -473,40 +477,34 @@ class SceneItem extends HTMLElement {
             brightness += power * val / 100;
             if(pattern_name != null && model != 'kasa plug'){
                 let pattern = patterns[model][pattern_name];
-                if(pattern.mode == 'static'){
-                    if(!colors[pattern_name]){
-                        colors[pattern_name] = [model, 0, 0];
+                // console.log(pattern_name);
+                // console.log(patterns[model]);
+                for(let color of pattern.colors){
+                    if(!sceneColors[color[0]]){
+                        sceneColors[color[0]] = [model, 0, 0];
                     }
-                    colors[pattern_name][1] += 1;
-                    colors[pattern_name][2] += 1;
-                }else if(pattern.mode == 'scroll' || pattern.mode == 'walkers'){
-                    for(let color of pattern.colors){
-                        if(!colors[color[0]]){
-                            colors[color[0]] = [model, 0, 0];
-                        }
-                        colors[color[0]][1] += color[1];
-                        colors[color[0]][2] += 1;
-                    }
+                    sceneColors[color[0]][1] += color[1];
+                    sceneColors[color[0]][2] += 1;
                 }
             }
         }
         brightness /= count;
 
-        count = Object.keys(colors).length;
+        count = Object.keys(sceneColors).length;
         let background = '';
         if (count > 1){
             background = 'linear-gradient(to right';
         }
         let max_color = 'white';
         let max_val = 0;
-        for(let color in colors){
+        for(let colorName in sceneColors){
             if(count > 1){
                 background += ', ';
             }
-            background += `${getRGB(patterns[colors[color][0]][color], brightness * colors[color][1] / colors[color][2])}`;
-            if(colors[color][1] / colors[color][2] > max_val){
-                max_val = colors[color][1] / colors[color][2];
-                max_color = getRGB(patterns[colors[color][0]][color]);
+            background += `${getRGB(colors[sceneColors[colorName][0]][colorName], brightness * sceneColors[colorName][1] / sceneColors[colorName][2])}`;
+            if(sceneColors[colorName][1] / sceneColors[colorName][2] > max_val){
+                max_val = sceneColors[colorName][1] / sceneColors[colorName][2];
+                max_color = getRGB(colors[sceneColors[colorName][0]][colorName]);
             }
         }
         if(count > 1){
@@ -538,49 +536,45 @@ function getSceneBackground(){
 function getColor(name, model, val=1){
     let pattern = patterns[model][name];
     if(pattern.mode == 'static'){
-        return getRGB(pattern, val);
-    }else if(pattern.mode == 'scroll' || pattern.mode == 'walkers'){
-        let colors = {};
+        return getRGB(colors[model][pattern.colors[0][0]], val*pattern.colors[0][1]);
+    }else{
+        let tmpColors = {};
         for(let color of pattern.colors){
-            if(!colors[color[0]]){
-                colors[color[0]] = 0;
+            if(!tmpColors[color[0]]){
+                tmpColors[color[0]] = 0;
             }
-            colors[color[0]] += color[1]
+            tmpColors[color[0]] += color[1]
         }
         let max_val = 0;
         let max_color = 'gray';
-        for(let color in colors){
-            if(colors[color] > max_val){
-                max_val = colors[color];
+        for(let color in tmpColors){
+            if(tmpColors[color] > max_val){
+                max_val = tmpColors[color];
                 max_color = color;
             }
         }
-        return getRGB(patterns[model][max_color], val);
-    }else{
-        return 'gray';
+        return getRGB(colors[model][max_color], val);
     }
 }
 
 function getPattern(name, model, val=1){
     let pattern = patterns[model][name];
     if(pattern.mode == 'static'){
-        return getRGB(pattern, val);
-    }else if(pattern.mode == 'scroll'){
-        let background = 'linear-gradient(to right';
-        for(let color of pattern.colors){
-            background += `, ${getRGB(patterns[model][color[0]], val*color[1])}`;
-        }
-        background += ')';
-        return background;
+        return getRGB(colors[model][pattern.colors[0][0]], val*pattern.colors[0][1]);
     }else if(pattern.mode == 'walkers'){
         let background = 'linear-gradient(to right';
         for(let color of pattern.colors){
-            background += `, ${getRGB(patterns[model][color[0]], val*color[1])}, black`;
+            background += `, ${getRGB(colors[model][color[0]], val*color[1])}, black`;
         }
         background += ')';
         return background;
     }else{
-        return 'gray';
+        let background = 'linear-gradient(to right';
+        for(let color of pattern.colors){
+            background += `, ${getRGB(colors[model][color[0]], val*color[1])}`;
+        }
+        background += ')';
+        return background;
     }
 }
 
@@ -682,6 +676,7 @@ function sendScene(scene) {
 
 /////////////////////////////////////////
 
+var colors = {};
 var patterns = {};
 
 var roomElems = {};
