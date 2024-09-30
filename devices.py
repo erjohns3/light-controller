@@ -93,11 +93,11 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': '72:89:D2:21:50:23'
     },
-    # 'Dining Right Strip': {
-    #     'room': 'Dining',
-    #     'model': 'strip',
-    #     'mac_addr': '0D:9A:5F:FB:74:00'
-    # },
+    'Dining Right Strip': {
+        'room': 'Dining',
+        'model': 'strip',
+        'mac_addr': 'EA:D5:EE:98:86:3B'
+    },
 
     'Basement Stairs Bulb': {
         'room': 'Basement',
