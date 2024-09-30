@@ -38,6 +38,8 @@ import ideal_encryption
 import ideal_protocol
 import devices
 
+# 72:89:D2:21:50:23
+
 antenna_bt_lights = [
     'Living Left Strip',
     'Living Right Strip',
@@ -54,7 +56,7 @@ antenna_bt_lights = [
 
 tp_link_bt_lights = [
     'Entryway Strip',
-    # 'Dining Left Strip',
+    'Dining Left Strip',
     # 'Dining Right Strip',
 ]
 
@@ -108,10 +110,10 @@ def ensure_perph(device_name):
     #     print_yellow(f'Warning ensure_perph, {device_name} cant build perph')
 
 
-def connect_device(device_name):
+def connect_device(device_name, tries=5, timeout=None):
     print(f'{device_name}: connect device')
     iface_index, mac_addr, perph, _characteristic = ensure_perph(device_name)
-    return try_connect(iface_index, device_name, mac_addr, perph)
+    return try_connect(iface_index, device_name, mac_addr, perph, tries=tries, timeout=timeout)
 
 
 def try_connect_all():
@@ -138,11 +140,11 @@ def disconnect_all():
         perph.disconnect()
 
 
-def try_connect(iface_index, device_name, mac_addr, perph):
-    for _ in range(5):
+def try_connect(iface_index, device_name, mac_addr, perph, tries=5, timeout=None):
+    for _ in range(tries):
         try:
             print_blue(f'Trying to connect to {device_name} - {mac_addr} on iface {iface_index}')
-            perph.connect(mac_addr, 'public', iface=iface_index)
+            perph.connect(mac_addr, 'public', iface=iface_index, timeout=timeout)
             # characteristics = perph.getCharacteristics()
             # i_think_writer_characteristic = perph.getCharacteristics(uuid='d44bc439-abfd-45a2-b575-925416129600')[0]
             break

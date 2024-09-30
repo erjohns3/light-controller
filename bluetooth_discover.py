@@ -12,12 +12,7 @@ import bluetooth_helpers
 
 
 
-existing_mac_addrs = {}
-for key, dict in DEVICES.items():
-    if 'mac' in dict:
-        room_name = dict.get('room', 'unknown')
-        existing_mac_addrs[dict['mac']] = f'{key} - {room_name}'
-
+existing_mac_addrs = MAC_TO_NAME
 
 
 this_file_directory = pathlib.Path(__file__).parent.absolute()
@@ -57,67 +52,75 @@ def try_to_connect(adaptor, mac):
     iface_index = adaptor[-1]
     print(f'iface_index: {iface_index}')
     bluetooth_helpers.perphs[mac] = [iface_index, mac, bluetooth_helpers.Peripheral(iface=iface_index), None]
-    bluetooth_helpers.connect_device(mac)
+
+    try:
+        bluetooth_helpers.connect_device(mac, tries=1, timeout=5)
+    except Exception as e:
+        print_red(f'Error connecting to {mac}: {e}')
+        return False
 
 
 # sudo systemctl restart bluetooth
 def scan_adapter_and_try_to_connect(adapter):
     global num
     print(f"        Scanning with {adapter}...")
-    command_arr = ['sudo', 'hcitool', '-i', adapter, 'lescan']
-    process = subprocess.Popen(command_arr, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    print(f'Running command: {" ".join(command_arr)}')
-    try:
+    loop = True
+    while loop:
+        command_arr = ['sudo', 'hcitool', '-i', adapter, 'lescan']
+        process = subprocess.Popen(command_arr, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        print(f'Running command: {" ".join(command_arr)}')
         while True:
-            # Check if the process has finished
-            if process.poll() is not None:
-                print(f"Process ended with return code {process.returncode}")
-                break
+            try:
+                # Check if the process has finished
+                if process.poll() is not None:
+                    print(f"Process ended with return code {process.returncode}")
+                    break
 
-            reads = [process.stdout.fileno(), process.stderr.fileno()]
-            readable, _, _ = select.select(reads, [], [])
+                reads = [process.stdout.fileno(), process.stderr.fileno()]
+                readable, _, _ = select.select(reads, [], [])
 
-            if process.stdout.fileno() in readable:
-                line = process.stdout.readline().decode('utf-8').strip()
-                if line:
-                    if 'LE Scan ...' in line:
-                        continue
-                    print(f'line: {line}')
-                    parts = line.split(' ')
-                    mac = parts[0]
-                    name = 'unknown'
-                    if len(parts) > 1:
-                        name = parts[1]
+                if process.stdout.fileno() in readable:
+                    line = process.stdout.readline().decode('utf-8').strip()
+                    if line:
+                        if 'LE Scan ...' in line:
+                            continue
+                        print(f'line: {line}')
+                        parts = line.split(' ')
+                        mac = parts[0]
+                        name = 'unknown'
+                        if len(parts) > 1:
+                            name = parts[1]
 
-                    if mac not in count:
-                        count[mac] = 0
-                    count[mac] += 1
+                        if mac not in count:
+                            count[mac] = 0
+                        count[mac] += 1
 
-                    if mac in existing_mac_addrs:
-                        print(f'SKIPPING {mac} - {existing_mac_addrs[mac]}')
-                        continue
+                        if mac in existing_mac_addrs:
+                            print(f'SKIPPING {mac} - {existing_mac_addrs[mac]}')
+                            continue
 
-                    print_blue('Trying to connect to', mac)
+                        print_blue('Trying to connect to', mac)
 
-                    try_to_connect(adapter, mac)
+                        try_to_connect(adapter, mac)
 
-                    print(f"{num}: {line}")
-                    num += 1
+                        print(f"{num}: {line}")
+                        num += 1
 
-                    existing_mac_addrs[mac] = 'Tried to connect'
+                        existing_mac_addrs[mac] = 'Tried to connect'
 
-                    user_input = input('Press enter to continue on this adapter or enter s to skip to the next adapter: ')
-                    if user_input == 's':
-                        break
+                        user_input = input('Press enter to continue on this adapter or enter s to skip to the next adapter: ')
+                        if user_input == 's':
+                            loop = False
+                            break
 
-            if process.stderr.fileno() in readable:
-                error = process.stderr.readline().strip()
-                if error:
-                    print_red(f'stderr: {error}')
+                if process.stderr.fileno() in readable:
+                    error = process.stderr.readline().strip()
+                    if error:
+                        print_red(f'stderr: {error}')
 
-    except KeyboardInterrupt:
-        print(f"Stopping scan on {adapter} and quitting")
-        return False
+            except KeyboardInterrupt:
+                print(f"Stopping scan on {adapter} and quitting")
+                return False
     process.terminate()
     print_yellow(f"Scan on {adapter} finished")
 

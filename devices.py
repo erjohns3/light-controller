@@ -88,11 +88,11 @@ DEVICES = {
         'model': 'tuya',
         'mac': 'a0:92:08:8d:96:80'
     },
-    # 'Dining Left Strip': {
-    #     'room': 'Dining',
-    #     'model': 'strip',
-    #     'mac_addr': '67:8D:9B:5E:25:00'
-    # },
+    'Dining Left Strip': {
+        'room': 'Dining',
+        'model': 'strip',
+        'mac_addr': '72:89:D2:21:50:23'
+    },
     # 'Dining Right Strip': {
     #     'room': 'Dining',
     #     'model': 'strip',

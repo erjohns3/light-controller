@@ -84,16 +84,16 @@
         "online": true
     },
     "Dining Bulb": {
-        "pattern": "warm",
-        "val": 100.0,
-        "power": true,
-        "online": true
+        "pattern": null,
+        "val": null,
+        "power": null,
+        "online": false
     },
     "Dining Left Strip": {
-        "pattern": null,
+        "pattern": "warm",
         "val": 100,
         "power": true,
-        "online": false
+        "online": true
     },
     "Dining Right Strip": {
         "pattern": null,
