@@ -55,6 +55,12 @@
         }
     },
     "strip":{
+        "warm twinkle": {
+            "mode": "twinkle",
+            "sleep": 0.2,
+            "colors": ["warm", ["warm", 0]]
+        },
+
         "let them go": {
             "mode": "walkers",
             "speed": 1,

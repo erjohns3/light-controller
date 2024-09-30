@@ -77,27 +77,27 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': '0F:38:85:75:9F:D2'
     },
-    'Porch Bulb': {
-        'room': 'Entryway',
-        'model': 'kasa bulb',
-        'mac': 'B095753C5DBE'
-    },
+    # 'Porch Bulb': {
+    #     'room': 'Entryway',
+    #     'model': 'kasa bulb',
+    #     'mac': 'B095753C5DBE'
+    # },
 
     'Dining Bulb': {
         'room': 'Dining',
         'model': 'tuya',
         'mac': 'a0:92:08:8d:96:80'
     },
-    'Dining Left Strip': {
-        'room': 'Dining',
-        'model': 'strip',
-        'mac_addr': '67:8D:9B:5E:25:00'
-    },
-    'Dining Right Strip': {
-        'room': 'Dining',
-        'model': 'strip',
-        'mac_addr': '0D:9A:5F:FB:74:00'
-    },
+    # 'Dining Left Strip': {
+    #     'room': 'Dining',
+    #     'model': 'strip',
+    #     'mac_addr': '67:8D:9B:5E:25:00'
+    # },
+    # 'Dining Right Strip': {
+    #     'room': 'Dining',
+    #     'model': 'strip',
+    #     'mac_addr': '0D:9A:5F:FB:74:00'
+    # },
 
     'Basement Stairs Bulb': {
         'room': 'Basement',
@@ -118,18 +118,23 @@ DEVICES = {
         'room': 'Basement',
         'model': 'strip',
         'mac_addr': '5A:06:01:CD:CF:C8',
-    }, 
+    },
+    'Basement Pole': {
+        'room': 'Basement',
+        'model': 'wled',
+        'ip': '192.168.86.93'
+    },
     'Basement Sign': {
         'room': 'Basement',
         'model': 'kasa plug',
         'mac': '00:31:92:D8:43:07'
     },
 
-    'Hot Tub Strip': {
-        'room': 'Backyard',
-        'model': 'strip',
-        'mac_addr': '67:8D:9B:5E:25:6B'
-    },
+    # 'Hot Tub Strip': {
+    #     'room': 'Backyard',
+    #     'model': 'strip',
+    #     'mac_addr': '67:8D:9B:5E:25:6B'
+    # },
 }
 
 STRIPS = [name for name, the_dict in DEVICES.items() if the_dict['model'] == 'strip']

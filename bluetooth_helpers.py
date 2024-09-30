@@ -49,7 +49,7 @@ antenna_bt_lights = [
     'Kitchen Sink Strip',
     'Kitchen Stove Strip',
 
-    'Hot Tub Strip',
+    # 'Hot Tub Strip',
 ]
 
 tp_link_bt_lights = [
@@ -276,6 +276,7 @@ if __name__ == '__main__':
     #         send_individual_led_color(device_name, led_index, *colors[led_index % len(colors)])
 
     hue = 18
+
     bright = hsv_to_rgb(hue, 100, 100)
     dim = hsv_to_rgb(hue, 100, 10)
 
@@ -295,12 +296,41 @@ if __name__ == '__main__':
     #         time.sleep(0.1)
     #         send_individual_led_color(device_name, led_index, *bright)
 
-    color_index = 0
+    # brightness = [0] * 100
+    # rate = [0] * 100
+    # shuffled = [0] * 100
+    # for i in range(len(brightness)):
+    #     brightness[i] = random.randint(0, 100)
+    #     rate[i] = ((random.randint(0, 1) * 2) - 1) * 10
+    #     shuffled[i] = i
+    
+    # random.shuffle(shuffled)
+
+    # while True:
+    #     for device_name in to_do_devices:
+    #         for x in range(len(brightness)):
+    #             i = shuffled[x]
+    #             brightness[i] = brightness[i] + rate[i]
+    #             if brightness[i] > 100:
+    #                 brightness[i] = 200 - brightness[i]
+    #                 rate[i] = -rate[i]
+    #             elif brightness[i] < 0:
+    #                 brightness[i] = -brightness[i]
+    #                 rate[i] = -rate[i]
+    #             color = hsv_to_rgb(18, 100, brightness[i])
+    #             send_individual_led_color(device_name, i, *color)
+
+    brightness = [0] * 100
+    for i in range(len(brightness)):
+        brightness[i] = random.randint(0, 1) * 100
+
     while True:
         for device_name in to_do_devices:
-            for led_index in range(0, 100):
-                send_individual_led_color(device_name, led_index, *colors[color_index % len(colors)])
-        color_index += 1
+            i = random.randint(0, 99)
+            brightness[i] = 100 - brightness[i]
+            color = hsv_to_rgb(18, 100, brightness[i])
+            send_individual_led_color(device_name, i, *color)
+            time.sleep(0.2)
 
     disconnect_all()
 

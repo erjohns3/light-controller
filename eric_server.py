@@ -9,6 +9,7 @@ import sys
 import copy
 import socket
 import requests
+import random
 
 import websockets
 import tinytuya
@@ -131,7 +132,7 @@ def refresh_configs(first_run=False):
                     device_names = list(potential_devices.intersection(potential_rooms))
                     if len(device_names) == 0:
                         print_red(f'Warning, no things found for {pattern_target=}, {potential_devices=}, {potential_rooms=}')
-                        exit()
+                        # exit()
                 scene.pop(pattern_target)
 
                 for device_name in device_names:
@@ -278,7 +279,7 @@ async def broadcast_status_periodically():
             with broadcast_device_lock:
                 to_send = copy.deepcopy(broadcast_device_status_queue)
                 broadcast_device_status_queue = {}
-            print(f'broadcasting device status: {to_send}')
+            # print(f'broadcasting device status: {to_send}')
             await broadcast(sockets, json.dumps({'status': to_send }))
             
         await asyncio.sleep(0.1)
@@ -441,6 +442,17 @@ def strip_handler(device_name):
 
     event.set()
     resend = 0
+
+    # brightness = [0] * 100
+
+    # shuffled = list(range(100))
+    # random.shuffle(shuffled)
+
+    # for x in range(50):
+    #     i = shuffled[x]
+    #     brightness[i] = 100
+
+    # random.shuffle(shuffled)
     
     while True:
         event.wait()
@@ -449,14 +461,18 @@ def strip_handler(device_name):
         if not current['online']:
             current['pattern'] = None
             current['online'] = bluetooth_helpers.connect_device(device_name)
-                
 
         changed = False
         sleep = 0
-        
-        if desired['power'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
+    
+        if desired['pattern'] is not None:
             pattern = patterns['strip'][desired['pattern']]
-            print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
+        else:
+            pattern = None
+
+        if desired['power'] and (desired['pattern'] != current['pattern'] or (pattern != None and pattern['mode'] == 'twinkle') or desired['val'] != current['val']):
+            
+            # print_blue(f'changing pattern for {device_name} to {desired["pattern"]}, {pattern=}')
 
             # !TODO need to somehow set the state object if becomes disconnected...
             total_val = desired['val']
@@ -465,17 +481,36 @@ def strip_handler(device_name):
                 val_mult = pattern['colors'][0][1]
                 color_dict = colors['strip'][color_name]
                 h, s = color_dict['hue'], color_dict['sat']
-                total_val *= val_mult
-                r, g, b = hsv_to_rgb(h, s, total_val)
+                r, g, b = hsv_to_rgb(h, s, total_val * val_mult)
                 if bluetooth_helpers.send_single_color(device_name, r, g, b, retry_infinite=False):
                     current['online'] = True
                     current['pattern'] = desired['pattern']
-                    current['val'] = total_val
+                    current['val'] = desired['val']
                     changed = True
                 elif current['online']:
                     current['online'] = False
                     changed = True
                     resend = 3
+            elif pattern['mode'] == 'twinkle':
+                i = random.randint(0, 99)
+                color_index = random.randint(0, len(pattern['colors'])-1)
+                color_name = pattern['colors'][color_index][0]
+                val_mult = pattern['colors'][color_index][1]
+                color_dict = colors['strip'][color_name]
+                h, s = color_dict['hue'], color_dict['sat']
+                r, g, b = hsv_to_rgb(h, s, total_val * val_mult)
+                if bluetooth_helpers.send_individual_led_color(device_name, i, r, g, b):
+                    current['online'] = True
+                    current['pattern'] = desired['pattern']
+                    current['val'] = desired['val']
+                    changed = True
+                    resend = 10
+                    sleep = pattern['sleep']
+                elif current['online']:
+                    current['online'] = False
+                    changed = True
+                    resend = 3
+                    sleep = 0.03
             else:
                 speed, mode = pattern['speed'], pattern['mode']                
                 curr_colors = []
@@ -484,12 +519,11 @@ def strip_handler(device_name):
                     val_mult = item[1]
                     color_dict = colors['strip'][color_name]
                     h, s = color_dict['hue'], color_dict['sat']
-                    total_val *= val_mult
-                    curr_colors.append(hsv_to_rgb(h, s, total_val))
+                    curr_colors.append(hsv_to_rgb(h, s, total_val * val_mult))
                 if bluetooth_helpers.send_multi_color(device_name, colors=curr_colors, mode=mode, speed=speed, reverse=False, retry_infinite=False):
                     current['online'] = True
                     current['pattern'] = desired['pattern']
-                    current['val'] = total_val
+                    current['val'] = desired['val']
                     changed = True
                 elif current['online']:
                     current['online'] = False

@@ -157,9 +157,12 @@ function socketInit() {
         }
         if(msg.status){
             for (var device_name in msg.status) {
-                deviceElems[device_name].update(msg.status[device_name]);
-                if(deviceOptionElem.devices[0] == device_name){
-                    deviceOptionElem.update();
+                console.log(device_name)
+                if(deviceElems[device_name] != null){
+                    deviceElems[device_name].update(msg.status[device_name]);
+                    if(deviceOptionElem.devices[0] == device_name){
+                        deviceOptionElem.update();
+                    }
                 }
             }
         }
@@ -559,6 +562,9 @@ function getColor(name, model, val=1){
 
 function getPattern(name, model, val=1){
     let pattern = patterns[model][name];
+    console.log(patterns);
+    console.log(name);
+    console.log(model);
     if(pattern.mode == 'static'){
         return getRGB(colors[model][pattern.colors[0][0]], val*pattern.colors[0][1]);
     }else if(pattern.mode == 'walkers'){

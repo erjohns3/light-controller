@@ -1,15 +1,15 @@
 {
-    "timestamp": 1704255436.549129,
+    "timestamp": 1724472089.0965605,
     "devices": [
         {
-            "id": "eb731103942fa31929paru",
-            "ip": "192.168.86.32",
+            "id": "ebec4c6a743d43ded5wsja",
+            "ip": "192.168.86.25",
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
-            "name": "Basement",
+            "name": "Entryway",
             "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:87:ed",
+            "mac": "a0:92:08:8d:ab:19",
             "ability": 0,
             "token": "",
             "wf_cfg": "",
@@ -19,10 +19,10 @@
             "dps": {
                 "dps": {
                     "20": false,
-                    "21": "white",
-                    "22": 100,
-                    "23": 0,
-                    "24": "001403e803e8",
+                    "21": "colour",
+                    "22": 1000,
+                    "23": 750,
+                    "24": "015903e8012c",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -49,125 +49,9 @@
                 "dps": {
                     "20": true,
                     "21": "white",
-                    "22": 300,
-                    "23": 0,
-                    "24": "007803e801f4",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eba0290f3410cdd19csl4f",
-            "ip": "192.168.86.57",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Living Right Bulb",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:ae:99",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "colour",
                     "22": 1000,
                     "23": 0,
-                    "24": "001403e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eb2ab86443842c7d9c33lk",
-            "ip": "192.168.86.54",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Basement Steps",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:4a:b1",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": true,
-                    "21": "white",
-                    "22": 100,
-                    "23": 0,
-                    "24": "000003e803e8",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "ebf0263b9b89ab1c20o8ji",
-            "ip": "192.168.86.88",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Closet",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:28:51",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": false,
-                    "21": "white",
-                    "22": 500,
-                    "23": 0,
-                    "24": "007803e801f4",
-                    "25": "000e0d0000000000000000c80000",
-                    "26": 0
-                }
-            },
-            "origin": "broadcast",
-            "ver": "3.3"
-        },
-        {
-            "id": "eb69953d86f6995cc1qwif",
-            "ip": "192.168.86.74",
-            "active": 2,
-            "encrypt": true,
-            "productKey": "keytg5kq8gvkv9dh",
-            "name": "Living Left Bulb",
-            "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:97:de",
-            "ability": 0,
-            "token": "",
-            "wf_cfg": "",
-            "dev_type": "default",
-            "err": "",
-            "type": "default",
-            "dps": {
-                "dps": {
-                    "20": false,
-                    "21": "colour",
-                    "22": 1000,
-                    "23": 0,
-                    "24": "001403e803e8",
+                    "24": "008203e8012c",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -193,10 +77,10 @@
             "dps": {
                 "dps": {
                     "20": true,
-                    "21": "colour",
-                    "22": 1000,
-                    "23": 1000,
-                    "24": "001403e803e8",
+                    "21": "white",
+                    "22": 500,
+                    "23": 0,
+                    "24": "015903e8012c",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -205,14 +89,14 @@
             "ver": "3.3"
         },
         {
-            "id": "ebec4c6a743d43ded5wsja",
-            "ip": "192.168.86.25",
+            "id": "ebf0263b9b89ab1c20o8ji",
+            "ip": "192.168.86.88",
             "active": 2,
             "encrypt": true,
             "productKey": "keytg5kq8gvkv9dh",
-            "name": "Entryway",
+            "name": "Closet",
             "key": "***REMOVED***",
-            "mac": "a0:92:08:8d:ab:19",
+            "mac": "a0:92:08:8d:28:51",
             "ability": 0,
             "token": "",
             "wf_cfg": "",
@@ -221,11 +105,11 @@
             "type": "default",
             "dps": {
                 "dps": {
-                    "20": false,
+                    "20": true,
                     "21": "white",
-                    "22": 10,
+                    "22": 50,
                     "23": 0,
-                    "24": "000003e803e8",
+                    "24": "008203e8012c",
                     "25": "000e0d0000000000000000c80000",
                     "26": 0
                 }
@@ -253,6 +137,122 @@
                     "20": true,
                     "21": "white",
                     "22": 500,
+                    "23": 0,
+                    "24": "008203e8012c",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb69953d86f6995cc1qwif",
+            "ip": "192.168.86.74",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Living Left Bulb",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:97:de",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": false,
+                    "21": "white",
+                    "22": 1000,
+                    "23": 0,
+                    "24": "000003e803e8",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb2ab86443842c7d9c33lk",
+            "ip": "192.168.86.54",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Basement Steps",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:4a:b1",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": true,
+                    "21": "white",
+                    "22": 10,
+                    "23": 0,
+                    "24": "008203e8012c",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eba0290f3410cdd19csl4f",
+            "ip": "192.168.86.57",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Living Right Bulb",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:ae:99",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": false,
+                    "21": "colour",
+                    "22": 1000,
+                    "23": 0,
+                    "24": "008203e8012c",
+                    "25": "000e0d0000000000000000c80000",
+                    "26": 0
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.3"
+        },
+        {
+            "id": "eb731103942fa31929paru",
+            "ip": "192.168.86.32",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "keytg5kq8gvkv9dh",
+            "name": "Basement",
+            "key": "***REMOVED***",
+            "mac": "a0:92:08:8d:87:ed",
+            "ability": 0,
+            "token": "",
+            "wf_cfg": "",
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "20": false,
+                    "21": "white",
+                    "22": 1000,
                     "23": 0,
                     "24": "001403e803e8",
                     "25": "000e0d0000000000000000c80000",

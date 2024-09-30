@@ -49,9 +49,17 @@
         "Basement Stairs Bulb": {"power": false}
     },
 
+    "Twinkle Town": {
+        "First Floor Strips": {"pattern": "warm twinkle"},
+        "Living Plant": {"pattern": "fire"},
+        "First Floor Bulbs": {"power": false},
+        "Basement Stairs Bulb": {"power": false}
+    },
+
     "Basement Chill": {
         "Basement Strips": {"pattern": "warm"},
         "Basement Bulb": {"power": false},
+        "Basement Pole": {"pattern": "warm"},
         "Basement Stairs Bulb": {"pattern": "warm", "val": 1},
         "Basement Sign": {"power": true}
     },
@@ -59,6 +67,7 @@
     "Basement Movie": {
         "Basement Strips": {"pattern": "warm", "val": 10},
         "Basement Bulb": {"power": false},
+        "Basement Pole": {"power": false},
         "Basement Stairs Bulb": {"pattern": "warm", "val": 1},
         "Basement Sign": {"power": false}
     },

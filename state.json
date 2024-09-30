@@ -1,14 +1,14 @@
 {
     "Living Left Bulb": {
         "pattern": "warm",
-        "val": 15.0,
-        "power": true,
+        "val": 30.0,
+        "power": false,
         "online": true
     },
     "Living Right Bulb": {
         "pattern": "warm",
-        "val": 15.0,
-        "power": true,
+        "val": 30.0,
+        "power": false,
         "online": true
     },
     "Living Left Strip": {
@@ -19,8 +19,8 @@
     },
     "Anteroom Bulb": {
         "pattern": "warm",
-        "val": 50,
-        "power": false,
+        "val": 30.0,
+        "power": true,
         "online": true
     },
     "Living Right Strip": {
@@ -31,12 +31,12 @@
     },
     "Closet Bulb": {
         "pattern": "warm",
-        "val": 50,
-        "power": false,
+        "val": 5.0,
+        "power": true,
         "online": true
     },
     "Entryway Bulb": {
-        "pattern": "white",
+        "pattern": "warm",
         "val": 100.0,
         "power": false,
         "online": true
@@ -49,8 +49,8 @@
     },
     "Kitchen Bulb": {
         "pattern": "warm",
-        "val": 50,
-        "power": false,
+        "val": 50.0,
+        "power": true,
         "online": true
     },
     "Entryway Strip": {
@@ -84,39 +84,39 @@
         "online": true
     },
     "Dining Bulb": {
-        "pattern": "green",
-        "val": 50,
-        "power": false,
-        "online": true
-    },
-    "Dining Left Strip": {
-        "pattern": "orange",
-        "val": 100,
+        "pattern": "warm",
+        "val": 100.0,
         "power": true,
         "online": true
     },
+    "Dining Left Strip": {
+        "pattern": null,
+        "val": 100,
+        "power": true,
+        "online": false
+    },
     "Dining Right Strip": {
-        "pattern": "warm",
+        "pattern": null,
         "val": 100,
         "power": true,
         "online": false
     },
     "Basement Stairs Bulb": {
-        "pattern": "red",
-        "val": 100.0,
-        "power": false,
+        "pattern": "warm",
+        "val": 1.0,
+        "power": true,
         "online": true
     },
     "Basement Bulb": {
         "pattern": "warm",
-        "val": 50.0,
+        "val": 100.0,
         "power": false,
         "online": true
     },
     "Porch Bulb": {
-        "pattern": "warm",
-        "val": 20,
-        "power": true,
+        "pattern": null,
+        "val": null,
+        "power": null,
         "online": false
     },
     "Basement Back Strip": {
@@ -132,6 +132,24 @@
         "online": true
     },
     "Basement Sign": {
+        "power": true,
+        "online": true
+    },
+    "Hot Tub Strip": {
+        "pattern": null,
+        "val": 100,
+        "power": true,
+        "online": false
+    },
+    "Living Plant": {
+        "pattern": "fire",
+        "val": 100,
+        "power": true,
+        "online": true
+    },
+    "Basement Pole": {
+        "pattern": "warm",
+        "val": 100,
         "power": true,
         "online": true
     }
