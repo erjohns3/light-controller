@@ -91,11 +91,13 @@ DEVICES = {
     'Dining Left Strip': {
         'room': 'Dining',
         'model': 'strip',
+        'colors': 'strip 2',
         'mac_addr': '72:89:D2:21:50:23'
     },
     'Dining Right Strip': {
         'room': 'Dining',
         'model': 'strip',
+        'colors': 'strip 2',
         'mac_addr': 'EA:D5:EE:98:86:3B'
     },
 
