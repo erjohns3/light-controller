@@ -656,9 +656,12 @@ async def kasa_bulb_handler(device_name):
         event.clear()
 
         if not current['online']:
-            kasa_devices[device_name] = kasa.SmartBulb(devices.DEVICES[device_name]['ip'])
+            try:
+                kasa_devices[device_name] = kasa.SmartBulb(devices.DEVICES[device_name]['ip'])
+            except:
+                pass
 
-        if desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
+        if current['online'] and desired['pattern'] and (desired['pattern'] != current['pattern'] or desired['val'] != current['val']):
             pattern = device_patterns[desired['pattern']]
             total_val = round(desired['val'])
             print_blue(f'changing - {device_name}: {current} -> {desired}')
@@ -666,18 +669,28 @@ async def kasa_bulb_handler(device_name):
             val_mult = pattern['colors'][0][1]
             color_dict = colors['kasa bulb'][color_name]
             total_val *= val_mult
-            if 'temperature' in color_dict:
-                await kasa_devices[device_name].set_color_temp(color_dict['temperature'], brightness=total_val)
-            else:
-                await kasa_devices[device_name].set_hsv(color_dict['hue'], color_dict['sat'], total_val)
+            try:
+                if 'temperature' in color_dict:
+                    await kasa_devices[device_name].set_color_temp(color_dict['temperature'], brightness=total_val)
+                else:
+                    await kasa_devices[device_name].set_hsv(color_dict['hue'], color_dict['sat'], total_val)
+            except:
+                pass
 
-        if desired['power'] and not current['power']:
-            await kasa_devices[device_name].turn_on()
-        elif not desired['power'] and current['power']:
-            await kasa_devices[device_name].turn_off()
+        if current['online'] and desired['power'] and not current['power']:
+            try:
+                await kasa_devices[device_name].turn_on()
+            except:
+                pass
+        elif current['online'] and not desired['power'] and current['power']:
+            try:
+                await kasa_devices[device_name].turn_off()
+            except:
+                pass
 
         if await check_kasa(device_name):
             queue_broadcast_device_state(device_name)
+        # print(f'{device_name}: loop')
 
 
 async def kasa_plug_handler(device_name):
@@ -699,12 +712,21 @@ async def kasa_plug_handler(device_name):
         event.clear()
 
         if not current['online']:
-            kasa_devices[device_name] = kasa.SmartPlug(devices.DEVICES[device_name]['ip'])
+            try:
+                kasa_devices[device_name] = kasa.SmartPlug(devices.DEVICES[device_name]['ip'])
+            except:
+                pass
 
         if desired['power'] and not current['power']:
-            await kasa_devices[device_name].turn_on()
+            try:
+                await kasa_devices[device_name].turn_on()
+            except:
+                pass
         elif not desired['power'] and current['power']:
-            await kasa_devices[device_name].turn_off()
+            try:
+                await kasa_devices[device_name].turn_off()
+            except:
+                pass
 
         if await check_kasa(device_name):
             queue_broadcast_device_state(device_name)
