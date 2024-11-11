@@ -1,13 +1,13 @@
 {
     "Living Left Bulb": {
         "pattern": "warm",
-        "val": 30.0,
+        "val": 15.0,
         "power": false,
         "online": true
     },
     "Living Right Bulb": {
         "pattern": "warm",
-        "val": 30.0,
+        "val": 15,
         "power": false,
         "online": true
     },
@@ -19,8 +19,8 @@
     },
     "Anteroom Bulb": {
         "pattern": "warm",
-        "val": 30.0,
-        "power": true,
+        "val": 50.0,
+        "power": false,
         "online": true
     },
     "Living Right Strip": {
@@ -37,7 +37,7 @@
     },
     "Entryway Bulb": {
         "pattern": "warm",
-        "val": 100.0,
+        "val": 15.0,
         "power": false,
         "online": true
     },
@@ -84,10 +84,10 @@
         "online": true
     },
     "Dining Bulb": {
-        "pattern": null,
-        "val": null,
-        "power": null,
-        "online": false
+        "pattern": "warm",
+        "val": 100.0,
+        "power": true,
+        "online": true
     },
     "Dining Left Strip": {
         "pattern": "warm",
@@ -96,10 +96,10 @@
         "online": true
     },
     "Dining Right Strip": {
-        "pattern": null,
+        "pattern": "warm",
         "val": 100,
         "power": true,
-        "online": false
+        "online": true
     },
     "Basement Stairs Bulb": {
         "pattern": "warm",
@@ -109,15 +109,15 @@
     },
     "Basement Bulb": {
         "pattern": "warm",
-        "val": 100.0,
+        "val": 85,
         "power": false,
         "online": true
     },
     "Porch Bulb": {
-        "pattern": null,
-        "val": null,
-        "power": null,
-        "online": false
+        "pattern": "warm",
+        "val": 20,
+        "power": true,
+        "online": true
     },
     "Basement Back Strip": {
         "pattern": "warm",
@@ -142,14 +142,38 @@
         "online": false
     },
     "Living Plant": {
-        "pattern": "fire",
-        "val": 100,
-        "power": true,
-        "online": true
+        "pattern": null,
+        "val": null,
+        "power": null,
+        "online": false
     },
     "Basement Pole": {
         "pattern": "warm",
         "val": 100,
+        "power": true,
+        "online": true
+    },
+    "Dining Bulb A": {
+        "pattern": "warm",
+        "val": 30.0,
+        "power": true,
+        "online": true
+    },
+    "Dining Bulb B": {
+        "pattern": "warm",
+        "val": 30.0,
+        "power": true,
+        "online": true
+    },
+    "Dining Left Bulb": {
+        "pattern": "warm",
+        "val": 30.0,
+        "power": true,
+        "online": true
+    },
+    "Dining Right Bulb": {
+        "pattern": "warm",
+        "val": 30.0,
         "power": true,
         "online": true
     }

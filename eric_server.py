@@ -10,6 +10,7 @@ import copy
 import socket
 import requests
 import random
+import subprocess
 
 import websockets
 import tinytuya
@@ -87,8 +88,6 @@ def refresh_configs(first_run=False):
                 for ip in kasa_info:
                     if 'mic_mac' in kasa_info[ip]['system']['get_sysinfo']:
                         if device['mac'] == kasa_info[ip]['system']['get_sysinfo']['mic_mac']:
-                            print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
-                            print(device_name)
                             device['ip'] = ip
             elif device['model'] == 'kasa plug':
                 for ip in kasa_info:
@@ -312,11 +311,8 @@ device_events = {}
 def check_tuya(device_name):
     result = tuya_devices[device_name].state()
 
-    # Entryway Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Device Unreachable'}
-    # Dining Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Device Unreachable'}
-
-    # Entryway Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Unable to Connect'}
-    # Dining Bulb - is_on wasn't avaliable, result: {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Unable to Connect'}
+    # {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Unexpected Payload from Device'}
+    # {'Error': 'Invalid JSON Response from Device', 'Err': '900', 'Payload': 'Network Error: Unable to Connect'}
 
     device_patterns = patterns['tuya']
 
@@ -354,7 +350,14 @@ def check_tuya(device_name):
         else:
             print_yellow(f'{device_name} - mode wasn\'t in result, result: {result}')
     else:
-        print_yellow(f'{device_name} - is_on wasn\'t avaliable, result: {result}')
+        if 'Payload' in result:
+            if result['Payload'] == 'Unexpected Payload from Device':
+                print_yellow(f'{device_name} - Bad Key')
+                subprocess.run(['python3 -m tinytuya scan'])
+            elif result['Payload'] == 'Network Error: Unable to Connect':
+                print_yellow(f'{device_name} - No Internet')
+        else:
+            print_yellow(f'{device_name} - is_on wasn\'t avaliable, result: {result}')
     
     changed = False
     for key, val in next_state.items():
@@ -368,7 +371,7 @@ def check_tuya(device_name):
 
     if changed:
         print(f'{device_name}:')
-        print(f'        {result}')
+        # print(f'        {result}')
         print(f'        {current_state[device_name]}')
     return changed
 
@@ -603,7 +606,7 @@ def tuya_handler(device_name):
                 address=device['ip'],
                 local_key=device['key'], 
                 version=device['ver'],
-                # persist=True,
+                persist=True,
                 connection_timeout=5,
                 connection_retry_limit=1,
                 connection_retry_delay=0)
@@ -756,22 +759,34 @@ def wled_handler(device_name):
                 color_dict = colors['wled'][color_name]
                 h, s = color_dict['hue'], color_dict['sat']
                 curr_colors.append(list(hsv_to_rgb(h, s, v)))
-                print(curr_colors)
-                print(color_dict['hue'])
-                print(color_dict['sat'])
-            response = requests.post(url + '/json/state', json={"on": True, "bri": bri, "seg":[{"col":curr_colors, "fx": fx, "sx": sx}], "v": True})
-            
+                # print(curr_colors)
+                # print(color_dict['hue'])
+                # print(color_dict['sat'])
+            try:
+                response = requests.post(url + '/json/state', json={"on": True, "bri": bri, "seg":[{"col":curr_colors, "fx": fx, "sx": sx}], "v": True})
+            except:
+                pass
 
         if desired['power'] and not current['power']:
-            response = requests.post(url + '/json/state', json={"on": True, "v": True})
+            try:
+                response = requests.post(url + '/json/state', json={"on": True, "v": True})
+            except:
+                pass
         elif not desired['power'] and current['power']:
-            response = requests.post(url + '/json/state', json={"on": False, "v": True})
+            try:
+                response = requests.post(url + '/json/state', json={"on": False, "v": True})
+            except:
+                pass
 
         if not response:
-            response = requests.post(url + '/json/state', json={"v": True})
+            try:
+                response = requests.post(url + '/json/state', json={"v": True})
+            except:
+                pass
 
         diff = False
-        if response.status_code == 200:
+        # print(f'{device_name} poll')
+        if response and response.status_code == 200:
             r = response.json()
             power = r['on']
             mode = wled_effects[r['seg'][0]['fx']]

@@ -1,26 +1,26 @@
 DEVICES = {
     'Living Left Bulb': {
-        'room': 'Living Room',
+        'room': 'Living',
         'model': 'tuya',
         'mac': 'a0:92:08:8d:97:de'
     },
     'Living Right Bulb': {
-        'room': 'Living Room',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:ae:99'
+        'room': 'Living',
+        'model': 'kasa bulb',
+        'mac': '6C5AB071EE46'
     },
     'Living Plant': {
-        'room': 'Living Room',
+        'room': 'Living',
         'model': 'wled',
         'ip': '192.168.86.41'
     },
     'Living Left Strip': {
-        'room': 'Living Room',
+        'room': 'Living',
         'model': 'strip',
         'mac_addr': '03:28:49:6E:52:8E'
     },
     'Living Right Strip': {
-        'room': 'Living Room',
+        'room': 'Living',
         'model': 'strip',
         'mac_addr': 'BE:2D:BE:87:93:52'
     },
@@ -77,16 +77,21 @@ DEVICES = {
         'model': 'strip',
         'mac_addr': '0F:38:85:75:9F:D2'
     },
-    # 'Porch Bulb': {
-    #     'room': 'Entryway',
-    #     'model': 'kasa bulb',
-    #     'mac': 'B095753C5DBE'
-    # },
+    'Porch Bulb': {
+        'room': 'Entryway',
+        'model': 'kasa bulb',
+        'mac': 'B095753C5DBE'
+    },
 
-    'Dining Bulb': {
+    'Dining Left Bulb': {
         'room': 'Dining',
         'model': 'tuya',
         'mac': 'a0:92:08:8d:96:80'
+    },
+    'Dining Right Bulb': {
+        'room': 'Dining',
+        'model': 'tuya',
+        'mac': 'a0:92:08:8d:87:ed'
     },
     'Dining Left Strip': {
         'room': 'Dining',
@@ -108,8 +113,8 @@ DEVICES = {
     },
     'Basement Bulb': {
         'room': 'Basement',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:87:ed'
+        'model': 'kasa bulb',
+        'mac': '6C5AB071ECC0'
     },
     'Basement Front Strip': {
         'room': 'Basement',
@@ -147,6 +152,6 @@ MAC_TO_NAME = {mac_addr: name for name, mac_addr in STRIP_MAC_ADDRS.items()}
 ALL_ROOMS = set([the_dict['room'] for the_dict in DEVICES.values()])
 ROOMS_TO_DEVICES = {room: [name for name, the_dict in DEVICES.items() if the_dict['room'] == room] for room in ALL_ROOMS}
 ROOM_GROUPS = {
-    'First Floor': ['Living Room', 'Anteroom', 'Entryway', 'Kitchen', 'Dining'],
+    'First Floor': ['Living', 'Anteroom', 'Entryway', 'Kitchen', 'Dining'],
     'Basement': ['Basement'],
 }

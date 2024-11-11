@@ -1,25 +1,25 @@
 {
     "Randy Mode": {
-        "Living Room Bulbs": {"pattern": "warm", "val": 15},
-        "Living Room Strips": {"pattern": "warm"},
+        "Living Bulbs": {"pattern": "warm", "val": 15},
+        "Living Strips": {"pattern": "warm"},
         "Living Plant": {"pattern": "fire"}
     },
 
     "Day Chill": {
         "First Floor Strips": {"pattern": "warm"},
-        "Living Left Bulb": {"power": false},
-        "Living Right Bulb": {"power": false},
+        "Living Bulbs": {"power": false},
         "Living Plant": {"pattern": "fire"},
         "Entryway Bulb": {"power": false},
+        "Porch Bulb": {"pattern": "warm", "val": 20},
         "Anteroom Bulb": {"pattern": "warm", "val": 50},
         "Closet Bulb": {"pattern": "warm", "val": 5},
         "Kitchen Bulb": {"pattern": "warm", "val": 50},
-        "Dining Bulb": {"pattern": "warm"},
+        "Dining Bulbs": {"pattern": "warm", "val": 30},
         "Basement Stairs Bulb": {"pattern": "warm", "val": 10}
     },
 
     "Projector": {
-        "Living Room": {"power": false},
+        "Living": {"power": false},
         "Living Plant": {"power": false},
         "Anteroom": {"power": false},
         "Closet Bulb": {"power": false},
@@ -73,8 +73,8 @@
     },
 
     "Vapor Wave": {
-        "Living Room Strips": {"pattern": "blue pink scroll"},
-        "Living Room Bulbs": {"pattern": "cyan", "val": 30},
+        "Living Strips": {"pattern": "blue pink scroll"},
+        "Living Bulbs": {"pattern": "cyan", "val": 30},
 
         "Anteroom Strip": {"pattern": "cyan seafoam scroll"},
         "Anteroom Bulb": {"pattern": "pink", "val": 30},
@@ -94,8 +94,8 @@
     },
 
     "Halloween": {
-        "Living Room Strips": {"pattern": "orange green scroll"},
-        "Living Room Bulbs": {"pattern": "orange", "val": 30},
+        "Living Strips": {"pattern": "orange green scroll"},
+        "Living Bulbs": {"pattern": "orange", "val": 30},
 
         "Anteroom Strip": {"pattern": "red purple scroll"},
         "Anteroom Bulb": {"pattern": "green", "val": 50},
@@ -115,9 +115,8 @@
     },
 
     "Halloween 2": {
-        "Living Room Strips": {"pattern": "orange green scroll"},
-        "Living Room Bulbs": {"pattern": "orange", "val": 30},
-
+        "Living Strips": {"pattern": "orange green scroll"},
+        "Living Bulbs": {"pattern": "orange", "val": 30},
         "Anteroom Strip": {"pattern": "red purple scroll"},
         "Anteroom Bulb": {"pattern": "green", "val": 50},
         "Closet Bulb": {"pattern": "green", "val": 50},
