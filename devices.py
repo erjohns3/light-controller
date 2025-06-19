@@ -1,8 +1,8 @@
 DEVICES = {
     'Living Left Bulb': {
         'room': 'Living',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:97:de'
+        'model': 'kasa bulb',
+        'mac': '7CF17E71C6CB'
     },
     'Living Right Bulb': {
         'room': 'Living',
@@ -27,8 +27,8 @@ DEVICES = {
     
     'Anteroom Bulb': {
         'room': 'Anteroom',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:af:0f'
+        'model': 'kasa bulb',
+        'mac': '7CF17E71D3FB'
     },
     'Anteroom Strip': {
         'room': 'Anteroom',
@@ -43,8 +43,8 @@ DEVICES = {
 
     'Kitchen Bulb': {
         'room': 'Kitchen',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:d9:a7'
+        'model': 'kasa bulb',
+        'mac': '7CF17E71B233'
     },
     'Kitchen Left Strip': {
         'room': 'Kitchen',
@@ -69,8 +69,8 @@ DEVICES = {
 
     'Entryway Bulb': {
         'room': 'Entryway',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:ab:19'
+        'model': 'kasa bulb',
+        'mac': '7CF17E71C75D'
     },
     'Entryway Strip': {
         'room': 'Entryway',
@@ -85,13 +85,13 @@ DEVICES = {
 
     'Dining Left Bulb': {
         'room': 'Dining',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:96:80'
+        'model': 'kasa bulb',
+        'mac': '7CF17E71D84B'
     },
     'Dining Right Bulb': {
         'room': 'Dining',
-        'model': 'tuya',
-        'mac': 'a0:92:08:8d:87:ed'
+        'model': 'kasa bulb',
+        'mac': '7CF17E71EB2B'
     },
     'Dining Left Strip': {
         'room': 'Dining',

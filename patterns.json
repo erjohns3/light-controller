@@ -60,7 +60,31 @@
             "sleep": 0.2,
             "colors": ["warm", ["warm", 0]]
         },
-
+        "rgb twinkle": {
+            "mode": "twinkle",
+            "sleep": 0.2,
+            "colors": [["red", 1], ["blue", 1], ["green", 1]]
+        },
+        "other twinkle": {
+            "mode": "twinkle",
+            "sleep": 0.2,
+            "colors": [["red", 1], ["red", 1], ["red", 1], ["red", 1], ["red", 1], ["green", 1], ["blue", 1]]
+        },
+        "other twinkle 5": {
+            "mode": "twinkle",
+            "sleep": 0.2,
+            "colors": [["red", 0], ["red", 1], ["red", 1], ["orange", 1], ["warm", 1], ["green", 1], ["blue", 1]]
+        },
+        "christmas": {
+            "mode": "twinkle",
+            "sleep": 0.2,
+            "colors": [["red", 1], ["red", 1], ["yellow", 0.4], ["green", 0.3], ["blue", 0.1], ["pink", 0.1]]
+        },
+        "other twinkle 6": {
+            "mode": "twinkle",
+            "sleep": 0.2,
+            "colors": [["warm", 1], ["warm", 0]]
+        },
         "let them go": {
             "mode": "walkers",
             "speed": 1,

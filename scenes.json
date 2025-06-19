@@ -9,12 +9,12 @@
         "First Floor Strips": {"pattern": "warm"},
         "Living Bulbs": {"power": false},
         "Living Plant": {"pattern": "fire"},
-        "Entryway Bulb": {"power": false},
-        "Porch Bulb": {"pattern": "warm", "val": 20},
-        "Anteroom Bulb": {"pattern": "warm", "val": 50},
+        "Entryway Bulb": {"pattern": "warm", "val": 30},
+        "Porch Bulb": {"pattern": "warm", "val": 40},
+        "Anteroom Bulb": {"power": false},
         "Closet Bulb": {"pattern": "warm", "val": 5},
         "Kitchen Bulb": {"pattern": "warm", "val": 50},
-        "Dining Bulbs": {"pattern": "warm", "val": 30},
+        "Dining Bulbs": {"pattern": "warm", "val": 50},
         "Basement Stairs Bulb": {"pattern": "warm", "val": 10}
     },
 
@@ -23,9 +23,9 @@
         "Living Plant": {"power": false},
         "Anteroom": {"power": false},
         "Closet Bulb": {"power": false},
-        "Entryway Strips": {"pattern": "warm", "val": 30},
+        "Entryway Strips": {"pattern": "warm", "val": 20},
         "Entryway Bulb": {"power": false},
-        "Kitchen Strips": {"pattern": "warm", "val": 30},
+        "Kitchen Strips": {"pattern": "warm", "val": 20},
         "Kitchen Bulb": {"pattern": "warm", "val": 5}
     },
 
@@ -51,6 +51,13 @@
 
     "Twinkle Town": {
         "First Floor Strips": {"pattern": "warm twinkle"},
+        "Living Plant": {"pattern": "fire"},
+        "First Floor Bulbs": {"power": false},
+        "Basement Stairs Bulb": {"power": false}
+    },
+
+    "Winter Wonderland": {
+        "First Floor Strips": {"pattern": "christmas"},
         "Living Plant": {"pattern": "fire"},
         "First Floor Bulbs": {"power": false},
         "Basement Stairs Bulb": {"power": false}

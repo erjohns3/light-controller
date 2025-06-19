@@ -1,7 +1,7 @@
 {
     "tuya": {
         "white": {
-            "temperature": 5500
+            "temperature": 4500
         },
         "warm": {
             "temperature": 2500
@@ -52,24 +52,24 @@
     },
     "kasa bulb": {
         "white": {
-            "temperature": 5500
+            "temperature": 4500
         },
         "warm": {
             "temperature": 2500
         },
         "cool": {
-            "temperature": 9000
+            "temperature": 6500
         },
         "red": {
             "hue": 0,
             "sat": 100
         },
         "orange": {
-            "hue": 10,
+            "hue": 22,
             "sat": 100
         },
         "yellow": {
-            "hue": 35,
+            "hue": 53,
             "sat": 100
         },
         "green": {
@@ -119,7 +119,7 @@
             "sat": 100
         },
         "yellow": {
-            "hue": 40,
+            "hue": 26,
             "sat": 100
         },
         "green": {
@@ -173,7 +173,7 @@
             "sat": 100
         },
         "yellow": {
-            "hue": 22,
+            "hue": 15,
             "sat": 100
         },
         "green": {
@@ -212,7 +212,7 @@
         },
         "warm": {
             "hue": 34,
-            "sat": 100
+            "sat": 80
         },
         "cool": {
             "hue": 240,

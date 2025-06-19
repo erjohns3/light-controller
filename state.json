@@ -1,85 +1,85 @@
 {
     "Living Left Bulb": {
         "pattern": "warm",
-        "val": 15.0,
+        "val": 15,
         "power": false,
         "online": true
     },
     "Living Right Bulb": {
         "pattern": "warm",
-        "val": 15,
+        "val": 30,
         "power": false,
         "online": true
     },
     "Living Left Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Anteroom Bulb": {
         "pattern": "warm",
-        "val": 50.0,
+        "val": 50,
         "power": false,
         "online": true
     },
     "Living Right Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Closet Bulb": {
         "pattern": "warm",
         "val": 5.0,
-        "power": true,
+        "power": false,
         "online": true
     },
     "Entryway Bulb": {
         "pattern": "warm",
-        "val": 15.0,
+        "val": 30,
         "power": false,
         "online": true
     },
     "Anteroom Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Kitchen Bulb": {
         "pattern": "warm",
-        "val": 50.0,
-        "power": true,
+        "val": 50,
+        "power": false,
         "online": true
     },
     "Entryway Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Kitchen Left Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Kitchen Right Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Kitchen Stove Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Kitchen Sink Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
@@ -91,45 +91,45 @@
     },
     "Dining Left Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Dining Right Strip": {
         "pattern": "warm",
-        "val": 100,
+        "val": 50,
         "power": true,
         "online": true
     },
     "Basement Stairs Bulb": {
         "pattern": "warm",
-        "val": 1.0,
-        "power": true,
+        "val": 10.0,
+        "power": false,
         "online": true
     },
     "Basement Bulb": {
         "pattern": "warm",
-        "val": 85,
+        "val": 25,
         "power": false,
         "online": true
     },
     "Porch Bulb": {
         "pattern": "warm",
-        "val": 20,
-        "power": true,
+        "val": 40,
+        "power": false,
         "online": true
     },
     "Basement Back Strip": {
-        "pattern": "warm",
+        "pattern": null,
         "val": 100,
-        "power": true,
-        "online": true
+        "power": false,
+        "online": false
     },
     "Basement Front Strip": {
-        "pattern": "warm",
-        "val": 100,
+        "pattern": null,
+        "val": 10,
         "power": true,
-        "online": true
+        "online": false
     },
     "Basement Sign": {
         "power": true,
@@ -167,14 +167,14 @@
     },
     "Dining Left Bulb": {
         "pattern": "warm",
-        "val": 30.0,
-        "power": true,
+        "val": 50,
+        "power": false,
         "online": true
     },
     "Dining Right Bulb": {
         "pattern": "warm",
-        "val": 30.0,
-        "power": true,
+        "val": 50,
+        "power": false,
         "online": true
     }
 }

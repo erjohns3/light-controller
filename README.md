@@ -2,7 +2,7 @@
 * how to scan for bulb IP changes, might want to set static IPs
     * `python -m tinytuya wizard`
     
-    * `kasa --json > kasa_info.json`
+    * `python kasa_scan.py`
 
 
 * the decompiled bluetooth code is in /home/andrew/programming/random/bluetooth

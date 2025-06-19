@@ -1,0 +1,24 @@
+{
+    "Good Night":{
+        "time": 300,
+        "enabled": true,
+        "actions": {
+            "First Floor Strips": {"pattern": "warm", "val": 2},
+            "First Floor Bulbs": {"power": false},
+            "Basement Stairs Bulb": {"power": false}
+        }
+    },
+    "Good Evening":{
+        "time": 1600,
+        "enabled": true,
+        "actions": {
+            "First Floor Strips": {"pattern": "warm"},
+            "Entryway Bulb": {"pattern": "warm", "val": 30},
+            "Porch Bulb": {"pattern": "warm", "val": 40},
+            "Closet Bulb": {"pattern": "warm", "val": 5},
+            "Kitchen Bulb": {"pattern": "warm", "val": 50},
+            "Dining Bulbs": {"pattern": "warm", "val": 50},
+            "Basement Stairs Bulb": {"pattern": "warm", "val": 10}
+        }
+    }
+}
