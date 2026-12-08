@@ -11,3 +11,13 @@ more_dump.csv
 more_dump_last_16_bytes.csv
 diy2.pcapng
 *.log
+# Device keys and account info - real copies live in the private-config repo
+tinytuya.json
+old/tinytuya.json
+devices.json
+old_devices.json
+snapshot.json
+snapshot_OLD.json
+tuya-raw.json
+kasa_info.json
+kasa_devices.json
